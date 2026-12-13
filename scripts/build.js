@@ -43,6 +43,7 @@ const entries = [
   'aviso-legal.html',
   'conheca',
   'ebook',
+  'caneta',
   'admin/login',
   'assets',
   'robots.txt',
