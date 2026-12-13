@@ -1,10 +1,15 @@
 (() => {
-  // Configuração preparada; não navegar ao checkout enquanto as vendas estiverem bloqueadas.
-  const commerce = Object.freeze({ checkoutUrl: 'https://pay.kiwify.com.br/F6MJakF', enabled: false });
+  const checkout = new URL('https://pay.kiwify.com.br/F6MJakF');
+  const params = new URLSearchParams(location.search);
+  let saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem('reroute_analytics_acquisition') || '{}') || {}; } catch { /* Storage is optional. */ }
+  const keys = { utm_source: 'utmSource', utm_medium: 'utmMedium', utm_campaign: 'utmCampaign', utm_content: 'utmContent', utm_term: 'utmTerm' };
+  for (const [key, storedKey] of Object.entries(keys)) {
+    const value = params.has(key) ? params.get(key) : saved[storedKey];
+    if (typeof value === 'string' && value.length <= 160 && /^[\p{L}\p{N} _.,~+%-]+$/u.test(value)) checkout.searchParams.set(key, value);
+  }
   document.querySelectorAll('[data-purchase-cta]').forEach((control) => {
-    control.dataset.checkoutUrl = commerce.checkoutUrl;
-    control.dataset.salesEnabled = String(commerce.enabled);
-    if (control.tagName === 'BUTTON') control.disabled = !commerce.enabled;
+    control.href = checkout.href;
   });
   const tabs = [...document.querySelectorAll('[data-sample]')];
   const sample = document.querySelector('.real-sample');
