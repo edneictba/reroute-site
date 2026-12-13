@@ -1,4 +1,11 @@
 (() => {
+  // Configuração preparada; não navegar ao checkout enquanto as vendas estiverem bloqueadas.
+  const commerce = Object.freeze({ checkoutUrl: 'https://pay.kiwify.com.br/F6MJakF', enabled: false });
+  document.querySelectorAll('[data-purchase-cta]').forEach((control) => {
+    control.dataset.checkoutUrl = commerce.checkoutUrl;
+    control.dataset.salesEnabled = String(commerce.enabled);
+    if (control.tagName === 'BUTTON') control.disabled = !commerce.enabled;
+  });
   const tabs = [...document.querySelectorAll('[data-sample]')];
   const sample = document.querySelector('.real-sample');
   tabs.forEach((tab, index) => {
