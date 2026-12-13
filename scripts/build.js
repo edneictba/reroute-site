@@ -42,6 +42,7 @@ const entries = [
   'termos-de-uso.html',
   'aviso-legal.html',
   'conheca',
+  'ebook',
   'admin/login',
   'assets',
   'robots.txt',
@@ -55,7 +56,9 @@ const publicSourceEntries = [
   'src/scripts/script.js',
   'src/scripts/analytics.js',
   'src/scripts/meta-pixel-consent.js',
-  'src/styles/style.css'
+  'src/scripts/ebook.js',
+  'src/styles/style.css',
+  'src/styles/ebook.css'
 ];
 
 fs.rmSync(distDir, { recursive: true, force: true });
