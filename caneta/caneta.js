@@ -11,6 +11,12 @@
     }
   }
   checkout.href = destination.href;
+  const details = document.querySelector('.caneta-details');
+  if (details) {
+    const guide = new URL('https://www.reroute.com.br/ebook');
+    guide.search = destination.search;
+    details.href = guide.href;
+  }
 
   // Existing first-party analytics records pagePath=/caneta and the named CTA.
   // Consent-gated Meta events are commercial, never Lead or Purchase.

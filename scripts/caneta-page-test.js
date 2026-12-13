@@ -12,7 +12,7 @@ const run = (query, consent) => {
   const context = {
     URL, URLSearchParams,
     location: { search: query },
-    document: { getElementById: () => link, addEventListener: (name, fn) => { events[name] = fn; } },
+    document: { getElementById: () => link, querySelector: () => null, addEventListener: (name, fn) => { events[name] = fn; } },
     window: { REROUTE_MARKETING: { getConsent: () => ({ status: consent }) }, fbq: (...args) => calls.push(args) },
     Element: class {}
   };
