@@ -170,7 +170,7 @@ html.i18n-pending body{visibility:hidden}
 /* Arte promocional do e-book (home) — clicável, sem alterar proporções */
 .signup-artwork-link{display:block;width:100%;border-radius:22px;line-height:0;transition:box-shadow .3s ease,transform .3s ease,filter .3s ease}
 .signup-artwork-link picture{display:block}
-.signup-artwork-link img{border-radius:22px}
+.signup-artwork-link img{border-radius:22px;width:100%;height:auto;max-height:none;aspect-ratio:1128/1394}
 .signup-artwork-link:hover,.signup-artwork-link:focus-visible{box-shadow:0 0 0 1px rgba(159,255,194,.45),0 0 38px rgba(34,211,238,.28),0 0 70px rgba(34,197,94,.18);filter:brightness(1.05);transform:translateY(-2px)}
 .signup-artwork-link:focus-visible{outline:3px solid var(--cyan,#22d3ee);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){.signup-artwork-link{transition:none}.signup-artwork-link:hover{transform:none}}
