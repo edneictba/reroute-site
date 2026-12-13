@@ -7,4 +7,4 @@
 .ebook-topic-muscle img{object-fit:contain;padding:8px;border-radius:0}
 .ebook-footer>div>img{width:200px;height:auto;margin-bottom:24px}
 .ebook-price strong{color:var(--mint);font-size:clamp(38px,4vw,52px);letter-spacing:-.045em}
-.ebook-price .ebook-btn:disabled{cursor:default;opacity:.65;transform:none;box-shadow:none}
+

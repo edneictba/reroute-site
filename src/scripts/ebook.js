@@ -1,6 +1,4 @@
 (() => {
-  // Destino reservado para integração futura. Vendas permanecem desativadas.
-  const commerce = Object.freeze({ checkoutUrl: 'https://pay.kiwify.com.br/F6MJakF', enabled: false });
   const tabs = [...document.querySelectorAll('[data-sample]')];
   const sample = document.querySelector('.real-sample');
   tabs.forEach((tab, index) => {
@@ -16,12 +14,6 @@
       tabs[next].focus(); tabs[next].click();
     });
   });
-  const checkout = document.querySelector('.ebook-price button');
-  if (checkout) {
-    checkout.dataset.checkoutUrl = commerce.checkoutUrl;
-    checkout.disabled = !commerce.enabled;
-  }
-
   const nav = document.querySelector('.ebook-nav');
   const updateNav = () => nav?.classList.toggle('is-scrolled', window.scrollY > 24);
   updateNav();
