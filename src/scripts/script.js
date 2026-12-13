@@ -5,6 +5,15 @@ const getTranslation = (key, fallback = '') => window.rerouteI18n?.t(key) || fal
 
 // Carry only acquisition parameters to the verified app origin.
 const acquisitionParams = new URLSearchParams(window.location.search);
+
+document.querySelectorAll('.signup-artwork-link').forEach((link) => {
+  const destination = new URL('https://www.reroute.com.br/caneta');
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach((key) => {
+    const value = acquisitionParams.get(key);
+    if (value && value.length <= 160 && /^[\p{L}\p{N} _.,~+%-]+$/u.test(value)) destination.searchParams.set(key, value);
+  });
+  link.href = destination.href;
+});
 document.querySelectorAll('[data-app-access]').forEach((link) => {
   const destination = new URL(link.href);
   if (destination.origin !== 'https://app.reroute.com.br') return;
