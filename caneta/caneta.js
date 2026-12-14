@@ -18,4 +18,15 @@
     details.href = guide.href;
   }
 
+  // Reserva espaço ao final da página enquanto a barra de consentimento estiver visível (não cobre oferta/rodapé).
+  const syncConsentBarSpace = () => {
+    const bar = document.querySelector('.cookie-consent');
+    const height = bar && !bar.hidden ? Math.ceil(bar.getBoundingClientRect().height) : 0;
+    document.documentElement.style.setProperty('--cookie-bar-h', (height + 8) + 'px');
+  };
+  if (typeof MutationObserver === 'function' && document.body && typeof window.addEventListener === 'function') {
+    window.addEventListener('resize', syncConsentBarSpace);
+    new MutationObserver(syncConsentBarSpace).observe(document.body, { childList: true, attributes: true, subtree: true, attributeFilter: ['hidden'] });
+    syncConsentBarSpace();
+  }
 })();

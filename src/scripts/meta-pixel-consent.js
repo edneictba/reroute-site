@@ -39,12 +39,21 @@
     }
   };
 
+  // Textos curtos da barra compacta (somente /caneta). Os rótulos completos permanecem como aria-label.
+  const compactCopy = {
+    pt: { body: 'Utilizamos cookies de marketing e análise, com sua autorização.', privacy: 'Saiba mais na Política de Privacidade.', reject: 'Recusar', accept: 'Aceitar' },
+    es: { body: 'Usamos cookies de marketing y análisis, con tu autorización.', privacy: 'Más información en la Política de Privacidad.', reject: 'Rechazar', accept: 'Aceptar' },
+    en: { body: 'We use marketing and analytics cookies, with your permission.', privacy: 'Learn more in our Privacy Policy.', reject: 'Reject', accept: 'Accept' }
+  };
+
   let pixelEnabled = false;
   let metricoolEnabled = false;
   let pageViewTracked = false;
   let leadTracked = false;
   let banner = null;
   let previousFocus = null;
+  // Layout compacto (barra no rodapé, sem bloquear a página) somente na página comercial /caneta.
+  const compactBar = document.body.classList.contains('caneta-page');
 
   const getLanguage = () => {
     const language = window.rerouteI18n?.getLanguage?.() || document.documentElement.lang || 'pt';
@@ -141,13 +150,18 @@
   const renderBanner = () => {
     if (!banner) return;
     const language = getLanguage();
-    const text = copy[language];
+    const full = copy[language];
+    const text = compactBar ? { ...full, ...compactCopy[language] } : full;
     const decision = readConsent();
     banner.querySelector('[data-cookie-title]').textContent = text.title;
     banner.querySelector('[data-cookie-body]').textContent = text.body;
     banner.querySelector('[data-cookie-privacy]').textContent = text.privacy;
     banner.querySelector('[data-cookie-reject]').textContent = text.reject;
     banner.querySelector('[data-cookie-accept]').textContent = text.accept;
+    if (compactBar) {
+      banner.querySelector('[data-cookie-reject]').setAttribute('aria-label', full.reject);
+      banner.querySelector('[data-cookie-accept]').setAttribute('aria-label', full.accept);
+    }
     banner.querySelector('[data-cookie-current]').textContent = decision?.status === 'accepted'
       ? text.currentAccepted
       : decision?.status === 'rejected'
@@ -161,7 +175,7 @@
     renderBanner();
     banner.hidden = false;
     document.body.classList.add('cookie-consent-open');
-    banner.querySelector('[data-cookie-reject]')?.focus({ preventScroll: true });
+    if (!compactBar || restoreFocus) banner.querySelector('[data-cookie-reject]')?.focus({ preventScroll: true });
   };
 
   const hideBanner = () => {
@@ -186,7 +200,7 @@
     banner.className = 'cookie-consent';
     banner.hidden = true;
     banner.setAttribute('role', 'dialog');
-    banner.setAttribute('aria-modal', 'true');
+    banner.setAttribute('aria-modal', compactBar ? 'false' : 'true');
     banner.setAttribute('aria-labelledby', 'cookieConsentTitle');
     banner.innerHTML = `
       <div class="cookie-consent__backdrop" aria-hidden="true"></div>
@@ -200,6 +214,13 @@
           <button type="button" data-cookie-accept></button>
         </div>
       </div>`;
+    if (compactBar) {
+      const text = document.createElement('div');
+      text.className = 'cookie-consent__text';
+      const body = banner.querySelector('[data-cookie-body]');
+      body.before(text);
+      text.append(body, document.createTextNode(' '), banner.querySelector('[data-cookie-privacy]'));
+    }
     document.body.appendChild(banner);
     banner.querySelector('[data-cookie-reject]').addEventListener('click', () => choose('rejected'));
     banner.querySelector('[data-cookie-accept]').addEventListener('click', () => choose('accepted'));

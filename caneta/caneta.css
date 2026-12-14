@@ -34,3 +34,23 @@
 .caneta-footer a{font-size:13px;color:#cbd5e1;text-decoration:none}
 @media(max-width:600px){.caneta-top{padding:18px 20px 12px}.caneta-top img{width:158px}.caneta-main{padding:6px 18px 30px}.caneta-proof{font-size:10px;letter-spacing:0;margin:6px 0 14px}.caneta-subtitle{font-size:14px;line-height:1.6;margin-bottom:18px}.caneta-video{width:180px;margin-bottom:16px}.caneta-buy.btn{font-size:14px;padding:16px}.caneta-kit{grid-template-columns:1fr;gap:10px}.caneta-price{text-align:left;font-size:13px}.caneta-main h1{font-size:clamp(24px,6.6vw,36px);margin-bottom:14px}}
 @media(prefers-reduced-motion:reduce){.caneta-buy.btn{transition:none;transform:none}}
+/* Consentimento: barra compacta no rodapé, somente em /caneta (não bloqueia a página). */
+html:has(body.caneta-page.cookie-consent-open){scroll-padding-bottom:var(--cookie-bar-h,84px)}
+body.caneta-page.cookie-consent-open{overflow:auto;padding-bottom:var(--cookie-bar-h,84px)}
+.caneta-page .cookie-consent{inset:auto 0 0 0;display:block;padding:0 12px max(10px,env(safe-area-inset-bottom));pointer-events:none}
+.caneta-page .cookie-consent__backdrop{display:none}
+.caneta-page .cookie-consent__panel{pointer-events:auto;width:min(860px,100%);max-height:none;overflow:visible;margin:0 auto;padding:10px 14px;border-radius:16px;display:flex;align-items:center;gap:16px;box-shadow:0 -6px 28px rgba(0,0,0,.5)}
+.caneta-page .cookie-consent__panel h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+.caneta-page .cookie-consent__text{flex:1 1 auto;min-width:0;font-size:13px;line-height:1.4;color:var(--muted)}
+.caneta-page .cookie-consent__text p,.caneta-page .cookie-consent__text a{display:inline;margin:0;font-size:inherit;line-height:inherit}
+.caneta-page .cookie-consent__current{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0!important;padding:0}
+.caneta-page .cookie-consent__actions{flex:0 0 auto;display:grid;grid-template-columns:repeat(2,minmax(96px,1fr));gap:8px;margin:0}
+.caneta-page .cookie-consent__actions button{min-height:40px;padding:7px 14px;border-radius:12px;font-size:13px}
+@media(max-width:640px){
+.caneta-page .cookie-consent{padding:0 6px max(6px,env(safe-area-inset-bottom))}
+.caneta-page .cookie-consent__panel{flex-direction:column;align-items:stretch;gap:7px;padding:8px 10px;border-radius:14px}
+.caneta-page .cookie-consent__text{font-size:11.5px;line-height:1.35}
+.caneta-page .cookie-consent__actions{grid-template-columns:1fr 1fr;gap:8px}
+.caneta-page .cookie-consent__actions button{min-height:38px;padding:5px 8px;font-size:12.5px;border-radius:11px}
+}
+.caneta-footer .cookie-preferences-link{font-size:13px;font-weight:600;color:#cbd5e1;text-decoration-color:rgba(203,213,225,.4)}
