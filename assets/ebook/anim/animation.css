@@ -1,0 +1,4 @@
+.ebook-anim{position:relative;width:min(100%,520px);aspect-ratio:1/1;margin:0 auto}
+.ebook-anim img,.ebook-anim video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+@media(max-width:767px){.ebook-anim{width:min(100%,420px)}}
+.ebook-anim.is-flat{mix-blend-mode:screen;-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent 100%);mask-image:radial-gradient(closest-side,#000 82%,transparent 100%)}

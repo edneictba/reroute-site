@@ -19,6 +19,8 @@
   <meta name="twitter:image" content="https://www.reroute.com.br/assets/ebook/og-capa.jpg" />
   <link rel="icon" href="/assets/images/favicon-reroute-source-final.png" />
   <link rel="stylesheet" href="/src/styles/ebook.css?v=4" />
+  <link rel="stylesheet" href="/assets/ebook/anim/animation.css" />
+  <script src="/assets/ebook/anim/animation.js" defer></script>
   <link rel="stylesheet" href="/caneta/consent-shared.css">
   <script src="/src/scripts/meta-pixel-consent.js" defer></script>
   <script src="/caneta/commercial-analytics.js" data-vercel-enabled="true" defer></script>
@@ -45,7 +47,10 @@
         </div>
         <div class="ebook-hero-visual">
           <div class="ebook-glow"></div>
-          <div class="ebook-cover-wrap"><img src="/assets/ebook/capa-holograma-final.webp" alt="Capa real de A Rota da Caneta — V1.6" width="1312" height="1856" fetchpriority="high" /></div>
+          <div class="ebook-anim" role="img" aria-label="Livro A Rota da Caneta abrindo e folheando algumas páginas">
+            <img id="ebook-anim-poster" src="/assets/ebook/anim/reroute-ebook-livro-3d-poster.webp" width="720" height="720" alt="" decoding="async" fetchpriority="high" />
+            <video id="ebook-anim-video" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true" hidden width="720" height="720"></video>
+          </div>
           <div class="ebook-float-card ebook-float-top"><b>24</b><span>fichas<br />hormonais</span></div>
           <div class="ebook-float-card ebook-float-bottom"><span class="pulse-dot"></span><span>Feito para<br /><b>consultar</b></span></div>
         </div>
