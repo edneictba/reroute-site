@@ -17,7 +17,7 @@ const run = (query, consent) => {
     Element: class {}
   };
   vm.runInNewContext(script, context);
-  clicks.click();
+  clicks.click?.();
   return { link, calls };
 };
 
@@ -29,7 +29,7 @@ assert.equal(url.searchParams.get('utm_campaign'), 'caneta lançamento');
 assert.equal(url.searchParams.size, 5);
 assert.equal(url.searchParams.has('email'), false);
 assert.equal(url.searchParams.has('redirect'), false);
-assert.deepEqual(accepted.calls.map(args => args[1]), ['CanetaView', 'CanetaCheckoutClick']);
+assert.deepEqual(accepted.calls, []); // Commercial events are owned by the shared adapter.
 assert(accepted.calls.every(args => args[0] === 'trackCustom'));
 assert.equal(run('', 'rejected').calls.length, 0);
 assert.equal(run('', undefined).calls.length, 0);
@@ -41,5 +41,6 @@ assert(!/<form\b/.test(html));
 assert(!/\bautoplay\b/.test(html));
 assert(html.includes('preload="metadata"'));
 assert(html.includes('/src/scripts/meta-pixel-consent.js'));
-assert(html.includes('/src/scripts/analytics.js'));
+assert(html.includes('/caneta/commercial-analytics.js'));
+assert(!html.includes('/src/scripts/analytics.js')); // One consent-gated commercial collector.
 console.log('Caneta: UTMs seguras, checkout fixo, consentimento, eventos comerciais sem Lead/Purchase e estrutura PASS.');

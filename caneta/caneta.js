@@ -18,18 +18,4 @@
     details.href = guide.href;
   }
 
-  // Existing first-party analytics records pagePath=/caneta and the named CTA.
-  // Consent-gated Meta events are commercial, never Lead or Purchase.
-  let viewSent = false;
-  const commercialEvent = (name) => {
-    if (window.REROUTE_MARKETING?.getConsent()?.status !== 'accepted' || typeof window.fbq !== 'function') return false;
-    window.fbq('trackCustom', name, { content_name: 'A Rota da Caneta', content_category: 'guia_digital', page_path: '/caneta' });
-    return true;
-  };
-  const trackView = () => { if (!viewSent) viewSent = commercialEvent('CanetaView'); };
-  trackView();
-  document.addEventListener('click', (event) => {
-    if (event.target instanceof Element && event.target.closest('[data-cookie-accept]')) trackView();
-  });
-  checkout.addEventListener('click', () => commercialEvent('CanetaCheckoutClick'));
 })();
