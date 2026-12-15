@@ -165,3 +165,11 @@ Continuidade assumida pelo Claude após o limite do Codex. Substitui o estado "s
 - Não foi realizada compra/pagamento de teste, nem envio de formulário real (efeitos reais). Ativação de vendas na Kiwify é externa e não foi alterada por este trabalho.
 - Aprovação profissional (médica/nutricional/jurídica) continua pendente; rodapé do `/ebook` mantém o aviso. Leitor online protegido pendente. `sitemap.xml` não inclui `/ebook`.
 - `AGENTS.md` (adendo do Codex), `docs/LP-EBOOK-02-auditoria.md`, `docs/superpowers/`, `previews/`, scripts `ebook-*` e `dist/` seguem locais/não versionados por não pertencerem à publicação.
+
+## Funil comercial /caneta e /ebook — dezembro de 2026
+
+- Barra de consentimento compacta em `/caneta` publicada em `c92e05b` (94 px mobile, 62 px desktop). Não refazer. Pendência JSON-LD/CSP registrada em `docs/PENDENCIA-JSONLD-CSP.md`, ainda sem correção.
+- Ajuste 2: o site **não dispara mais `InitiateCheckout`** (removido de `caneta/commercial-analytics.js`, clique no checkout Kiwify). O evento fica a cargo do rastreamento do próprio checkout, evitando duplicidade. Preservados: Meta Pixel, PageView, ViewContent, CommercialCheckoutClick (Pixel, Clarity e first-party), Vercel Analytics, UTMs, link `https://pay.kiwify.com.br/F6MJakF` e consentimento. `scripts/commercial-analytics-test.cjs` exige 0 `InitiateCheckout` e 1 `CommercialCheckoutClick`.
+- Não reintroduzir `InitiateCheckout` no site sem decisão do proprietário.
+- Clarity segue desativado (`clarityPolicyApproved = false`) até esclarecer os termos. O plano Vercel Hobby é restrito a uso não comercial: decisão sobre Pro pendente.
+- Beacon do Cloudflare Insights é injetado na borda antes do consentimento (bloqueado pela CSP); desligar só no painel do Cloudflare, se desejado.

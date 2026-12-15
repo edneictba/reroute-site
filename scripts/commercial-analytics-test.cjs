@@ -18,7 +18,8 @@ for(const page of ['/caneta','/ebook']) {
  const c=setup(page,true);assert.equal(c.scripts.length,0);c.accept();c.accept();
  assert.equal(c.scripts.length,1);assert.equal(c.scripts[0].src,'https://www.clarity.ms/tag/zspfh6wjnk');
  assert.equal(c.masks['data-clarity-mask'],'true');c.click();c.click();
- assert.equal(c.context.window.clarity.q.filter(c=>c[0]==='event'&&c[1]==='InitiateCheckout').length,1);
+ assert.equal(c.context.window.clarity.q.filter(c=>c[0]==='event'&&c[1]==='CommercialCheckoutClick').length,1);
+ assert.equal(c.context.window.clarity.q.filter(c=>c[0]==='event'&&c[1]==='InitiateCheckout').length,0);
  c.deny();c.tick();assert.equal(c.context.window.clarity.q.filter(c=>c[0]==='stop').length,1);
  const unsafe=setup(page,true);unsafe.context.location.search='?utm_term=private-health';unsafe.accept();assert.equal(unsafe.scripts.length,0);
  const blocked=setup(page);blocked.accept();assert.equal(blocked.scripts.length,0);
@@ -29,7 +30,7 @@ for(const page of ['/caneta','/ebook']) {
  const s=setup(page);s.click();assert.equal(s.calls.length,0);
  s.accept();s.accept();s.click();s.click();s.scroll();s.scroll();
  assert.equal(s.calls.filter(c=>c[1]==='ViewContent').length,1);
- assert.equal(s.calls.filter(c=>c[1]==='InitiateCheckout').length,1);
+ assert.equal(s.calls.filter(c=>c[1]==='InitiateCheckout').length,0);
  assert.equal(s.calls.filter(c=>c[1]==='CommercialCheckoutClick').length,1);
  assert(!s.calls.some(c=>['Purchase','Lead','PageView'].includes(c[1])));
  assert(!JSON.stringify(s.calls).includes('secret'));
@@ -58,6 +59,7 @@ void (async () => {
  s.accept();s.click();
  await new Promise(resolve=>setImmediate(resolve));
  assert.equal(payloads.length,2);
+ assert.equal(payloads.filter(p=>p.eventName==='cta_click'&&p.eventData.name==='CommercialCheckoutClick').length,1);
  const {validateAnalyticsEvent}=require('../server/analytics-event');
  for(const p of payloads){assert(validateAnalyticsEvent(p));assert.equal(p.utmSource,'instagram');assert(!JSON.stringify(p).includes('private-health'));}
  s.deny();s.details();await new Promise(resolve=>setImmediate(resolve));assert.equal(payloads.length,2);

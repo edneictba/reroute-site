@@ -101,7 +101,6 @@
     try { target = new URL(link.href); } catch { return; }
     if (target.origin === 'https://pay.kiwify.com.br' && target.pathname === '/F6MJakF') {
       send('CommercialCheckoutClick');
-      send('InitiateCheckout', true);
     } else if (page === '/caneta' && target.origin === location.origin && target.pathname.replace(/\/$/, '') === '/ebook') {
       send('GuideDetailsClick');
     }
