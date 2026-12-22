@@ -171,3 +171,6 @@ fs.writeFileSync(
 );
 
 console.log(`Build concluido em dist/.${localPortalEnabled ? ' Portal local habilitado.' : ''}`);
+
+// Versão de lançamento (/lancamento/): gerada à parte, sem alterar nada acima.
+require('./build-lancamento').run();

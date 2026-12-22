@@ -1,0 +1,64 @@
+/* Rodapé institucional no /app/ — regras .footer* extraídas de src/styles/style.css (mesmo visual da Home). */
+.footer{--line:rgba(255,255,255,.14);--muted:#b8cbda;--mint:#9fffc2;--cyan:#22d3ee;color:#b8cbda;font-family:inherit}
+.footer .container{width:min(1180px,calc(100% - 48px));margin:0 auto;max-width:none}
+.footer a{border-bottom:0}
+.footer{padding:44px 0;background:#020617;border-top:1px solid var(--line)}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;color:var(--muted);font-weight:800}
+.footer img:not(.footer-logo-round){width:190px}
+.footer span{color:var(--mint)}
+
+@media (max-width:1100px){.footer-inner{flex-direction:column;text-align:center}}
+
+@media (max-width:860px){.footer img:not(.footer-logo-round){width:210px}}
+
+@media (max-width:640px){.footer-inner{gap:14px}}
+.footer{padding:56px 0;background:#020617;border-top:1px solid var(--line)}
+.footer-grid{display:grid;grid-template-columns:.9fr 1.35fr .75fr;gap:34px;align-items:start;color:var(--muted)}
+.footer-brand,.footer-legal,.footer-links{min-width:0}
+.footer-brand img:not(.footer-logo-round){width:256px;margin-bottom:18px}
+.footer p{margin:0 0 10px;line-height:1.6}
+.footer h2{margin:0 0 14px;color:#fff;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.footer-legal p{font-size:14px}
+.footer-links ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px;color:var(--mint);font-weight:900}
+.legal-links{display:grid;gap:10px}
+.legal-links a{color:#fff;font-weight:850;text-decoration:underline;text-decoration-color:rgba(34,211,238,.45);text-underline-offset:4px}
+.legal-links a:hover{color:var(--cyan)}
+.footer-location{display:inline-flex;margin:0 0 12px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:rgba(255,255,255,.8);font-size:13px;font-weight:850;letter-spacing:.02em;background:rgba(255,255,255,.045)}
+.footer-stamp{display:inline-block;margin:0 0 14px;padding:10px 14px;border:1px solid rgba(255,255,255,.1);border-radius:14px;color:rgba(255,255,255,.76);font-size:13px;font-weight:800;line-height:1.45;background:rgba(255,255,255,.035)}
+.footer-logo-round{display:block;width:clamp(110px,10vw,150px);height:auto;object-fit:contain;margin:0 auto 28px}
+.footer-bottom{display:grid;gap:4px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13px}
+.footer-bottom p{margin:0}
+
+@media (max-width:900px){.footer-grid{grid-template-columns:1fr}.footer-brand img{margin-inline:auto}.footer-grid{text-align:center}.footer-links ul{justify-items:center}}
+.cookie-preferences-link{padding:0;border:0;background:none;color:#fff;font:inherit;font-weight:850;text-align:left;text-decoration:underline;text-decoration-color:rgba(34,211,238,.45);text-underline-offset:4px;cursor:pointer}
+.cookie-preferences-link:hover{color:var(--cyan)}
+.cookie-preferences-link:focus-visible{outline:3px solid var(--cyan);outline-offset:4px;border-radius:4px}
+@media (max-width:640px){.cookie-preferences-link{width:100%;text-align:center}}
+.footer .footer-health-note{font-size:12px;color:#8ea3b5;max-width:640px;margin:0 auto 6px}
+
+/* Rodape compacto: apenas apresentacao institucional, sem alterar links ou avisos. */
+.footer{padding:36px 0 22px}
+.footer .footer-grid{grid-template-columns:minmax(200px,.9fr) minmax(0,1.7fr) minmax(220px,1fr);gap:32px;align-items:start;text-align:left}
+.footer .footer-brand .footer-logo-horizontal{display:block;width:250px;max-width:100%;height:auto;object-fit:contain;margin:-7px 0 10px;border:0;border-radius:0;background:none}
+.footer .footer-brand p{font-size:14px;margin:0 0 6px}
+.footer .footer-location{display:block;padding:0;margin:0;border:0;border-radius:0;background:none;font-size:13px;line-height:1.6}
+.footer h2{margin:0 0 12px;font-size:14px;line-height:1.4;letter-spacing:.07em}
+.footer .footer-legal p{font-size:14px;line-height:1.65;margin:0 0 10px}
+.footer .footer-links ul{gap:4px;margin:0 0 12px;justify-items:start;font-size:14px;line-height:1.5}
+.footer .legal-links{gap:2px}
+.footer .legal-links a,.footer .cookie-preferences-link{display:block;width:fit-content;max-width:100%;padding:4px 0;font-size:14px;line-height:1.5;text-align:left;overflow-wrap:anywhere}
+.footer .footer-bottom{gap:3px;margin-top:24px;padding-top:16px;font-size:12px;line-height:1.6}
+.footer .footer-bottom p{margin:0}
+@media(max-width:900px){
+ .footer .footer-grid{grid-template-columns:1fr;gap:26px;text-align:left}
+ .footer .footer-brand .footer-logo-horizontal{width:250px;margin-left:0;margin-right:0}
+ .footer .footer-legal{max-width:650px}
+ .footer .legal-links a,.footer .cookie-preferences-link{min-height:44px;display:flex;align-items:center;padding:8px 0}
+ .footer .footer-bottom{margin-top:24px}
+}
+@media(max-width:480px){
+ .footer{padding:30px 0 20px}
+ .footer .footer-brand .footer-logo-horizontal{width:230px}
+ .footer .footer-grid{gap:24px}
+ .footer .footer-bottom{font-size:11px}
+}

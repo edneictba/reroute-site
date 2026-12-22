@@ -1,0 +1,21 @@
+/* Seletor de idioma (PT/EN/ES) para páginas que não carregam style.css. Regras idênticas às da Home. */
+.language-switcher{position:relative;flex:0 0 auto;font-family:inherit}
+.language-switcher__trigger,.language-switcher__menu button{display:flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.055);color:#fff;font:inherit;cursor:pointer}
+.language-switcher__trigger{min-height:42px;padding:9px 11px;border-radius:14px}
+.language-flag{display:block;flex:0 0 24px;width:24px;height:16px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.language-switcher__trigger:hover,.language-switcher__menu button:hover{border-color:rgba(34,211,238,.34);background:rgba(34,211,238,.1)}
+.language-switcher__trigger strong,.language-switcher__menu strong{font-size:12px;letter-spacing:.08em}
+.language-switcher__chevron{color:rgba(255,255,255,.62);font-size:14px;transition:transform .2s ease}
+.language-switcher__trigger[aria-expanded="true"] .language-switcher__chevron{transform:rotate(180deg)}
+.language-switcher__menu{position:absolute;top:calc(100% + 10px);right:0;z-index:60;width:184px;padding:7px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(2,6,23,.98);box-shadow:0 24px 60px rgba(0,0,0,.46);backdrop-filter:blur(18px)}
+.language-switcher__menu[hidden]{display:none}
+.language-switcher__menu button{width:100%;min-height:42px;padding:9px 10px;border-color:transparent;border-radius:10px;text-align:left}
+.language-switcher__name{flex:1;min-width:0;font-size:13px;font-weight:750}
+.language-switcher__code{color:rgba(255,255,255,.58)}
+.language-switcher__menu button[aria-checked="true"]{background:linear-gradient(135deg,rgba(22,135,255,.2),rgba(34,197,94,.14));border-color:rgba(34,211,238,.22)}
+/* Páginas sem cabeçalho principal (legais, e-books, caneta): seletor flutuante no topo direito */
+.rr-lang-float{position:relative;display:flex;justify-content:flex-end;padding:12px 14px 0;z-index:60}
+.rr-lang-float .language-switcher__trigger{background:rgba(2,6,23,.82);backdrop-filter:blur(14px)}
+@media(max-width:560px){.rr-lang-float{padding:10px 10px 0}.rr-lang-float .language-switcher__trigger{min-height:38px;padding:6px 9px}}
+.lang-note{margin:10px 0 0;font-size:13px;line-height:1.5;color:#9fb6c8}
+.lang-note[hidden]{display:none}
