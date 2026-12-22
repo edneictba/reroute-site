@@ -1,0 +1,26 @@
+/* Página /ebook — duas ofertas (e-book avulso e assinatura). Escopo: #oferta */
+#oferta .ebook-offer-head{max-width:760px;margin:0 auto 38px;text-align:center}
+#oferta .ebook-offer-head .ebook-includes{justify-content:center}
+#oferta .ebook-offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:stretch;max-width:980px;margin:0 auto}
+#oferta .ebook-offer-card{position:relative;display:flex;flex-direction:column;gap:14px;padding:34px 32px;border-radius:30px;border:1px solid #ffffff24;background:#07111f}
+#oferta .ebook-offer-label{margin:0;color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+#oferta .ebook-offer-card h3{font-size:clamp(24px,2.4vw,30px);color:#fff}
+#oferta .ebook-offer-price{display:flex;align-items:baseline;gap:10px}
+#oferta .ebook-offer-price strong{color:var(--mint);font-size:clamp(40px,4.4vw,54px);letter-spacing:-.045em;line-height:1}
+#oferta .ebook-offer-price span{color:var(--muted);font-size:16px;font-weight:600}
+#oferta .ebook-offer-text{font-size:17px;color:#e6f1fb}
+#oferta .ebook-offer-fine{font-size:13.5px;line-height:1.6}
+#oferta .ebook-offer-card .ebook-btn{margin-top:auto;width:100%}
+#oferta .ebook-offer-card--featured{border-color:#64efac80;background:radial-gradient(ellipse at 80% 0,#22c55e30,transparent 60%),radial-gradient(ellipse at 0 100%,#1687ff26,transparent 60%),#07111f;box-shadow:0 0 0 1px #64efac33,0 0 60px #22c55e26,0 30px 80px #0008;transform:translateY(-8px)}
+#oferta .ebook-offer-badge{position:absolute;top:-14px;left:32px;padding:6px 14px;border-radius:99px;background:linear-gradient(110deg,#147cdb,#128c68);color:#fff;font-size:12px;font-weight:850;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 8px 24px #0d8f7a55}
+#oferta .ebook-offer-card--featured .ebook-btn{box-shadow:0 18px 55px #22c55e55}
+@media(max-width:820px){#oferta .ebook-offers{grid-template-columns:minmax(0,1fr);gap:34px}#oferta .ebook-offer-card{padding:28px 22px}#oferta .ebook-offer-card--featured{transform:none;order:-1}#oferta .ebook-offer-badge{left:22px}}
+#oferta .nw{white-space:nowrap}
+/* Navegação secundária da página /ebook (o cabeçalho principal é o .rr-nav) */
+.ebook-subnav{border-bottom:1px solid var(--line);background:#020617ed}
+.ebook-subnav nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 26px;max-width:var(--max);margin:0 auto;padding:12px 18px;font-size:14px;font-weight:750}
+.ebook-subnav nav>a:not(.ebook-btn){color:#cfe3ef;padding:6px 2px}
+.ebook-subnav nav>a:not(.ebook-btn):hover{color:#86f3d6}
+.ebook-subnav .ebook-btn{min-height:38px;padding:8px 18px;font-size:13px;margin-top:0}
+@media(max-width:767px){.ebook-subnav nav{gap:6px 16px;font-size:13px}.ebook-subnav .ebook-btn{display:none}}
+#oferta .ebook-offer-card--featured .ebook-offer-badge{background:#0b2a2f;border:1px solid #64efac80;color:#9fffc2}

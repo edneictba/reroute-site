@@ -1,0 +1,38 @@
+/* CTAs comerciais REROUTE (home + /app/): levam ao formulário de download. Escopo .rr-cta*. */
+@property --rr-a{syntax:"<angle>";initial-value:0deg;inherits:false}
+.rr-cta-main,.rr-cta-sec{box-sizing:border-box;font-family:inherit;text-decoration:none;cursor:pointer}
+a.rr-cta-main{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 36px;border:0;border-bottom:0;border-radius:99px;
+ background:linear-gradient(110deg,#147cdb,#128c68);color:#fff;font-size:16px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
+ box-shadow:0 10px 30px #0d8f7a40,inset 0 1px #ffffff3a;animation:rrCtaPulse 2.8s ease-in-out infinite;transition:filter .2s}
+a.rr-cta-main::before{content:"";position:absolute;inset:-3px;z-index:-1;border-radius:inherit;padding:3px;pointer-events:none;
+ background:conic-gradient(from var(--rr-a),transparent 0 62%,#2fe39a 80%,#c9ffe4 90%,#2fe39a 96%,transparent 100%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+ animation:rrCtaSpin 3.4s linear infinite;filter:drop-shadow(0 0 6px #2fe39a99)}
+a.rr-cta-main:hover,a.rr-cta-main:focus-visible{filter:brightness(1.1);outline:none;animation-play-state:paused}
+a.rr-cta-main:focus-visible{box-shadow:0 0 0 3px #04131b,0 0 0 6px #86f3d6}
+.rr-cta-main .rr-arrow,.rr-cta-sec .rr-arrow{display:inline-block;font-size:1.15em;line-height:1}
+.rr-cta-main .rr-arrow{animation:rrCtaArrow 1.5s ease-in-out infinite}
+a.rr-cta-sec{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border:1px solid #73ddc96b;border-bottom:1px solid #73ddc96b;border-radius:99px;
+ background:#0a282f66;color:#b8ffdf;font-size:15px;font-weight:700;letter-spacing:.01em;transition:background .2s,border-color .2s,color .2s}
+a.rr-cta-sec:hover,a.rr-cta-sec:focus-visible{background:#0f3a40aa;border-color:#86f3d6;color:#fff;outline:none}
+.rr-cta-sec .rr-arrow{transition:transform .25s}
+a.rr-cta-sec:hover .rr-arrow,a.rr-cta-sec:focus-visible .rr-arrow{transform:translateX(5px)}
+.rr-cta-row{display:flex;justify-content:center;margin:44px auto 0;padding:0}
+.rr-cta-row--page{margin:0 auto;padding:56px 24px 8px;background:transparent}
+.rr-cta-band{position:relative;padding:72px 24px;text-align:center;background:linear-gradient(180deg,#020617,#041326 55%,#020617)}
+.rr-cta-band::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#269dba44,transparent)}
+.rr-cta-band__inner{max-width:760px;margin:0 auto}
+.rr-cta-band h2.rr-cta-band__title{margin:0 0 14px;font-size:clamp(34px,5vw,60px);line-height:1.06;letter-spacing:-.04em;color:#edf6ff;font-weight:800}
+.rr-cta-band p.rr-cta-band__text{margin:0 auto 34px;max-width:560px;font-size:clamp(17px,2vw,21px);line-height:1.6;letter-spacing:normal;color:#b3c5d8}
+@keyframes rrCtaPulse{0%,100%{transform:scale(1);box-shadow:0 10px 30px #0d8f7a40,inset 0 1px #ffffff3a}50%{transform:scale(1.035);box-shadow:0 14px 46px #2fe39a66,0 0 0 7px #2fe39a14,inset 0 1px #ffffff3a}}
+@keyframes rrCtaSpin{to{--rr-a:360deg}}
+@keyframes rrCtaArrow{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
+@media(max-width:700px){a.rr-cta-main{width:100%;max-width:360px;padding:0 24px;font-size:15px}.rr-cta-band{padding:56px 20px}.rr-cta-row{margin-top:32px}a.rr-cta-sec{width:100%;max-width:360px;padding:0 18px}}
+@media(prefers-reduced-motion:reduce){a.rr-cta-main,a.rr-cta-main::before,.rr-cta-main .rr-arrow{animation:none}a.rr-cta-main::before{background:linear-gradient(90deg,#2fe39a99,#c9ffe499)}.rr-cta-sec .rr-arrow{transition:none}}
+/* Faixa horizontal compacta (Home): frase à esquerda, COMECE JÁ à direita; centralizada no mobile. */
+.rr-cta-strip{padding:56px 24px}
+.rr-cta-strip__inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:32px;padding:28px 40px;border:1px solid #93c4d52c;border-radius:24px;background:linear-gradient(140deg,#0b1a2a,#050c16);box-shadow:0 18px 45px #0004,inset 0 1px 0 #ffffff10}
+.rr-cta-strip p.rr-cta-strip__title{margin:0;font-size:clamp(24px,2.8vw,34px);line-height:1.15;letter-spacing:-.03em;font-weight:800;color:#edf6ff}
+@media(max-width:700px){.rr-cta-strip{padding:40px 20px}.rr-cta-strip__inner{flex-direction:column;justify-content:center;text-align:center;gap:22px;padding:28px 22px}.rr-cta-strip p.rr-cta-strip__title{text-align:center}}
+/* Home: faixa acima da Biblioteca — a Biblioteca já tem respiro superior próprio */
+.rr-cta-band:has(+ .rr-biblioteca){padding-bottom:36px}

@@ -1,0 +1,14 @@
+/* Banner A Rota da Caneta na abertura da Home — escopado em .rr-hero-banner */
+.rr-hero-banner{position:relative;margin:0;justify-self:center;width:min(100%,470px);isolation:isolate}
+.rr-hero-banner::before{content:"";position:absolute;inset:-9% -10%;z-index:-1;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(18,140,104,.28),rgba(20,124,219,.16) 55%,transparent 100%);filter:blur(26px);pointer-events:none}
+.rr-hero-banner img{display:block;width:100%;height:auto;aspect-ratio:1128/1394;border-radius:26px;
+  box-shadow:0 0 0 1px rgba(113,232,189,.12),0 0 34px rgba(34,211,170,.22),0 0 90px rgba(20,124,219,.18),0 28px 70px rgba(0,0,0,.45)}
+@media(max-width:860px){.rr-hero-banner{width:min(100%,400px);margin-top:6px}.rr-hero-banner img{border-radius:22px}}
+/* Banner clicável: leva ao formulário de cadastro (sem alterar a arte) */
+.rr-hero-banner__link{display:block;border:0;border-radius:26px;cursor:pointer;-webkit-tap-highlight-color:transparent;text-decoration:none}
+.rr-hero-banner__link img{transition:box-shadow .3s ease,filter .3s ease}
+@media(hover:hover){.rr-hero-banner__link:hover img{filter:brightness(1.05);box-shadow:0 0 0 1px rgba(113,232,189,.45),0 0 44px rgba(34,211,170,.42),0 0 110px rgba(20,124,219,.3),0 28px 70px rgba(0,0,0,.45)}}
+.rr-hero-banner__link:focus-visible{outline:2px solid #71e8bd;outline-offset:4px}
+@media(max-width:860px){.rr-hero-banner__link{border-radius:22px}}
+@media(prefers-reduced-motion:reduce){.rr-hero-banner__link img{transition:none}}

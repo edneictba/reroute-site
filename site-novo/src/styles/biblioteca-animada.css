@@ -1,0 +1,23 @@
+/* Biblioteca REROUTE animada — transferida de /app/ (referência aprovada: /ensaio-3d/). Escopo: section.rr-biblioteca */
+section.rr-biblioteca{position:relative;display:grid;grid-template-columns:1fr;gap:12px;align-items:center;width:100%;max-width:none;margin:0;box-sizing:border-box;
+ padding:100px 7vw 65px;min-height:auto;background:linear-gradient(0deg,#020617,#020617cc);color:#edf6ff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;scroll-margin-top:96px}
+section.rr-biblioteca::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#269dba44,transparent)}
+section.rr-biblioteca>.library-book-animation{display:block;width:100%;max-width:480px;justify-self:center;height:auto;aspect-ratio:1;object-fit:contain;background:transparent;border:0;filter:none;mix-blend-mode:screen;
+ -webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+section.rr-biblioteca>div{position:relative;z-index:2;width:100%;max-width:100%}
+section.rr-biblioteca .rr-biblioteca__kicker{display:block;margin:12px 0;font-size:12px;letter-spacing:.24em;color:#69c9ef;font-weight:400;text-transform:none}
+section.rr-biblioteca h2{font-size:43px;line-height:1.06;letter-spacing:-.05em;margin:26px 0;font-weight:700;color:#edf6ff;max-width:none;text-align:left}
+section.rr-biblioteca .lead{font-size:16px;line-height:1.7;max-width:300px;margin:16px 0;color:#b3c5d8}
+section.rr-biblioteca a.rr-biblioteca__link{position:relative;display:inline;color:#b8ffdf;text-decoration:none;border-bottom:1px solid #64eab366;padding-bottom:8px;font-size:16px}
+section.rr-biblioteca a.rr-biblioteca__link::after{content:"";position:absolute;left:0;right:0;top:50%;height:max(100%,44px);transform:translateY(-50%)}
+@media(min-width:701px){
+ section.rr-biblioteca{min-height:min(100svh,900px);padding:clamp(110px,14vh,150px) max(6vw,calc((100% - 1180px)/2)) clamp(70px,10vh,110px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,5vw,88px);row-gap:12px}
+ section.rr-biblioteca>.library-book-animation{max-width:520px}
+ section.rr-biblioteca>div{max-width:520px;justify-self:center}
+ section.rr-biblioteca h2{font-size:clamp(40px,4vw,62px)}
+ section.rr-biblioteca .lead{font-size:20px;max-width:430px}
+}
+@media(min-width:1101px){section.rr-biblioteca>.library-book-animation{width:122%;max-width:none;margin-inline:-11%}}
+section.rr-biblioteca a.rr-biblioteca__link--sec{margin-left:26px;color:#9bd8ee}
+@media(max-width:700px){section.rr-biblioteca a.rr-biblioteca__link--sec{display:block;width:fit-content;margin:22px 0 0}}

@@ -1,0 +1,7 @@
+/* Página independente /por-que-existe/ — layout original (.pain-layout em style.css); só ajusta espaçamento e CTA */
+.page-por-que-existe #por-que-existe{padding-top:72px;padding-bottom:84px}
+.page-por-que-existe .pain-cta{display:flex;justify-content:center;margin-top:48px}
+@media(max-width:860px){.page-por-que-existe #por-que-existe{padding-top:40px;padding-bottom:64px}.page-por-que-existe .pain-cta{margin-top:36px}}
+.page-por-que-existe .pain-cta-wrap{padding:0 0 84px}
+.page-por-que-existe .pain-cta-wrap .pain-cta{margin-top:0}
+.page-por-que-existe #hns{padding-bottom:56px}

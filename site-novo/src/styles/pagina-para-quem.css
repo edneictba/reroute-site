@@ -1,0 +1,4 @@
+/* Página independente /para-quem/ — só ajusta o espaçamento superior; composição da seção vem de secoes-para-quem-historia.css */
+.page-para-quem #para-quem{padding-top:56px}
+.page-para-quem main{display:block}
+@media(max-width:850px){.page-para-quem #para-quem{padding-top:36px}}
