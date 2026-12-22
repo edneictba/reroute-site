@@ -147,7 +147,7 @@
       ]
     },
     {
-      "source": "/lancamento/(.*)",
+      "source": "/lancamento(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
