@@ -41,6 +41,7 @@ const entries = [
   'politica-de-privacidade.html',
   'termos-de-uso.html',
   'aviso-legal.html',
+  'excluir-conta.html',
   'conheca',
   'ebook',
   'caneta',
