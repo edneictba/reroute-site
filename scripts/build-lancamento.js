@@ -160,6 +160,38 @@ function transformText(text, ext, file) {
   return text;
 }
 
+// Versionamento por conteúdo: CSS/JS referenciados pelo HTML ganham ?v=<hash do arquivo final>.
+// Motivo: o edge/navegador guarda CSS e JS por até 4 h (max-age=14400) e os arquivos têm URL fixa;
+// um HTML novo (max-age=0) podia combinar com CSS/JS antigos em cache. Com hash, qualquer mudança
+// no arquivo muda a URL. Substitui os ?v= manuais (que nunca mudavam). runtime-config.js fica de fora
+// (tem regra própria de cache no vercel.json).
+function versionAssets() {
+  const crypto = require('crypto');
+  const cache = new Map();
+  const hashOf = (urlPath) => {
+    if (cache.has(urlPath)) return cache.get(urlPath);
+    const abs = path.join(outDir, urlPath.slice(BASE.length + 1));
+    const h = fs.existsSync(abs) && fs.statSync(abs).isFile()
+      ? crypto.createHash('sha256').update(fs.readFileSync(abs)).digest('hex').slice(0, 10)
+      : null;
+    cache.set(urlPath, h);
+    return h;
+  };
+  let changed = 0;
+  const re = new RegExp('(\\b(?:href|src)=)(["\'])(' + BASE + '/[^"\'?#]+\\.(?:css|js))(?:\\?[^"\'#]*)?\\2', 'g');
+  for (const file of listFiles(outDir)) {
+    if (path.extname(file).toLowerCase() !== '.html') continue;
+    const before = fs.readFileSync(file, 'utf8');
+    const after = before.replace(re, (m, a, q, p) => {
+      if (/\/runtime-config\.js$/.test(p)) return m;
+      const h = hashOf(p);
+      return h ? a + q + p + '?v=' + h + q : m;
+    });
+    if (after !== before) { fs.writeFileSync(file, after); changed++; }
+  }
+  return changed;
+}
+
 function run() {
   if (!fs.existsSync(distDir)) throw new Error('dist/ não existe: rode o build oficial antes.');
   if (!fs.existsSync(overlayDir)) throw new Error('site-novo/ não encontrado.');
@@ -201,6 +233,8 @@ function run() {
     if (after !== before) fs.writeFileSync(file, after);
   }
 
+  const versioned = versionAssets();
+
   // Verificação: toda referência local de HTML/CSS precisa existir
   const missing = [];
   const checkRef = (from, ref) => {
@@ -230,6 +264,7 @@ function run() {
   if (missing.length) errors.push(`referências sem destino (${missing.length}):\n  ${[...new Set(missing)].slice(0, 40).join('\n  ')}`);
 
   const total = listFiles(outDir).length;
+  console.log(`Lancamento: ${versioned} páginas com CSS/JS versionados por hash.`);
   console.log(`Lancamento: ${total} arquivos em dist/lancamento/ (grandes mantidos na raiz: ${skippedBig.join(', ') || 'nenhum'}).`);
   if (errors.length) {
     console.error(errors.join('\n'));
