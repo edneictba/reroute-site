@@ -567,3 +567,16 @@ Pendências para revisão futura (nenhuma será executada sem nova autorização
 - Fontes novos em `site-novo/`; `scripts/build-lancamento.js` gera `dist/lancamento/` (caminhos reescritos para `/lancamento/`, falha se houver referência quebrada). `vercel.json`: `X-Robots-Tag: noindex, nofollow` em `/lancamento/*`.
 - Fora desta publicação, de propósito: backend do fluxo "link de download" (`api/register-lead.js`, `server/*`, e-mails), `/conheca` redirect, sitemap/robots, `dist/` versionado. Formulário usa a API de produção atual (o campo `source` é removido no build porque a API só aceita 4 campos).
 - A troca da home oficial depende de nova autorização.
+
+## Diretriz do proprietário — finalidade do ambiente /lancamento/ (23/12/2026)
+
+`https://www.reroute.com.br/lancamento/` é o **ambiente de homologação online**: o proprietário envia o link a pessoas selecionadas para testar página, navegação, formulários, vídeos, botões e toda a experiência antes do lançamento definitivo. Não é preciso rediscutir essa finalidade.
+
+- O preview local aprovado é a referência do ambiente de lançamento.
+- Quando o proprietário autorizar a publicação, publicar **todas** as alterações aprovadas, sem exceção. Não substituir textos ou decisões comerciais por versões anteriores e não excluir alterações por decisão própria.
+- Garantir que as funcionalidades estejam operacionais, e não apenas visualmente corretas.
+- Se uma funcionalidade depender de integração ou alteração de backend, identificar a pendência e apresentar a solução ao proprietário para autorização (não alterar o backend sem ela).
+- Preservar `noindex, nofollow` em /lancamento/, a Home oficial e os demais ambientes de produção.
+- Fluxo: `site-novo/` (overlay) + `scripts/build-lancamento.js`; PR e merge na `main`; Vercel publica. Registrar o commit de produção anterior para rollback.
+
+Estado em 23/12/2026: publicação integral do preview em /lancamento/, incluindo o CTA de cadastro "Receba o link para download" / "Quero baixar o REROUTE". Pendência técnica: o backend de produção ainda envia apenas o e-mail de boas-vindas (sem link de download); o código que alinha isso está só no preview local e aguarda autorização.
