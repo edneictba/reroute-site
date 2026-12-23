@@ -1,5 +1,5 @@
 /*
- * Componente único do CTA final de /lancamento/ (bloco de fechamento + botões de registro de interesse).
+ * Componente único do CTA final de /lancamento/ (bloco de fechamento + botões COMECE JÁ que levam ao registro de interesse).
  * Textos, destino e flag ficam SÓ aqui. É aplicado pelo build (scripts/build-lancamento.js) em todas as
  * páginas de dist/lancamento/, sem copiar HTML à mão nem duplicar o formulário.
  *
@@ -10,21 +10,15 @@ const path = require('node:path');
 
 const APP_PUBLISHED = false;
 const BASE = '/lancamento';
-const FORM_ANCHOR = 'registrar-interesse';
+const FORM_ANCHOR = 'cadastro-topo'; // âncora que JÁ existe na Home (seção do formulário)
 
+// Decisão do fundador (23/12/2026): TODOS os botões de CTA dizem "COMECE JÁ" (cabeçalho, herói, bloco final e planos).
+// O destino segue o registro de interesse (#cadastro-topo). Para mudar o texto, edite só aqui.
+const COMECE_JA = { pt: 'COMECE JÁ', en: 'GET STARTED', es: 'COMIENZA YA' };
+const COMECE_JA_SETA = { pt: 'COMECE JÁ →', en: 'GET STARTED →', es: 'COMIENZA YA →' };
 const LABELS = {
-  // Estado atual: app ainda NÃO está no Google Play -> registro de interesse.
-  interest: {
-    nav: { pt: 'Registrar interesse', en: 'Register interest', es: 'Registrar interés' },
-    main: { pt: 'Registrar meu interesse', en: 'Register my interest', es: 'Registrar mi interés' },
-    plan: { pt: 'Registrar meu interesse →', en: 'Register my interest →', es: 'Registrar mi interés →' }
-  },
-  // Estado após a publicação do app.
-  launched: {
-    nav: { pt: 'COMECE JÁ', en: 'GET STARTED', es: 'COMIENZA YA' },
-    main: { pt: 'COMECE JÁ', en: 'GET STARTED', es: 'COMIENZA YA' },
-    plan: { pt: 'Começar agora →', en: 'Start now →', es: 'Empezar ahora →' }
-  }
+  interest: { nav: COMECE_JA, main: COMECE_JA, plan: COMECE_JA_SETA },
+  launched: { nav: COMECE_JA, main: COMECE_JA, plan: COMECE_JA_SETA }
 };
 const TRIAL = {
   pt: '72 horas de experiência inicial · E-book para assinantes',
@@ -85,30 +79,44 @@ function clientScript() {
       if (t && el.textContent !== t) el.textContent = t;
     });
   }
-  function toForm() {
-    if (location.hash !== '#' + D.anchor) return;
-    var t = document.getElementById(D.anchor);
-    if (!t) return;
-    var go = function () {
-      var nav = document.querySelector('.rr-nav, header');
-      var off = (nav ? nav.getBoundingClientRect().height : 0) + 24;
-      window.scrollTo({ top: Math.max(0, t.getBoundingClientRect().top + window.pageYOffset - off) });
-    };
-    go();
-    window.addEventListener('load', function () { setTimeout(go, 150); });
-    setTimeout(go, 700);
+  // Reaproveita o mecanismo que já existe no banner da Home (signup-banner-focus.js):
+  // clicar no banner foca o campo "Seu nome" (preventScroll), rola só se preciso e destaca o campo.
+  function focusName() {
+    var banner = document.querySelector('#' + D.anchor + ' .signup-artwork-link');
+    if (banner) { banner.click(); return; }
+    var n = document.getElementById('nome');
+    if (n) n.focus({ preventScroll: true });
   }
+  function arrivedByCta() {
+    return location.hash === '#' + D.anchor || new URLSearchParams(location.search).has('origem');
+  }
+  function onArrival() {
+    if (!arrivedByCta() || !document.getElementById(D.anchor)) return; // abertura normal: nada é rolado nem focado
+    // Foca já no DOMContentLoaded (não espera vídeos/imagens) e corrige uma vez no load se o layout deslocou o campo.
+    setTimeout(focusName, 300);
+    var fix = function () {
+      var n = document.getElementById('nome'), r = n && n.getBoundingClientRect();
+      if (r && (r.top < 0 || r.bottom > window.innerHeight)) focusName();
+    };
+    if (document.readyState === 'complete') setTimeout(fix, 400); else window.addEventListener('load', function () { setTimeout(fix, 200); });
+  }
+  // Já está na Home: só rolagem + foco (sem recarregar a página).
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#' + D.anchor + '"]');
+    if (!a || !document.getElementById(D.anchor)) return;
+    e.preventDefault();
+    history.replaceState(null, '', location.pathname + location.search + '#' + D.anchor);
+    focusName();
+  }, true);
   apply();
-  document.addEventListener('DOMContentLoaded', function () { apply(); toForm(); });
+  document.addEventListener('DOMContentLoaded', function () { apply(); onArrival(); });
   window.addEventListener('reroute:languagechange', function (e) { apply(e && e.detail && e.detail.language); });
-  window.addEventListener('hashchange', toForm);
 })();
 `;
 }
 
 const CSS = `/* Gerado por scripts/lancamento-cta.js — não editar. */
 .rr-final-cta a.rr-cta-main{white-space:normal;text-align:center;line-height:1.2;padding-top:12px;padding-bottom:12px}
-#${FORM_ANCHOR}{scroll-margin-top:110px}
 `;
 
 /**
@@ -145,20 +153,13 @@ function applyFinalCta({ outDir, listFiles, rel, errors }) {
     let trial = 0;
     html = html.replace(/<p>72 horas de experiência inicial · E-book incluso<\/p>/g, () => { trial++; return `<p>${span('trial', TRIAL.pt)}</p>`; });
 
-    // 4) Âncora no formulário (apenas na Home, onde ele existe) — sem duplicar o formulário.
-    if (r === 'index.html') {
-      const a = '<div class="container waitlist-box reveal">';
-      if (html.split(a).length - 1 !== 1) errors.push('cta-final: card do formulário não encontrado na Home (1 esperado)');
-      html = html.replace(a, `<div class="container waitlist-box reveal" id="${FORM_ANCHOR}">`);
-    }
-
-    // 5) Bloco final antes do rodapé (ou depois do </main> quando a página não tem rodapé).
+    // 4) Bloco final antes do rodapé (ou depois do </main> quando a página não tem rodapé).
     const band = bandHtml(origin, L);
     if (/<footer[\s>]/.test(html)) html = html.replace(/<footer[\s>]/, (m) => band + m);
     else if (/<\/main>/.test(html)) html = html.replace('</main>', `</main>${band}`);
     else { errors.push(`cta-final: sem footer nem </main> em ${r}`); continue; }
 
-    // 6) CSS/JS do componente em todas as páginas.
+    // 5) CSS/JS do componente em todas as páginas.
     const cssLink = (rel0) => `<link rel="stylesheet" href="${BASE}/src/styles/${rel0}">`;
     const needBandCss = !/cta-comercial\.css/.test(html);
     const cssBlock = `${needBandCss ? cssLink('cta-comercial.css') : ''}${cssLink('cta-final.css')}`;
