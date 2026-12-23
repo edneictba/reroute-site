@@ -213,3 +213,11 @@ section.plans .plan-card--featured{border-color:#2fd9c880;background:radial-grad
 /* Abertura: aproxima conteudo do menu sem mudar escala ou altura do palco. */
 @media(min-width:701px){main>section:first-child>div:first-child{position:relative;top:calc(-1 * min(110px,10vh))}.no-webgl .hero-fallback{transform:translateY(-36px)}}
 @media(max-width:700px){main>section:first-child{padding-top:104px}}
+
+/* App compacto: alturas guiadas pelas midias, sem alterar sua escala. */
+main>section:first-child{min-height:640px;padding-top:116px;padding-bottom:40px;align-items:center}
+main>section:first-child>div:first-child{top:0}
+.app-showcase{min-height:0;padding-top:28px;padding-bottom:28px}
+.plans,.book,.launch-contact{min-height:0;padding-top:48px;padding-bottom:48px}
+@media(max-width:700px){main>section:first-child{padding-top:104px;padding-bottom:28px;align-items:flex-start}.app-showcase{padding-top:24px;padding-bottom:24px;gap:24px}.plans,.book,.launch-contact{min-height:0;padding-top:28px;padding-bottom:28px}}
+@media(min-width:701px){main>section:first-child{align-items:flex-start}}

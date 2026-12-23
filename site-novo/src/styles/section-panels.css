@@ -46,3 +46,30 @@ body.page-historia #historia .founder-photo-slot--secondary{background:transpare
 /* Recorte apenas do canto superior direito da foto frontal; geometria preservada. */
 body.rr-unified-panels #historia .founder-photo-slot--secondary{border-top-right-radius:36px;clip-path:inset(0 round 32px 36px 32px 32px)}
 @media(max-width:420px){body.rr-unified-panels #historia .founder-photo-slot--secondary{border-top-right-radius:28px;clip-path:inset(0 round 24px 28px 24px 24px)}}
+/* Ritmo entre secoes: 40px desktop / 28px mobile; medidas internas preservadas. */
+body.rr-unified-panels{--section-space:20px}
+body.rr-unified-panels main>section:has(>.container),body.rr-unified-panels main>section:has(>.ebook-container){padding-top:var(--section-space);padding-bottom:var(--section-space);min-height:0}
+body.rr-unified-panels .official-hero{margin-bottom:var(--section-space)}
+body.rr-unified-panels #biblioteca,body.rr-unified-panels #suporte{margin-top:var(--section-space);margin-bottom:var(--section-space)}
+body.page-historia.rr-unified-panels #historia{padding-bottom:var(--section-space)}
+body.rr-unified-panels .pain-cta{margin-top:0}
+body.rr-unified-panels main>.rr-cta-band{margin-top:var(--section-space);margin-bottom:var(--section-space)}
+@media(max-width:700px){body.rr-unified-panels{--section-space:14px}}
+/* Distancia visivel unica; neutraliza padding acumulado das secoes antigas. */
+body.rr-unified-panels{--card-distance:48px}
+body.rr-unified-panels main>section:has(>.container),body.rr-unified-panels main>section:has(>.ebook-container){padding-top:var(--card-distance)!important;padding-bottom:0!important;min-height:0!important}
+body.rr-unified-panels .official-hero{margin-bottom:0}
+body.rr-unified-panels #biblioteca,body.rr-unified-panels #suporte{margin-top:var(--card-distance);margin-bottom:0}
+body.rr-unified-panels main>.rr-cta-band{margin-top:var(--card-distance);margin-bottom:0}
+@media(max-width:700px){body.rr-unified-panels{--card-distance:28px}}
+/* Reels de apresentacao na abertura do ebook. */
+body.rr-unified-panels .ebook-reels-visual{position:relative;display:flex;justify-content:center;align-items:center;padding:0}
+.ebook-reels-visual .ebook-presentation{display:block;width:min(100%,300px);height:auto;aspect-ratio:9/16;object-fit:contain;border:1px solid #8ec8d733;border-radius:24px;background:#020617}
+.ebook-presentation-play{position:absolute;inset:auto 20px 70px;padding:14px;border:1px solid #65dfcf66;border-radius:16px;background:#061822;color:#fff;font:inherit;cursor:pointer}
+@media(max-width:767px){.ebook-reels-visual .ebook-presentation{width:min(100%,250px)}}
+/* Home sem suporte: respiro compacto entre cadastro e rodape. */
+body.rr-unified-panels main>#cadastro-topo:last-child{margin-bottom:var(--card-distance,48px)}
+/* Biblioteca Home reutiliza o CTA secundario da Historia. */
+body.rr-unified-panels #biblioteca .rr-cta-row{display:flex;justify-content:center;width:100%;margin:32px 0 0;padding:0}
+body.rr-unified-panels #biblioteca .rr-cta-sec .rr-arrow{display:inline-flex;align-items:center;justify-content:center;align-self:center;margin:0;padding:0;line-height:1;letter-spacing:0;vertical-align:middle}
+body.rr-unified-panels #biblioteca .rr-cta-sec{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif}
