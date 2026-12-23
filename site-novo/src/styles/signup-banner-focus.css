@@ -1,0 +1,4 @@
+#cadastro-topo .signup-artwork-link{cursor:pointer}
+#cadastro-topo #nome.signup-name-highlight{border-color:#22d3ee;box-shadow:0 0 0 5px #22d3ee26;animation:signup-name-pulse 1.1s ease-in-out 3}
+@keyframes signup-name-pulse{50%{border-color:#65dfcf;box-shadow:0 0 0 7px #22d3ee35}}
+@media(prefers-reduced-motion:reduce){#cadastro-topo #nome.signup-name-highlight{animation:none}}

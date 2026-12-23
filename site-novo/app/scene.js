@@ -240,7 +240,13 @@ function layoutHero(){
  const w=Math.max(120,x1-x0),h=Math.max(120,y1-y0);
  let H=Math.min(h*.86,w/1.25,720);
  if(mob)H=Math.min(w/1.25,Math.max(h*.97,250));
- area.H=H;area.cx=(x0+x1)/2;area.cy=mob?y0+H*.52:Math.max(y0+H*.5+16,(y0+y1)/2-Math.min(110,innerHeight*.10));
+ const navB=(document.querySelector('.nav')?.getBoundingClientRect().bottom)||92;
+ const topSafe=Math.max(92,navB)+30;
+ const cyDesk=Math.max(topSafe+H*.56,(H*1.15+150)/2);
+ const compactHeight=Math.ceil(mob?bottom+H*1.15+54:Math.max(640,cyDesk+H*.64+48));
+ const compactValue=compactHeight+'px';
+ if(hero.style.minHeight!==compactValue){hero.style.minHeight=compactValue;requestAnimationFrame(()=>ScrollTrigger.refresh());}
+ area.H=H;area.cx=(x0+x1)/2;area.cy=mob?y0+H*.52:cyDesk;
  document.documentElement.dataset.heroRegion=[x0,y0,x1,y1].map(Math.round).join(',');
 }
 layoutHero();let lastIW=innerWidth,lastIH=innerHeight;addEventListener('resize',()=>{if(innerWidth!==lastIW||Math.abs(innerHeight-lastIH)>140){lastIW=innerWidth;lastIH=innerHeight;layoutHero()}});addEventListener('load',layoutHero);
