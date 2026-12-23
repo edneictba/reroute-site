@@ -21,3 +21,9 @@ O fluxo "link de download por e-mail" desenvolvido no preview (`api/register-lea
 
 ## Troca da home (futura, depende de autorização)
 Promover o conteúdo de `site-novo/` para a raiz exige: sobrepor os arquivos na raiz, remover o prefixo no build e rever sitemap/canonicals/redirects. Não faz parte desta entrega.
+
+## Atualização 23/12/2026 — cadastro e planos
+
+- `/lancamento/app`: preços em dois cards (plano mensal e anual), botões "Começar agora →" para o cadastro; nota de que o app ainda não está no Google Play e de que quem assinar ganha o e-book.
+- Home: removidos "Conhecer a proposta ↓" e a frase abaixo do botão; botão da Biblioteca em destaque; cadastro agora comunica registro de interesse e lançamento previsto (sem prometer download imediato), em PT, EN e ES.
+- Back-end inalterado: a API de produção continua aceitando só `email, name, turnstileToken, whatsapp` e enviando o e-mail de boas-vindas.
