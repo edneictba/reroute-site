@@ -1,0 +1,10 @@
+/* Fond continu partage, uniquement pages institutionnelles et commerciales. */
+body.rr-route-background{isolation:isolate;background:#020617}
+body.rr-route-background::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background: url('/assets/images/site-navigation-bg.svg') center/cover no-repeat,radial-gradient(ellipse at 10% 48%,rgba(22,135,255,.075),transparent 55%),radial-gradient(ellipse at 90% 35%,rgba(34,197,140,.05),transparent 52%),linear-gradient(150deg,#040d18,#020617 65%)}
+body.rr-route-background main,body.rr-route-background main>section,body.rr-route-background #historia,body.rr-route-background .official-section{background:transparent}
+body.rr-route-background>.footer,body.rr-route-background .ebook-footer{background:rgba(2,6,23,.35)}
+@media(max-width:700px){body.rr-route-background::before{background-size:auto 100%,auto,auto,auto;background-position:45% center,center,center,center;opacity:.85}}
+
+/* Mesma camada ao longo da pagina: movimento leve sincronizado com o scroll. */
+body.rr-route-background::before{inset:-90px 0;transform:translate3d(0,var(--route-drift,0px),0)}
+@media(prefers-reduced-motion:reduce){body.rr-route-background::before{transform:none}}

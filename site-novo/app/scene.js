@@ -240,7 +240,7 @@ function layoutHero(){
  const w=Math.max(120,x1-x0),h=Math.max(120,y1-y0);
  let H=Math.min(h*.86,w/1.25,720);
  if(mob)H=Math.min(w/1.25,Math.max(h*.97,250));
- area.H=H;area.cx=(x0+x1)/2;area.cy=mob?y0+H*.52:(y0+y1)/2;
+ area.H=H;area.cx=(x0+x1)/2;area.cy=mob?y0+H*.52:Math.max(y0+H*.5+16,(y0+y1)/2-Math.min(110,innerHeight*.10));
  document.documentElement.dataset.heroRegion=[x0,y0,x1,y1].map(Math.round).join(',');
 }
 layoutHero();let lastIW=innerWidth,lastIH=innerHeight;addEventListener('resize',()=>{if(innerWidth!==lastIW||Math.abs(innerHeight-lastIH)>140){lastIW=innerWidth;lastIH=innerHeight;layoutHero()}});addEventListener('load',layoutHero);
