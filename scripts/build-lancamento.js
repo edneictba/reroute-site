@@ -233,6 +233,9 @@ function run() {
     if (after !== before) fs.writeFileSync(file, after);
   }
 
+  const ctaReport = require('./lancamento-cta').applyFinalCta({ outDir, listFiles, rel, errors });
+  for (const c of ctaReport) console.log('CTA final:', JSON.stringify(c));
+
   const versioned = versionAssets();
 
   // Verificação: toda referência local de HTML/CSS precisa existir
