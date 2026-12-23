@@ -24,3 +24,24 @@
 .ebook-subnav .ebook-btn{min-height:38px;padding:8px 18px;font-size:13px;margin-top:0}
 @media(max-width:767px){.ebook-subnav nav{gap:6px 16px;font-size:13px}.ebook-subnav .ebook-btn{display:none}}
 #oferta .ebook-offer-card--featured .ebook-offer-badge{background:#0b2a2f;border:1px solid #64efac80;color:#9fffc2}
+
+/* Base autocontida dos cards compartilhados, identica nas duas paginas. */
+#oferta .ebook-offers{--cyan:#22d3ee;--mint:#9fffc2;--muted:rgba(226,232,240,.82);--blue:#1687ff;--green:#22c55e;--line:rgba(255,255,255,.12);text-align:left}
+#oferta .ebook-offer-card p,#oferta .ebook-offer-card h3{margin:0}
+#oferta .ebook-offer-card h3{line-height:1.08;letter-spacing:-.045em}
+#oferta .ebook-offer-fine{color:var(--muted)}
+#oferta .ebook-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:14px 25px;border:0;border-radius:999px;color:white;background:linear-gradient(135deg,var(--blue),var(--green));box-shadow:0 18px 55px #1687ff40;font-weight:850;cursor:pointer;text-align:center;text-decoration:none;transition:transform .2s,box-shadow .2s;font-size:16px;line-height:1.65}
+#oferta .ebook-btn:hover{transform:translateY(-2px);box-shadow:0 25px 70px #22c55e40}
+#oferta .ebook-btn-ghost{background:#ffffff0e;border:1px solid var(--line);box-shadow:none}
+.caneta-shared-offer{margin:44px auto 36px}
+
+/* Cards compartilhados: escala compacta em equilibrio com o Reels. */
+#oferta .ebook-offers{max-width:820px;gap:24px}
+#oferta .ebook-offer-card{padding:28px 26px;gap:12px}
+#oferta .ebook-offer-card h3{font-size:clamp(21px,2vw,25px)}
+#oferta .ebook-offer-price strong{font-size:clamp(34px,3.4vw,42px)}
+#oferta .ebook-offer-price span{font-size:14px}
+#oferta .ebook-offer-label{font-size:11px;letter-spacing:.12em}
+#oferta .ebook-offer-text{font-size:15px;line-height:1.6}
+#oferta .ebook-offer-fine{font-size:12px;line-height:1.6}
+@media(max-width:820px){#oferta .ebook-offers{max-width:390px;gap:28px}#oferta .ebook-offer-card{padding:26px 22px}}

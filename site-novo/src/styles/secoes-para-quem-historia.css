@@ -72,3 +72,15 @@ body.page-historia #historia .founder-video{margin-top:18px}
 #video-historia{scroll-margin-top:120px}
 /* PT: reserva a extensao da colagem no tablet sem atingir texto ou borda. */
 @media(min-width:701px) and (max-width:900px){html[lang^="pt"] #historia .founder-photos{width:88%;margin-bottom:82px}}
+/* Titulo do depoimento: alinhado exclusivamente a largura do video existente. */
+body.page-historia #historia .section-heading.left>span{display:block;width:min(100%,340px);margin:0 auto;text-align:center;font-size:18px;line-height:1.4}
+@media(max-width:700px){body.page-historia #historia .section-heading.left>span{width:min(100%,320px);font-size:17px}}
+/* Home: titulo e CTA do fundador, sem alterar fotos ou conteudo. */
+body:not(.page-historia) #historia .section-heading.left>span{font-size:18px;line-height:1.4;text-align:left}
+body:not(.page-historia) #historia .section-heading.left>.rr-cta-row{display:flex;justify-content:center;width:100%;margin:32px 0 0;padding:0}
+body:not(.page-historia) #historia .rr-cta-sec .rr-arrow{display:inline-flex;align-items:center;justify-content:center;align-self:center;margin:0;padding:0;line-height:1;letter-spacing:0;vertical-align:middle}
+@media(max-width:700px){body:not(.page-historia) #historia .section-heading.left>span{font-size:17px}}
+/* Foto frontal: recorte uniforme nos quatro cantos, sem alterar tamanho ou sobreposicao. */
+#historia .founder-photo-slot--secondary{border-radius:32px;overflow:hidden;clip-path:inset(0 round 32px)}
+#historia .founder-photo-slot--secondary img{border-radius:inherit}
+@media(max-width:420px){#historia .founder-photo-slot--secondary{border-radius:24px;clip-path:inset(0 round 24px)}}
