@@ -21,3 +21,9 @@ section.rr-biblioteca a.rr-biblioteca__link::after{content:"";position:absolute;
 @media(min-width:1101px){section.rr-biblioteca>.library-book-animation{width:122%;max-width:none;margin-inline:-11%}}
 section.rr-biblioteca a.rr-biblioteca__link--sec{margin-left:26px;color:#9bd8ee}
 @media(max-width:700px){section.rr-biblioteca a.rr-biblioteca__link--sec{display:block;width:fit-content;margin:22px 0 0}}
+
+/* Botao de destaque da Biblioteca (substitui os links de texto) */
+section.rr-biblioteca a.rr-biblioteca__btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:10px;padding:14px 28px;border-radius:12px;background:#2fd9c8;color:#04121c;font-size:16px;font-weight:700;line-height:1.2;text-decoration:none;border:0;box-shadow:0 0 0 rgba(47,217,200,0);transition:box-shadow .25s ease,transform .25s ease,background-color .25s ease}
+section.rr-biblioteca a.rr-biblioteca__btn:hover,section.rr-biblioteca a.rr-biblioteca__btn:focus-visible{background:#3fe6d5;box-shadow:0 0 22px rgba(47,217,200,.45);transform:translateY(-1px)}
+section.rr-biblioteca a.rr-biblioteca__btn:focus-visible{outline:2px solid #b8ffdf;outline-offset:3px}
+@media(max-width:700px){section.rr-biblioteca a.rr-biblioteca__btn{display:flex;width:100%;max-width:340px}}
