@@ -580,3 +580,11 @@ Pendências para revisão futura (nenhuma será executada sem nova autorização
 - Fluxo: `site-novo/` (overlay) + `scripts/build-lancamento.js`; PR e merge na `main`; Vercel publica. Registrar o commit de produção anterior para rollback.
 
 Estado em 23/12/2026: publicação integral do preview em /lancamento/, incluindo o CTA de cadastro "Receba o link para download" / "Quero baixar o REROUTE". Pendência técnica: o backend de produção ainda envia apenas o e-mail de boas-vindas (sem link de download); o código que alinha isso está só no preview local e aguarda autorização.
+
+### CTA final padronizado em /lancamento/ (23/12/2026)
+
+Componente único em `scripts/lancamento-cta.js`, aplicado pelo build (`scripts/build-lancamento.js`) a TODAS as páginas de `dist/lancamento/` — não há cópia manual de HTML e o formulário/consentimento não são duplicados. Fonte única de textos, destino e flag.
+- Bloco "Chega de procrastinar." + subtítulo + botão antes do rodapé (ou depois de `</main>` nas páginas sem rodapé). O bloco antigo de /app é removido pelo build.
+- Destino: `/lancamento?origem=<página>#registrar-interesse` (na Home, `#registrar-interesse`). O id `registrar-interesse` é criado no card do formulário da Home pelo build. `?origem=` fica só na URL: o formulário e o backend não leem nem gravam esse parâmetro (decisão pendente do fundador).
+- Rótulos (PT/EN/ES, via `cta-final.js` gerado): cabeçalho "Registrar interesse", botões/planos "Registrar meu interesse". Flag `APP_PUBLISHED` (false): ao publicar o app, trocar para `true` e rodar o build para voltar a "COMECE JÁ"/"Começar agora".
+- Linha do plano: "72 horas de experiência inicial · E-book para assinantes".
