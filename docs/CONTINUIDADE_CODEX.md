@@ -615,3 +615,8 @@ Correção de escopo (23/12/2026, ordem do fundador "Claude 03"): o bloco "Chega
 - Plano mensal R$ 19,99; plano anual R$ 99,99; e-book avulso R$ 29,90 (inalterado). Corrigidos em `site-novo/app/index.html` (cards de planos de `/lancamento/app`) e `site-novo/src/scripts/commercial-offers.js` (cards compartilhados de `/lancamento/ebook` e `/lancamento/caneta`). Nenhuma outra página pública apresentava esses planos. Sem mudança de condições, links, botões ou layout; app, backend e Google Play não foram tocados.
 - Entradas anteriores deste documento que citam R$ 19,90 / R$ 99,00 são históricas.
 - Rollback: `git revert` do merge desta entrega (base `390cd1c`).
+
+## 24/12/2026 — Aviso de idioma removido da seção de preços do e-book
+
+- Removida a frase "O guia A Rota da Caneta está disponível, por enquanto, apenas em português." (visível só em EN/ES) de `site-novo/ebook/index.html` (entre o título e os cards) e de `site-novo/caneta/index.html` (mesma frase acima dos cards). EN, ES e PT têm agora a mesma estrutura: título e, logo abaixo, os três cards. Demais textos, preços, botões e funcionalidades intactos.
+- Rollback: `git revert` do merge desta entrega (base `ee92930`).
