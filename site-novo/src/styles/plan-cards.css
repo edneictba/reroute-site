@@ -1,0 +1,24 @@
+/* Cards de planos REROUTE (padrão compartilhado). Escopo: .rr-plans.
+   Mesma identidade dos cards de /ebook (ebook-ofertas.css): borda translúcida, fundo #07111f,
+   destaque verde, botão em gradiente azul/verde. Reutilizável em outras páginas via o mesmo markup. */
+.rr-plans{--rr-cyan:#22d3ee;--rr-mint:#9fffc2;--rr-muted:rgba(226,232,240,.82);--rr-blue:#1687ff;--rr-green:#22c55e;text-align:center}
+.rr-plans .rr-plans__eyebrow{margin:0 0 14px;color:var(--rr-cyan);font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.rr-plans .rr-plans__title{margin:0 auto;max-width:760px;font-size:clamp(30px,4vw,52px);line-height:1.08;letter-spacing:-.04em;color:#fff}
+.rr-plans .rr-plans__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;max-width:860px;margin:44px auto 26px;align-items:stretch;text-align:left}
+.rr-plan{position:relative;display:flex;flex-direction:column;gap:12px;padding:32px 30px 30px;border-radius:30px;border:1px solid #ffffff24;background:#07111f;min-width:0}
+.rr-plan__label{margin:0;color:var(--rr-cyan);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.rr-plan__title{margin:0;font-size:clamp(22px,2.2vw,27px);line-height:1.1;letter-spacing:-.04em;color:#fff}
+.rr-plan__price{display:flex;align-items:baseline;gap:10px;margin:4px 0 0}
+.rr-plan__price strong{color:var(--rr-mint);font-size:clamp(40px,4.4vw,52px);line-height:1;letter-spacing:-.045em;white-space:nowrap}
+.rr-plan__price span{color:var(--rr-muted);font-size:15px;font-weight:600;white-space:nowrap}
+.rr-plan__note{margin:0;color:var(--rr-muted);font-size:14.5px;line-height:1.5}
+.rr-plan__benefits{list-style:none;margin:8px 0 14px;padding:14px 0 0;border-top:1px solid #ffffff1a;display:grid;gap:9px}
+.rr-plan__benefits li{position:relative;padding-left:26px;color:#e6f1fb;font-size:15px;line-height:1.4}
+.rr-plan__benefits li::before{content:"✓";position:absolute;left:0;top:0;color:var(--rr-green);font-weight:800}
+.rr-plan__btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:56px;margin-top:auto;padding:14px 25px;border:0;border-radius:999px;color:#fff;background:linear-gradient(135deg,var(--rr-blue),var(--rr-green));box-shadow:0 18px 55px #1687ff40;font-size:16px;font-weight:850;line-height:1.2;text-align:center;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.rr-plan__btn:hover,.rr-plan__btn:focus-visible{transform:translateY(-2px);box-shadow:0 25px 70px #22c55e40;outline:none}
+.rr-plan--featured{border-color:#64efac80;background:radial-gradient(ellipse at 80% 0,#22c55e30,transparent 60%),radial-gradient(ellipse at 0 100%,#1687ff26,transparent 60%),#07111f;box-shadow:0 0 0 1px #64efac33,0 0 60px #22c55e26,0 30px 80px #0008}
+.rr-plan--featured .rr-plan__btn{box-shadow:0 18px 55px #22c55e55}
+.rr-plan__badge{position:absolute;top:-14px;left:30px;padding:6px 14px;border-radius:99px;background:#0b2a2f;border:1px solid #64efac80;color:#9fffc2;font-size:12px;font-weight:850;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 8px 24px #0d8f7a55}
+.rr-plans .rr-plans__fine{margin:0;color:var(--rr-muted);font-size:13.5px;line-height:1.5;opacity:.85}
+@media(max-width:820px){.rr-plans .rr-plans__grid{grid-template-columns:minmax(0,1fr);max-width:420px;gap:34px;margin:36px auto 22px}.rr-plan{padding:28px 22px 26px}.rr-plan__badge{left:22px}}
