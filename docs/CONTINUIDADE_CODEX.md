@@ -620,3 +620,12 @@ Correção de escopo (23/12/2026, ordem do fundador "Claude 03"): o bloco "Chega
 
 - Removida a frase "O guia A Rota da Caneta está disponível, por enquanto, apenas em português." (visível só em EN/ES) de `site-novo/ebook/index.html` (entre o título e os cards) e de `site-novo/caneta/index.html` (mesma frase acima dos cards). EN, ES e PT têm agora a mesma estrutura: título e, logo abaixo, os três cards. Demais textos, preços, botões e funcionalidades intactos.
 - Rollback: `git revert` do merge desta entrega (base `ee92930`).
+
+## 24/12/2026 — Nova seção de planos em /lancamento/app (padrão compartilhável)
+
+- Seção `#planos` reformulada: "Oferta exclusiva de lançamento" / "Escolha seu plano e comece sua rota."; dois cards (Plano mensal R$ 19,99 e Plano anual R$ 99,99 com selo "58% de economia" e "Equivalente a R$ 8,33/mês"), cinco benefícios com ícone de confirmação, botão "Começar agora →", linha discreta "Cancelamento direto pela Google Play." Sem selo "Em breve", sem preço riscado ou contagem regressiva. PT/EN/ES no dicionário.
+- Estilos reutilizáveis em `site-novo/src/styles/plan-cards.css` (classes `.rr-plans`, `.rr-plan*`), mesma identidade dos cards do e-book; os cards do e-book NÃO foram alterados nesta etapa.
+- Botões: mantido o destino atual (`/#cadastro-topo`, cadastro). O link oficial do app na Google Play ainda NÃO foi informado: os botões levam `data-store-link="pendente"` para trocar o destino quando o link for confirmado (nenhum endereço foi inventado).
+- Frase "Apps parecidos cobram R$ 59,90 a R$ 79,90 por mês": não comprovada, omitida. Pesquisa em `docs/PESQUISA-PRECOS-MERCADO-APP.md`.
+- Removida a linha "72 horas de experiência inicial · E-book incluso" (agora "72 horas de experiência inicial." entre os benefícios).
+- Rollback: `git revert` do merge desta entrega (base `b3f1fd5`... ver git log).
