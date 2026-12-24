@@ -609,3 +609,9 @@ Correção de escopo (23/12/2026, ordem do fundador "Claude 03"): o bloco "Chega
 - Removida a frase superior "REROUTE · SEU PRÓXIMO PASSO". Título: "Emagrecer é o objetivo." (branco) + "Nós organizamos a sua rota." (verde). Frase de apoio: "Você não precisa de mais força de vontade. Precisa de rota." Subtítulo: "Proteína, água, treino e peso organizados todo dia, sem planilha e sem culpa." Botão: "Começar agora →" (destino `#cadastro-topo`, analytics e animações preservados). Traduções EN/ES no dicionário.
 - Arquivos: `site-novo/index.html`, `site-novo/src/styles/site-oficial.css`, `site-novo/src/scripts/i18n-site-dict.js`. A Home oficial não possui esse banner e não foi alterada.
 - Rollback: `git revert` do merge desta entrega (base `27c9311`).
+
+## 24/12/2026 — Preços oficiais confirmados pelo fundador
+
+- Plano mensal R$ 19,99; plano anual R$ 99,99; e-book avulso R$ 29,90 (inalterado). Corrigidos em `site-novo/app/index.html` (cards de planos de `/lancamento/app`) e `site-novo/src/scripts/commercial-offers.js` (cards compartilhados de `/lancamento/ebook` e `/lancamento/caneta`). Nenhuma outra página pública apresentava esses planos. Sem mudança de condições, links, botões ou layout; app, backend e Google Play não foram tocados.
+- Entradas anteriores deste documento que citam R$ 19,90 / R$ 99,00 são históricas.
+- Rollback: `git revert` do merge desta entrega (base `390cd1c`).
