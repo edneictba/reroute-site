@@ -603,3 +603,9 @@ Correção de escopo (23/12/2026, ordem do fundador "Claude 03"): o bloco "Chega
 - Preços dos planos mantidos nos valores oficiais já registrados: R$ 19,90 mensais e R$ 99,00 por ano. O pedido original citava R$ 19,99 / R$ 99,99; se for essa a decisão, é uma troca de duas strings em `commercial-offers.js`.
 - Páginas oficiais `/ebook` e `/caneta` (fora de `/lancamento`) não foram alteradas.
 - Rollback: `git revert <merge desta entrega>` ou voltar `site-novo/ebook/index.html`, `site-novo/src/scripts/commercial-offers.js`, `site-novo/src/styles/ebook-ofertas.css` ao commit anterior (`741fe18`).
+
+## 24/12/2026 — Textos do banner de entrada (Home de /lancamento)
+
+- Removida a frase superior "REROUTE · SEU PRÓXIMO PASSO". Título: "Emagrecer é o objetivo." (branco) + "Nós organizamos a sua rota." (verde). Frase de apoio: "Você não precisa de mais força de vontade. Precisa de rota." Subtítulo: "Proteína, água, treino e peso organizados todo dia, sem planilha e sem culpa." Botão: "Começar agora →" (destino `#cadastro-topo`, analytics e animações preservados). Traduções EN/ES no dicionário.
+- Arquivos: `site-novo/index.html`, `site-novo/src/styles/site-oficial.css`, `site-novo/src/scripts/i18n-site-dict.js`. A Home oficial não possui esse banner e não foi alterada.
+- Rollback: `git revert` do merge desta entrega (base `27c9311`).
