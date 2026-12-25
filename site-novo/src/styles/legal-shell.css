@@ -2,8 +2,11 @@
 .rr-legal-header{box-sizing:border-box;width:min(1180px,calc(100% - 48px));margin:0 auto;padding:24px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif}
 .rr-legal-brand{display:inline-flex;flex:0 0 auto}
 .rr-legal-brand img{display:block;width:170px;height:auto}
-.rr-legal-back{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:48px;padding:12px 22px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-weight:800;font-size:16px;line-height:1.2;text-decoration:none;white-space:nowrap;transition:.2s ease}
-.rr-legal-back:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.34)}
+.rr-legal-back{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:48px;padding:12px 22px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-weight:800;font-size:16px;line-height:1.2;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:background .3s ease,border-color .3s ease,box-shadow .3s ease,color .3s ease}
+.rr-legal-back:hover,.rr-legal-back:focus-visible,.rr-legal-back:active{color:#fff;border-color:#2fb4ff;background:linear-gradient(135deg,rgba(22,135,255,.34),rgba(34,211,238,.16));box-shadow:0 0 0 1px rgba(47,180,255,.35),0 0 22px rgba(47,180,255,.38),inset 0 0 14px rgba(47,180,255,.14)}
+/* toque no celular: mesmo efeito, mais curto */
+.rr-legal-back:active{transition-duration:.12s}
+@media (prefers-reduced-motion:reduce){.rr-legal-back{transition:none}}
 .rr-legal-back:focus-visible,.rr-legal-brand:focus-visible,.rr-legal-footer a:focus-visible,.rr-legal-footer button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .rr-legal-footer{box-sizing:border-box;width:min(980px,calc(100% - 48px));margin:0 auto;padding:28px 0 56px;border:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif}
 .rr-legal-footer__links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;text-align:center;gap:12px 28px;margin:0;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.14)}
