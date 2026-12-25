@@ -676,3 +676,15 @@ Correção de escopo (23/12/2026, ordem do fundador "Claude 03"): o bloco "Chega
 
 - Botão de retorno das quatro páginas jurídicas passa a ser só "Voltar" (EN "Back", ES "Volver"), sem seta, no componente compartilhado (`site-novo/src/partials/legal-header.html`, `legal-shell.css`). Hover/foco/toque: fundo com iluminação azul, borda azul neon e brilho suave (transição 0,3 s). Destino: Home de lançamento. Textos jurídicos e demais elementos inalterados.
 - Rollback: `git revert` do merge do PR desta entrega.
+
+## 25/12/2026 — Analytics e dashboard do lançamento (SITE 03) — LOCAL, aprovado com complementos, aguardando autorização de commit/publicação
+
+- Branch local `feat/analytics-lancamento` (base `origin/main` `7bd5f1c`), sem commit/push. Relatório completo: `docs/ANALYTICS-LANCAMENTO.md`.
+- Decisões do proprietário: Analytics próprio só com cookies aceitos (sem rastreamento alternativo); Meta Pixel/Metricool SUSPENSOS em `/ebook`, `/ebooks` e `/caneta` (nada de URL/evento), `autoConfig=false` nas demais; acesso interno marcável em `/lancamento/acesso-interno` (nunca por resolução de tela); filtros reversíveis; indeterminados visíveis; **sem migração, DELETE ou alteração de estrutura do banco**.
+- Prévia local do dashboard com dados sintéticos: `D:\REROUTE\Site\iniciar-preview-dashboard.cmd` → http://127.0.0.1:4187/ . Preview do site: porta 4186.
+- Rollback: `git revert` do commit desta entrega.
+
+### 25/12/2026 — SITE 03, complementos (local, sem commit)
+- Filtro reversível de testes ampliado para 22/12 (93 eventos); classificação só na leitura; "Tudo" reverte.
+- Pixel/Metricool suspensos também em Home, /app, /para-quem (além de e-books/caneta), provado no navegador (0 fbq/0 requisições). /historia, /por-que-existe e legais ainda ativos — decisão pendente.
+- Minuta do banner de cookies em `docs/ANALYTICS-BANNER-COOKIES-MINUTA.md` (não aplicada). Aguardando conferência do dashboard local para autorizar commit/push/PR/publicação.

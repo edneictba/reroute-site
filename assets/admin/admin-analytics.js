@@ -1,5 +1,18 @@
 const elements = {
   period: document.getElementById('analyticsPeriod'),
+  site: document.getElementById('analyticsSite'),
+  audience: document.getElementById('analyticsAudience'),
+  sessions: document.getElementById('metricSessions'),
+  intent: document.getElementById('metricIntent'),
+  rates: document.getElementById('rateList'),
+  pageTable: document.getElementById('pageTableList'),
+  siteComparison: document.getElementById('siteComparisonList'),
+  campaignTable: document.getElementById('campaignTableList'),
+  pages: document.getElementById('pageList'),
+  forms: document.getElementById('formList'),
+  videoTable: document.getElementById('videoTableList'),
+  ctaDetails: document.getElementById('ctaDetailList'),
+  dataQuality: document.getElementById('dataQualityList'),
   status: document.getElementById('analyticsStatus'),
   visits: document.getElementById('metricVisits'),
   visitors: document.getElementById('metricVisitors'),
@@ -82,7 +95,7 @@ const groupTechnologyRows = (rows, groups) => {
   }));
 };
 
-const renderList = (container, rows, { funnel = false, labelMap = null, showPercentage = false } = {}) => {
+const renderList = (container, rows, { funnel = false, labelMap = null, showPercentage = false, percentOnly = false } = {}) => {
   if (!container) return;
   container.replaceChildren();
   if (!Array.isArray(rows) || !rows.length) {
@@ -104,7 +117,9 @@ const renderList = (container, rows, { funnel = false, labelMap = null, showPerc
     const name = document.createElement('span');
     name.textContent = labelMap?.[row.name] || row.name || 'Não identificado';
     const total = document.createElement('strong');
-    total.textContent = showPercentage
+    total.textContent = percentOnly
+      ? formatPercentage(row.percentage)
+      : showPercentage
       ? `${formatNumber(value)} · ${Number(row.percentage || 0).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%`
       : formatNumber(value);
     heading.append(name, total);
@@ -136,6 +151,20 @@ const renderOriginConversion = (rows) => {
   }
 };
 
+const renderTable = (container, rows, columns) => {
+  if (!container) return;
+  container.replaceChildren();
+  for (const row of Array.isArray(rows) ? rows : []) {
+    const tableRow = document.createElement('tr');
+    for (const column of columns) {
+      const cell = document.createElement('td');
+      cell.textContent = column(row);
+      tableRow.append(cell);
+    }
+    container.append(tableRow);
+  }
+};
+
 const renderHourlyVisitors = (rows) => {
   elements.hourlyVisitors.replaceChildren();
   const safeRows = Array.isArray(rows) ? rows : [];
@@ -161,7 +190,7 @@ const renderHourlyVisitors = (rows) => {
 const loadAnalytics = async () => {
   elements.status.textContent = 'Carregando métricas…';
   try {
-    const response = await fetch(`/api/admin/analytics?days=${encodeURIComponent(elements.period.value)}`, {
+    const response = await fetch(`/api/admin/analytics?days=${encodeURIComponent(elements.period.value)}&site=${encodeURIComponent(elements.site?.value || 'all')}&audience=${encodeURIComponent(elements.audience?.value || 'commercial')}`, {
       credentials: 'same-origin',
       cache: 'no-store'
     });
@@ -186,11 +215,21 @@ const loadAnalytics = async () => {
       visitorTypes,
       scrollJourney,
       ctaClicks,
-      averageTimes
+      averageTimes,
+      sites,
+      campaigns,
+      pages,
+      videos,
+      forms,
+      ctaDetails,
+      quality
     } = payload.data;
-    const submitStep = funnel.find((step) => step.name === 'Cadastro enviado');
+    const submitStep = funnel.find((step) => step.name === 'Cadastro concluído' || step.name === 'Cadastro enviado');
+    const { rates } = payload.data;
     elements.visits.textContent = formatNumber(metrics.visits);
     elements.visitors.textContent = formatNumber(metrics.uniqueVisitors);
+    elements.sessions.textContent = formatNumber(metrics.sessions);
+    elements.intent.textContent = formatNumber(metrics.ctaIntentVisitors);
     elements.submits.textContent = formatNumber(submitStep?.value);
     elements.totalRegistrations.textContent = formatNumber(metrics.totalRegistrations);
     elements.conversion.textContent = `${Number(metrics.conversionRate || 0).toLocaleString('pt-BR', {
@@ -216,6 +255,35 @@ const loadAnalytics = async () => {
     elements.averagePageTime.textContent = formatDuration(averageTimes?.page);
     elements.averageFormOpenTime.textContent = formatDuration(averageTimes?.formOpen);
     elements.averageRegistrationTime.textContent = formatDuration(averageTimes?.registration);
+    renderTable(elements.siteComparison, sites, [
+      (row) => row.label, (row) => formatNumber(row.visitors), (row) => formatNumber(row.sessions), (row) => formatNumber(row.pageViews),
+      (row) => formatNumber(row.ctaIntentVisitors), (row) => formatPercentage(row.intentRate),
+      (row) => formatNumber(row.checkoutClicks), (row) => formatNumber(row.formOpens), (row) => formatNumber(row.formStarts),
+      (row) => formatNumber(row.formAttempts), (row) => formatNumber(row.formSuccess), (row) => formatPercentage(row.conversionRate),
+      (row) => formatNumber(row.videoStarts)
+    ]);
+    renderTable(elements.campaignTable, campaigns, [(row) => row.name, (row) => formatNumber(row.visits), (row) => formatNumber(row.visitors), (row) => formatNumber(row.registrations)]);
+    renderTable(elements.videoTable, videos, [
+      (row) => row.name, (row) => formatNumber(row.start), (row) => formatNumber(row.p25), (row) => formatNumber(row.p50),
+      (row) => formatNumber(row.p75), (row) => formatNumber(row.complete),
+      (row) => formatPercentage(row.retention50), (row) => formatPercentage(row.retention75), (row) => formatPercentage(row.completionRate)
+    ]);
+    renderTable(elements.pageTable, pages, [
+      (row) => row.name, (row) => formatNumber(row.total), (row) => formatNumber(row.visitors), (row) => formatNumber(row.sessions),
+      (row) => formatDuration(row.averageSeconds), (row) => formatPercentage(row.deepScrollRate), (row) => formatNumber(row.ctaClicks), (row) => formatNumber(row.registrations)
+    ]);
+    renderList(elements.rates, (rates || []).map((row) => ({ name: row.name, total: row.value, percentage: row.value })), { showPercentage: true, percentOnly: true });
+    renderList(elements.forms, forms);
+    renderList(elements.ctaDetails, ctaDetails);
+    renderList(elements.dataQuality, quality ? [
+      { name: 'Eventos lidos no período', total: quality.totalEventsRead },
+      ...(quality.categories || []).flatMap((row) => [
+        { name: `${row.label} — eventos`, total: row.events },
+        { name: `${row.label} — visitantes (${formatNumber(row.sessions)} sessões, ${formatNumber(row.pageViews)} visitas)`, total: row.visitors }
+      ]),
+      { name: 'Visitas duplicadas ignoradas (< 2 s)', total: quality.duplicatePageViewsIgnored },
+      ...(quality.byRule || []).map((rule) => ({ name: `Regra: ${rule.reason}`, total: rule.events }))
+    ] : []);
     renderList(elements.events, topEvents, { labelMap: eventLabels });
     elements.status.textContent = `Métricas dos últimos ${payload.data.periodDays} dias. Total de cadastros reflete todos os registros de leads.`;
   } catch {
@@ -224,4 +292,6 @@ const loadAnalytics = async () => {
 };
 
 elements.period?.addEventListener('change', loadAnalytics);
+elements.site?.addEventListener('change', loadAnalytics);
+elements.audience?.addEventListener('change', loadAnalytics);
 loadAnalytics();

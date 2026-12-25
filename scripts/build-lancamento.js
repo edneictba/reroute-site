@@ -58,12 +58,6 @@ const patches = [
     from: "u.pathname.replace(/\\/+$/, '')",
     to: `u.pathname.replace(${stripPrefix}, '').replace(/\\/+$/, '')`,
     count: 1
-  },
-  {
-    file: 'caneta/commercial-analytics.js',
-    from: ".pathname.replace(/\\/$/, '')",
-    to: `.pathname.replace(${stripPrefix}, '').replace(/\\/$/, '')`,
-    count: 3
   }
 ];
 // Arquivos cujos literais '/caneta', '/app'... são comparações de caminho (não URLs): não passam pela regex genérica.
@@ -216,6 +210,7 @@ function run() {
   require('./lancamento-legal').applySiteHeader({ outDir, overlayDir, errors });
   require('./lancamento-legal').cleanPartials({ outDir });
   require('./lancamento-legal').applyTypography({ outDir, listFiles, errors });
+  require('./lancamento-legal').applyAnalytics({ outDir, listFiles, errors });
 
   // Patches explícitos
   for (const p of patches) {

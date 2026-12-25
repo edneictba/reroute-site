@@ -1,5 +1,6 @@
 const {
   hasAllowedOriginAndHost,
+  isAutomatedRequest,
   isRateLimited,
   saveAnalyticsEvent,
   validateAnalyticsEvent
@@ -27,6 +28,12 @@ module.exports = async function handler(req, res) {
     (cookies[ACCESS_COOKIE] || cookies[REFRESH_COOKIE])
     && await authenticateAdmin(req, res)
   ) {
+    res.statusCode = 204;
+    return res.end();
+  }
+
+  // Testes automatizados e verificadores: aceita sem gravar (não contaminam as métricas comerciais).
+  if (isAutomatedRequest(req)) {
     res.statusCode = 204;
     return res.end();
   }

@@ -42,6 +42,37 @@ function applySiteHeader({ outDir, overlayDir, errors }) {
 function cleanPartials({ outDir }) {
   fs.rmSync(path.join(outDir, 'src/partials'), { recursive: true, force: true });
 }
+// Analytics próprio em TODAS as páginas HTML do /lancamento (jurídicas, /ebook, /caneta, /ebooks...).
+// O coletor só envia com consentimento; páginas sem o banner de cookies (ex.: /ebooks) recebem o mesmo script de consentimento.
+function applyAnalytics({ outDir, listFiles, errors }) {
+  const analytics = '<script src="/src/scripts/analytics.js" defer></script>';
+  const consent = '<script src="/src/scripts/meta-pixel-consent.js" defer></script>';
+  // Páginas de caneta/GLP-1/saúde: o navegador envia só a origem como referrer ao sair delas, para que nenhuma
+  // ferramenta de terceiros em outra página receba a URL temática. (Meta/Metricool já ficam suspensos nelas.)
+  const SENSITIVE = new Set(['ebook/index.html', 'ebooks/index.html', 'caneta/index.html', 'app/index.html', 'para-quem/index.html']);
+  const referrer = '<meta name="referrer" content="origin">';
+  let n = 0;
+  for (const file of listFiles(outDir)) {
+    if (path.extname(file).toLowerCase() !== '.html') continue;
+    let html = fs.readFileSync(file, 'utf8');
+    const relative = path.relative(outDir, file).split(path.sep).join('/');
+    if (SENSITIVE.has(relative) && !/name=["']referrer["']/.test(html)) {
+      if (/<meta charset=[^>]*>/i.test(html)) html = html.replace(/<meta charset=[^>]*>/i, (m) => m + referrer);
+      else if (/<head[^>]*>/i.test(html)) html = html.replace(/<head[^>]*>/i, (m) => m + referrer);
+      else { errors.push('referrer: sem ponto de inserção em ' + relative); continue; }
+      fs.writeFileSync(file, html);
+    }
+    if (/data-rr-no-analytics/.test(html) || /src\/scripts\/analytics\.js/.test(html)) continue;
+    const add = (/meta-pixel-consent\.js/.test(html) ? '' : consent) + analytics;
+    if (/<\/body>/i.test(html)) html = html.replace(/<\/body>/i, () => add + '</body>');
+    else if (/<\/html>/i.test(html)) html = html.replace(/<\/html>/i, () => add + '</html>');
+    else { errors.push('analytics: sem ponto de inserção em ' + file); continue; }
+    fs.writeFileSync(file, html);
+    n++;
+  }
+  return n;
+}
+
 // Equilíbrio tipográfico: link do CSS compartilhado em todas as páginas HTML do /lancamento.
 function applyTypography({ outDir, listFiles, errors }) {
   const tag = '<link rel="stylesheet" href="/src/styles/typography-balance.css">';
@@ -59,4 +90,4 @@ function applyTypography({ outDir, listFiles, errors }) {
   }
   return n;
 }
-module.exports = { applyLegalShell, applyTypography, applySiteHeader, cleanPartials, PAGES };
+module.exports = { applyLegalShell, applyTypography, applySiteHeader, cleanPartials, applyAnalytics, PAGES };

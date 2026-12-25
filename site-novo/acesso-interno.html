@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-rr-no-analytics>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Acesso interno | REROUTE</title>
+<style>
+:root{--bg:#020617;--panel:#0b1220;--line:rgba(255,255,255,.12);--muted:rgba(226,232,240,.82);--blue:#1687ff;--green:#22c55e}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:24px}
+main{max-width:520px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:32px}
+h1{margin:0 0 12px;font-size:1.5rem}p{color:var(--muted);line-height:1.55;margin:0 0 16px}
+.status{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid var(--line);font-weight:700;margin-bottom:20px}
+.status[data-on="true"]{border-color:var(--green);color:var(--green)}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+button{font:inherit;font-weight:700;border-radius:999px;border:1px solid var(--blue);background:transparent;color:#fff;padding:12px 22px;cursor:pointer}
+button.primary{background:var(--blue)}button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+small{display:block;margin-top:18px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Acesso interno</h1>
+  <p>Marque este navegador como <strong>interno</strong> para que suas visitas e as da equipe sejam separadas das métricas comerciais do dashboard. Os dados continuam registrados (e visíveis no filtro "Internos"), apenas não contam como público real.</p>
+  <div class="status" id="status" role="status" aria-live="polite" data-on="false">Verificando…</div>
+  <div class="actions">
+    <button class="primary" type="button" id="mark">Marcar este navegador como interno</button>
+    <button type="button" id="unmark">Desfazer marcação</button>
+  </div>
+  <small>A marcação vale somente neste navegador e dispositivo. Faça o mesmo em cada aparelho da equipe. O envio de eventos continua dependendo da aceitação dos cookies.</small>
+</main>
+<script src="/src/scripts/analytics.js" defer></script>
+<script src="/src/scripts/acesso-interno.js" defer></script>
+</body>
+</html>

@@ -4,8 +4,8 @@ const renderAdminAnalytics = () => renderAdminLayout({
   activeItem: 'analytics',
   title: 'Analytics',
   brandLabel: 'Admin Analytics',
-  styles: ['/assets/admin/admin-analytics.css?v=20260802-journey-diagnostics'],
-  scripts: ['/assets/admin/admin-analytics.js?v=20260802-journey-diagnostics', '/assets/admin/admin-app-analytics.js?v=20260921-app-monitoring'],
+  styles: ['/assets/admin/admin-analytics.css?v=20261225-launch-analytics'],
+  scripts: ['/assets/admin/admin-analytics.js?v=20261225-launch-analytics', '/assets/admin/admin-app-analytics.js?v=20260921-app-monitoring'],
   content: `
     <section class="admin-intro">
       <div>
@@ -19,6 +19,23 @@ const renderAdminAnalytics = () => renderAdminLayout({
           <option value="30" selected>30 dias</option>
           <option value="90">90 dias</option>
           <option value="365">12 meses</option>
+        </select>
+      </label>
+      <label class="analytics-period">Site
+        <select id="analyticsSite">
+          <option value="all" selected>Oficial + lançamento</option>
+          <option value="launch">Site de lançamento (/lancamento)</option>
+          <option value="official">Site oficial</option>
+        </select>
+      </label>
+      <label class="analytics-period">Audiência
+        <select id="analyticsAudience">
+          <option value="commercial" selected>Comercial (reais + indeterminados)</option>
+          <option value="real">Somente visitantes reais</option>
+          <option value="indeterminate">Somente indeterminados</option>
+          <option value="internal">Somente acessos internos</option>
+          <option value="automated">Somente testes e robôs</option>
+          <option value="all">Tudo (sem filtro)</option>
         </select>
       </label>
     </section>
@@ -40,8 +57,10 @@ const renderAdminAnalytics = () => renderAdminLayout({
     <section class="metric-grid" aria-label="Resumo de Analytics">
       <article class="metric-card"><span>Visitas</span><strong id="metricVisits">—</strong></article>
       <article class="metric-card"><span>Visitantes únicos</span><strong id="metricVisitors">—</strong></article>
+      <article class="metric-card"><span>Sessões</span><strong id="metricSessions">—</strong></article>
+      <article class="metric-card"><span>Intenção (clicaram em CTA de cadastro)</span><strong id="metricIntent">—</strong></article>
       <article class="metric-card"><span>Total de cadastros</span><strong id="metricTotalRegistrations">—</strong></article>
-      <article class="metric-card"><span>Envios do formulário no período</span><strong id="metricSubmits">—</strong></article>
+      <article class="metric-card"><span>Cadastros concluídos (confirmados)</span><strong id="metricSubmits">—</strong></article>
       <article class="metric-card"><span>Taxa de conversão</span><strong id="metricConversion">—</strong></article>
     </section>
 
@@ -49,6 +68,10 @@ const renderAdminAnalytics = () => renderAdminLayout({
       <article class="admin-card">
         <div class="card-heading"><div><span class="admin-kicker">CONVERSÃO</span><h2>Funil de cadastro</h2></div></div>
         <div class="analytics-list analytics-funnel" id="funnelList"></div>
+      </article>
+      <article class="admin-card">
+        <div class="card-heading"><div><span class="admin-kicker">CONVERSÃO</span><h2>Taxas: intenção × conversão concluída</h2></div></div>
+        <div class="analytics-list" id="rateList"></div>
       </article>
       <article class="admin-card">
         <div class="card-heading"><div><span class="admin-kicker">AQUISIÇÃO</span><h2>Origem do tráfego</h2></div></div>
@@ -98,6 +121,54 @@ const renderAdminAnalytics = () => renderAdminLayout({
           <div><span>Até abrir o formulário</span><strong id="averageFormOpenTime">—</strong></div>
           <div><span>Até concluir o cadastro</span><strong id="averageRegistrationTime">—</strong></div>
         </div>
+      </article>
+      <article class="admin-card analytics-card--wide">
+        <div class="card-heading"><div><span class="admin-kicker">COMPARATIVO</span><h2>Site oficial × site de lançamento</h2></div></div>
+        <div class="analytics-table-wrap">
+          <table class="analytics-table">
+            <thead><tr><th>Site</th><th>Visitantes</th><th>Sessões</th><th>Visitas</th><th>Intenção (CTA)</th><th>Taxa de intenção</th><th>Checkout e-book</th><th>Form. visto</th><th>Preench. iniciado</th><th>Envio tentado</th><th>Cadastros concluídos</th><th>Conversão</th><th>Vídeos iniciados</th></tr></thead>
+            <tbody id="siteComparisonList"></tbody>
+          </table>
+        </div>
+      </article>
+      <article class="admin-card analytics-card--wide">
+        <div class="card-heading"><div><span class="admin-kicker">AQUISIÇÃO</span><h2>Campanhas (UTM)</h2></div></div>
+        <div class="analytics-table-wrap">
+          <table class="analytics-table">
+            <thead><tr><th>Campanha · origem / mídia</th><th>Visitas</th><th>Visitantes</th><th>Cadastros</th></tr></thead>
+            <tbody id="campaignTableList"></tbody>
+          </table>
+        </div>
+      </article>
+      <article class="admin-card analytics-card--wide">
+        <div class="card-heading"><div><span class="admin-kicker">NAVEGAÇÃO</span><h2>Desempenho das páginas</h2></div></div>
+        <div class="analytics-table-wrap">
+          <table class="analytics-table">
+            <thead><tr><th>Página</th><th>Visitas</th><th>Visitantes</th><th>Sessões</th><th>Tempo médio</th><th>Rolou ≥ 75%</th><th>Cliques em CTA</th><th>Cadastros</th></tr></thead>
+            <tbody id="pageTableList"></tbody>
+          </table>
+        </div>
+      </article>
+      <article class="admin-card">
+        <div class="card-heading"><div><span class="admin-kicker">CONVERSÃO</span><h2>Formulário de cadastro</h2></div></div>
+        <div class="analytics-list" id="formList"></div>
+      </article>
+      <article class="admin-card analytics-card--wide">
+        <div class="card-heading"><div><span class="admin-kicker">VÍDEOS</span><h2>Reprodução (visitantes únicos)</h2></div></div>
+        <div class="analytics-table-wrap">
+          <table class="analytics-table">
+            <thead><tr><th>Vídeo · site</th><th>Início</th><th>25%</th><th>50%</th><th>75%</th><th>Conclusão</th><th>Retenção 50%</th><th>Retenção 75%</th><th>Taxa de conclusão</th></tr></thead>
+            <tbody id="videoTableList"></tbody>
+          </table>
+        </div>
+      </article>
+      <article class="admin-card">
+        <div class="card-heading"><div><span class="admin-kicker">INTERAÇÃO</span><h2>Cliques por botão e área</h2></div></div>
+        <div class="analytics-list" id="ctaDetailList"></div>
+      </article>
+      <article class="admin-card">
+        <div class="card-heading"><div><span class="admin-kicker">QUALIDADE DOS DADOS</span><h2>Audiência: reais, internos, automatizados e indeterminados</h2></div></div>
+        <div class="analytics-list" id="dataQualityList"></div>
       </article>
       <article class="admin-card">
         <div class="card-heading"><div><span class="admin-kicker">COMPORTAMENTO</span><h2>Eventos mais frequentes</h2></div></div>

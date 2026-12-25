@@ -38,6 +38,16 @@ const allowedFields = new Set([
   'occurredAt'
 ]);
 
+// Navegadores automatizados (testes, verificadores, crawlers) não entram nas métricas comerciais.
+const AUTOMATED_AGENT_PATTERN = /HeadlessChrome|Lighthouse|Chrome-Lighthouse|PhantomJS|Puppeteer|Playwright|Selenium|WebDriver|\b(?:bot|crawler|spider|slurp)\b|facebookexternalhit|PageSpeed|GTmetrix|Pingdom|UptimeRobot/i;
+const isAutomatedRequest = (req) => AUTOMATED_AGENT_PATTERN.test(String(req.headers?.['user-agent'] || ''));
+
+// UTM é metadado de campanha: valores que parecem dado pessoal (e-mail, telefone) são descartados.
+const cleanUtm = (value, maxLength) => {
+  const text = cleanText(value, maxLength, { nullable: true });
+  return text && !/@|\d{8,}|[<>"'`]/.test(text) ? text : null;
+};
+
 const getClientKey = (req) => String(
   req.headers['cf-connecting-ip']
   || req.headers['x-real-ip']
@@ -116,11 +126,11 @@ const validateAnalyticsEvent = (payload) => {
     event_name: payload.eventName,
     page_path: pagePath,
     referrer_host: cleanText(payload.referrerHost, 253, { nullable: true }),
-    utm_source: cleanText(payload.utmSource, 100, { nullable: true }),
-    utm_medium: cleanText(payload.utmMedium, 100, { nullable: true }),
-    utm_campaign: cleanText(payload.utmCampaign, 150, { nullable: true }),
-    utm_content: cleanText(payload.utmContent, 150, { nullable: true }),
-    utm_term: cleanText(payload.utmTerm, 150, { nullable: true }),
+    utm_source: cleanUtm(payload.utmSource, 100),
+    utm_medium: cleanUtm(payload.utmMedium, 100),
+    utm_campaign: cleanUtm(payload.utmCampaign, 150),
+    utm_content: cleanUtm(payload.utmContent, 150),
+    utm_term: cleanUtm(payload.utmTerm, 150),
     device_type: payload.deviceType,
     browser: cleanText(payload.browser, 50) || 'Unknown',
     operating_system: cleanText(payload.operatingSystem, 50) || 'Unknown',
@@ -149,6 +159,7 @@ const saveAnalyticsEvent = async (event, fetchImpl = fetch) => {
 
 module.exports = {
   hasAllowedOriginAndHost,
+  isAutomatedRequest,
   isRateLimited,
   saveAnalyticsEvent,
   validateAnalyticsEvent
