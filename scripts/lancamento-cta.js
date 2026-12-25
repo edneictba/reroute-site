@@ -33,7 +33,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 function bandHtml(slug) {
   return `<div class="rr-cta-band rr-final-cta" id="comece-ja" data-rr-cta-final><div class="rr-cta-band__inner">` +
     `<h2 class="rr-cta-band__title">${BAND.title}</h2><p class="rr-cta-band__text">${BAND.text}</p>` +
-    `<a class="rr-cta-main" href="${TARGET}" data-analytics-name="cta_final_${slug}"><span data-i18n-skip data-rr-label="main">${esc(BUTTON.pt)}</span> <span class="rr-arrow" aria-hidden="true">→</span></a>` +
+    `<a class="rr-cta-main" href="${TARGET}" data-analytics-name="cta_final_${slug}" data-commercial-intent="download" data-commercial-position="band_final"><span data-i18n-skip data-rr-label="main">${esc(BUTTON.pt)}</span> <span class="rr-arrow" aria-hidden="true">→</span></a>` +
     `</div></div>`;
 }
 

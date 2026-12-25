@@ -57,6 +57,7 @@ function buildRows() {
     add(v, { event_name: 'page_duration', page_path: first, duration_seconds: Math.floor(20 + rnd() * 140), dt: 200, event_data: data() });
     if (rnd() < 0.4) {
       add(v, { event_name: 'cta_click', page_path: first, dt: 30, event_data: data({ kind: 'cta', name: pick(['COMECE JÁ', 'hero_teste_gratuito', 'app_plano_comecar']), target: '/#cadastro-topo', area: pick(['cabecalho', 'hero', 'planos']) }) });
+      if (rnd() < 0.5) { const it = pick(['download', 'download', 'trial', 'monthly', 'annual']); add(v, { event_name: 'cta_click', page_path: first, dt: 31, event_data: data({ kind: 'commercial_intent', name: 'sintetico_' + it, target: '/#cadastro-topo', area: pick(['cabecalho', 'planos']), intent: it, position: pick(['header', 'hero', 'plano_mensal', 'plano_anual', 'band_final']), destination: 'form', mode: 'prelaunch' }) }); }
       if (rnd() < 0.8) add(v, { event_name: 'form_open', page_path: first, dt: 35, event_data: data({ form: 'waitlist' }) });
       if (rnd() < 0.55) {
         add(v, { event_name: 'form_start', page_path: first, dt: 50, event_data: data({ form: 'waitlist' }) });

@@ -7,14 +7,13 @@
   const VALID_STATUSES = new Set(['accepted', 'rejected']);
   const META_SCRIPT_ID = 'reroute-meta-pixel';
   const META_SCRIPT_URL = 'https://connect.facebook.net/en_US/fbevents.js';
-  const METRICOOL_SCRIPT_ID = 'reroute-metricool-tracker';
-  // SUSPENSÃO (lançamento): Meta Pixel e Metricool NÃO carregam, e nenhum evento ou URL é enviado a ferramentas de
+  // SUSPENSÃO (lançamento): Meta Pixel NÃO carrega, e nenhum evento ou URL é enviado a ferramentas de
   // publicidade, nestas páginas — todas ligadas a emagrecimento/GLP-1/saúde — até validarmos as regras vigentes da Meta
   // (ver docs/ANALYTICS-LANCAMENTO.md §4). O Analytics próprio (com consentimento) segue funcionando.
   // Home ('' → '/'), App e Para quem entraram porque não é possível comprovar conformidade com as regras de saúde e bem-estar.
   // Para reativar uma página: remover o nome da lista (com aprovação). A lista é montada em tempo de execução para o build
   // não reescrever os caminhos com o prefixo /lancamento.
-  const SENSITIVE_PAGES = ['', 'app', 'para-quem', 'ebook', 'ebooks', 'caneta'].map((name) => '/' + name);
+  const SENSITIVE_PAGES = ['', 'app', 'para-quem', 'historia', 'por-que-existe', 'ebook', 'ebooks', 'caneta', 'politica-de-privacidade', 'termos-de-uso', 'aviso-legal', 'excluir-conta'].map((name) => '/' + name);
   const currentPage = (location.pathname.replace(/^\/lancamento(?=\/|$)/, '').replace(/\.html$/, '').replace(/\/+$/, '')) || '/';
   const adsSuspended = SENSITIVE_PAGES.includes(currentPage);
   const INITIALIZED_PIXELS_KEY = '__rerouteInitializedPixels';
@@ -56,7 +55,6 @@
   };
 
   let pixelEnabled = false;
-  let metricoolEnabled = false;
   let pageViewTracked = false;
   let leadTracked = false;
   let banner = null;
@@ -149,15 +147,6 @@
     expireMetaCookies();
   };
 
-  const enableMetricool = () => {
-    if (adsSuspended || metricoolEnabled || readConsent()?.status !== 'accepted') return false;
-    metricoolEnabled = true;
-    if (document.getElementById(METRICOOL_SCRIPT_ID)) return true;
-
-    function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.id=METRICOOL_SCRIPT_ID,c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"605b4bbc57ea8f5b9f82446d5bbb823c"})});
-    return true;
-  };
-
   const renderBanner = () => {
     if (!banner) return;
     const language = getLanguage();
@@ -201,7 +190,6 @@
     saveConsent(status);
     if (status === 'accepted') {
       enablePixel();
-      enableMetricool();
     } else disablePixel();
     hideBanner();
   };
@@ -251,7 +239,6 @@
   const decision = readConsent();
   if (decision?.status === 'accepted') {
     enablePixel();
-    enableMetricool();
   }
   else if (!decision) showBanner();
 

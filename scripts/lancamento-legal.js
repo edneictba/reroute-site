@@ -46,10 +46,11 @@ function cleanPartials({ outDir }) {
 // O coletor só envia com consentimento; páginas sem o banner de cookies (ex.: /ebooks) recebem o mesmo script de consentimento.
 function applyAnalytics({ outDir, listFiles, errors }) {
   const analytics = '<script src="/src/scripts/analytics.js" defer></script>';
+  const commercial = '<script src="/src/scripts/commercial-links.js" defer></script>';
   const consent = '<script src="/src/scripts/meta-pixel-consent.js" defer></script>';
   // Páginas de caneta/GLP-1/saúde: o navegador envia só a origem como referrer ao sair delas, para que nenhuma
-  // ferramenta de terceiros em outra página receba a URL temática. (Meta/Metricool já ficam suspensos nelas.)
-  const SENSITIVE = new Set(['ebook/index.html', 'ebooks/index.html', 'caneta/index.html', 'app/index.html', 'para-quem/index.html']);
+  // ferramenta de terceiros em outra página receba a URL temática. (O Meta Pixel já fica suspenso nelas.)
+  const SENSITIVE = new Set(['ebook/index.html', 'ebooks/index.html', 'caneta/index.html', 'app/index.html', 'para-quem/index.html', 'historia/index.html', 'por-que-existe/index.html', 'politica-de-privacidade.html', 'termos-de-uso.html', 'aviso-legal.html', 'excluir-conta.html']);
   const referrer = '<meta name="referrer" content="origin">';
   let n = 0;
   for (const file of listFiles(outDir)) {
@@ -60,6 +61,11 @@ function applyAnalytics({ outDir, listFiles, errors }) {
       if (/<meta charset=[^>]*>/i.test(html)) html = html.replace(/<meta charset=[^>]*>/i, (m) => m + referrer);
       else if (/<head[^>]*>/i.test(html)) html = html.replace(/<head[^>]*>/i, (m) => m + referrer);
       else { errors.push('referrer: sem ponto de inserção em ' + relative); continue; }
+      fs.writeFileSync(file, html);
+    }
+    // Destinos comerciais centralizados: em toda página com botão comercial (cabeçalho do menu ou data-commercial-intent).
+    if (!/commercial-links\.js/.test(html) && /data-commercial-intent|rr-nav__cta/.test(html) && /<\/body>/i.test(html)) {
+      html = html.replace(/<\/body>/i, () => commercial + '</body>');
       fs.writeFileSync(file, html);
     }
     if (/data-rr-no-analytics/.test(html) || /src\/scripts\/analytics\.js/.test(html)) continue;

@@ -10,6 +10,9 @@ const elements = {
   campaignTable: document.getElementById('campaignTableList'),
   pages: document.getElementById('pageList'),
   forms: document.getElementById('formList'),
+  commercialIntents: document.getElementById('commercialIntentList'),
+  commercialDestinations: document.getElementById('commercialDestinationList'),
+  commercialPositions: document.getElementById('commercialPositionList'),
   videoTable: document.getElementById('videoTableList'),
   ctaDetails: document.getElementById('ctaDetailList'),
   dataQuality: document.getElementById('dataQualityList'),
@@ -221,6 +224,9 @@ const loadAnalytics = async () => {
       pages,
       videos,
       forms,
+      commercialIntents,
+      commercialDestinations,
+      commercialPositions,
       ctaDetails,
       quality
     } = payload.data;
@@ -274,6 +280,9 @@ const loadAnalytics = async () => {
     ]);
     renderList(elements.rates, (rates || []).map((row) => ({ name: row.name, total: row.value, percentage: row.value })), { showPercentage: true, percentOnly: true });
     renderList(elements.forms, forms);
+    renderList(elements.commercialIntents, commercialIntents);
+    renderList(elements.commercialDestinations, commercialDestinations);
+    renderList(elements.commercialPositions, commercialPositions);
     renderList(elements.ctaDetails, ctaDetails);
     renderList(elements.dataQuality, quality ? [
       { name: 'Eventos lidos no período', total: quality.totalEventsRead },

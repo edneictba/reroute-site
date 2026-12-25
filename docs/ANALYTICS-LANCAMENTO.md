@@ -41,6 +41,8 @@ A tabela tem `CHECK` nos nomes de evento; os tipos novos reutilizam nomes existe
 ## 3. Consentimento
 O Analytics próprio do lançamento **só envia e só grava identificadores com `accepted`**. Sem decisão ou recusado: 0 eventos e 0 cookie/storage de analytics. Revogar apaga os identificadores. **Nenhum rastreamento alternativo** foi criado.
 
+> **Atualização 25/12 (decisão comercial): o Metricool foi removido do REROUTE** (site oficial e lançamento: script, ID, CSP e referências). Onde este documento citar Metricool, leia como histórico. O Analytics próprio, o dashboard, o Meta Pixel (com as restrições) e o Clarity (desativado) permanecem. Nenhuma ferramenta substituta foi contratada; dados históricos e contas externas não foram tocados.
+
 ## 4. Meta Pixel / Metricool — suspensão
 **Regra aplicada (25/12): sem prova de conformidade com as regras vigentes da Meta, o Pixel fica suspenso.**
 - **Suspensas (Pixel + Metricool não carregam; 0 scripts, 0 `fbq`, 0 requisições Meta/Metricool, mesmo após aceitar cookies):** Home `/`, `/app`, `/para-quem`, `/ebook`, `/ebooks`, `/caneta`. `Lead` desativado nelas. O Analytics próprio continua (com consentimento). Lista = constante `SENSITIVE_PAGES` em `site-novo/src/scripts/meta-pixel-consent.js`.
@@ -117,7 +119,7 @@ Ambiente controlado (Chrome local no preview `127.0.0.1:4186`; Meta, Metricool, 
 
 **Pendente / não testado:** envio real ao `/api/analytics` e leitura no dashboard de produção (só após o deploy); Meta Pixel e Metricool reais (só comportamento local); Vercel Web Analytics (lógica inalterada, script bloqueado no teste); cadastro real de lead (proibido); vídeos em aparelhos móveis reais; CSP de produção (a página `acesso-interno` usa script externo por causa dela).
 
-## 8. Decisões que dependem de você
+## 8. Decisões que dependem de você (status em 25/12: Analytics PUBLICADO — PR #22, produção c8636e7; ver CONTINUIDADE_CODEX)
 1. /historia, /por-que-existe e páginas legais têm o mesmo sinal de emagrecimento/saúde e ainda carregam o Pixel (com consentimento). Sugiro suspender também até validar com a Meta.
 2. Informar o ID do seu navegador histórico (ou aceitar que o histórico fique em "reais"); daqui em diante use `acesso-interno`.
 3. Texto do banner de cookies: minuta em `docs/ANALYTICS-BANNER-COOKIES-MINUTA.md` (não aplicada; exige aprovação jurídica).
