@@ -629,3 +629,10 @@ Correção de escopo (23/12/2026, ordem do fundador "Claude 03"): o bloco "Chega
 - Frase "Apps parecidos cobram R$ 59,90 a R$ 79,90 por mês": não comprovada, omitida. Pesquisa em `docs/PESQUISA-PRECOS-MERCADO-APP.md`.
 - Removida a linha "72 horas de experiência inicial · E-book incluso" (agora "72 horas de experiência inicial." entre os benefícios).
 - Rollback: `git revert` do merge desta entrega (base `b3f1fd5`... ver git log).
+
+## 24/12/2026 — Padronização dos vídeos de /ebook e /caneta
+
+- Verificado antes: NÃO estava executada nem publicada (`/ebook` tinha autoplay mudo com botão próprio e `/caneta` usava controles nativos).
+- Agora os dois vídeos usam o padrão do vídeo da história do fundador: poster com play centralizado, vídeo pausado (sem autoplay, `preload="none"`), clique inicia com áudio ativado e exibe os controles nativos; ao terminar volta ao poster. Componente reutilizável `[data-rr-video]`: `site-novo/src/scripts/rr-video-player.js` e `site-novo/src/styles/rr-video-player.css`. Mantidos `?play=1` e o clique vindo do livro da Home (tenta iniciar com áudio; se o navegador bloquear, permanece o play).
+- `ebook-presentation.js` ficou só com o clique do livro da Home. `/historia` não foi alterada.
+- Rollback: `git revert` do merge desta entrega (base `35cfb82`).

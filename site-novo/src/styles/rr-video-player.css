@@ -1,0 +1,16 @@
+/* Player padrão dos vídeos (referência: vídeo da história do fundador em /historia):
+   começa pausado no poster, play centralizado, áudio ativado ao clicar. Reutilizável via [data-rr-video]. */
+.rr-video{position:relative;width:100%;aspect-ratio:9/16;margin:0 auto;border-radius:26px;overflow:hidden;background:#04101b;box-shadow:0 0 0 1px rgba(113,232,189,.16),0 0 34px rgba(34,211,170,.18),0 0 90px rgba(20,124,219,.14),0 28px 70px rgba(0,0,0,.5)}
+.rr-video>video{display:block;width:100%;height:100%;max-width:none;object-fit:contain;background:#04101b;border:0;border-radius:0;box-shadow:none}
+.rr-video__play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0;border:0;cursor:pointer;color:#fff;font:inherit;background:linear-gradient(180deg,rgba(2,6,23,0) 35%,rgba(2,6,23,.55) 100%)}
+.rr-video__icon{position:relative;width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,#147cdb,#1fb77f);box-shadow:0 0 0 6px rgba(34,211,170,.18),0 0 34px rgba(34,211,170,.45);transition:transform .25s ease,box-shadow .25s ease}
+.rr-video__icon::before{content:"";position:absolute;left:30px;top:22px;border-style:solid;border-width:15px 0 15px 24px;border-color:transparent transparent transparent #fff}
+.rr-video__play:hover .rr-video__icon,.rr-video__play:focus-visible .rr-video__icon{transform:scale(1.08);box-shadow:0 0 0 8px rgba(34,211,170,.26),0 0 48px rgba(34,211,170,.6)}
+.rr-video__play:focus-visible{outline:2px solid #71e8bd;outline-offset:-4px}
+.rr-video.is-playing .rr-video__play{display:none}
+/* Tamanhos por página */
+.ebook-reels-visual .rr-video{width:min(100%,300px)}
+.caneta-video .rr-video{width:100%}
+.caneta-video{width:min(100%,260px)}
+@media(max-width:767px){.ebook-reels-visual .rr-video{width:min(100%,250px)}}
+@media(prefers-reduced-motion:reduce){.rr-video__icon{transition:none}}
