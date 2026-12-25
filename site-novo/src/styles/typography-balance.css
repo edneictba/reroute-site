@@ -1,0 +1,10 @@
+/* Equilíbrio tipográfico (todo o /lancamento): sem palavra solitária na última linha.
+   balance = linhas de tamanho parecido em títulos/subtítulos curtos; pretty = evita órfã em parágrafos longos. */
+h1,h2,h3,h4,h5,h6,
+.lead,.official-lead,.official-hook,.rr-cta-band__text,.rr-plans__eyebrow,
+[class*="__subtitle"],[class*="-subtitle"],[class*="__lead"]{text-wrap:balance}
+p,li,figcaption,blockquote,dd,summary{text-wrap:pretty}
+/* CTA de download: quebra guiada ("e-mail" inteiro na 1ª linha; "o link para baixar o REROUTE." na 2ª), sem balance */
+html[lang^="pt"] .waitlist-benefits>p{text-wrap:wrap}
+.waitlist-benefits>p{text-wrap:balance}
+section.rr-biblioteca .rr-biblioteca__highlight{text-wrap:balance}

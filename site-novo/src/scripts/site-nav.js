@@ -7,10 +7,19 @@
   const path = location.pathname.replace(/\/index\.html$/, '').replace(/\/+$/, '') || '/';
   const norm = (href) => { const u = new URL(href, location.origin); return { path: u.pathname.replace(/\/+$/, '') || '/', hash: u.hash }; };
 
+  // Rótulos de acessibilidade do botão (PT/EN/ES), acompanhando o idioma escolhido.
+  const LABELS = { pt: ['Abrir menu', 'Fechar menu'], en: ['Open menu', 'Close menu'], es: ['Abrir menú', 'Cerrar menú'] };
+  const lang = () => {
+    const l = String(window.rerouteI18n?.getLanguage?.() || document.documentElement.lang || 'pt').toLowerCase();
+    return l.startsWith('es') ? 'es' : l.startsWith('en') ? 'en' : 'pt';
+  };
+  const labelToggle = () => toggle?.setAttribute('aria-label', LABELS[lang()][nav.classList.contains('is-open') ? 1 : 0]);
+  window.addEventListener('reroute:languagechange', labelToggle);
+  setTimeout(labelToggle, 0);
   const setOpen = (open) => {
     nav.classList.toggle('is-open', open);
     toggle?.setAttribute('aria-expanded', String(open));
-    toggle?.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    labelToggle();
   };
   toggle?.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
   links.forEach((a) => a.addEventListener('click', () => { setOpen(false); setDd(false); }));
@@ -42,6 +51,7 @@
   const mark = (target) => { links.forEach((a) => (a === target ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'))); dd?.classList.toggle('is-current', !!target && dd.contains(target)); };
   const pageLink = (p) => links.find((a) => { const n = norm(a.getAttribute('href')); return !n.hash && n.path === p; });
   mark(pageLink(path));
+  if (path === '/app') nav.querySelector('.rr-nav__app')?.setAttribute('aria-current', 'page');
 
   // Na página do aplicativo: destaca a seção que cruza o centro da tela (Planos, Biblioteca, História, Baixar app).
   if (path === '/app') {

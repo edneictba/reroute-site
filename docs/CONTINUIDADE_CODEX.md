@@ -647,3 +647,27 @@ Correção de escopo (23/12/2026, ordem do fundador "Claude 03"): o bloco "Chega
 - Removido o texto "ASSISTA À MINHA HISTÓRIA" abaixo do play em `/lancamento/historia` (o botão mantém `aria-label="Assistir à minha história"`). Play centralizado exatamente, como nos Reels de `/ebook` e `/caneta`. Título "HISTÓRIA DO FUNDADOR", capa e funcionamento do vídeo preservados. O botão de texto "ASSISTA À MINHA HISTÓRIA" da Home (link para `/historia`) é outro elemento e não foi alterado.
 - Arquivos: `site-novo/historia/index.html`, `site-novo/src/styles/secoes-para-quem-historia.css`.
 - Rollback: `git revert` do merge desta entrega (base `c4a0383`).
+
+## 25/12/2026 — Páginas jurídicas padronizadas e equilíbrio tipográfico (/lancamento) — commit local
+
+- Páginas jurídicas (`politica-de-privacidade`, `termos-de-uso`, `aviso-legal`, `excluir-conta`) passam a usar estrutura compartilhada: parciais em `site-novo/src/partials/` (head, cabeçalho, rodapé) injetados no build por `scripts/lancamento-legal.js` e estilos em `site-novo/src/styles/legal-shell.css`. Logomarca atual (`logo-reroute-neon.png`), botão "← Voltar ao site" (volta a `/lancamento`), rodapé com os 5 links centralizados e "Preferências de cookies" funcional (carrega `meta-pixel-consent.js`). Textos jurídicos NÃO foram alterados; só dois links do rodapé interno de `excluir-conta` deixaram de apontar para o site oficial.
+- Equilíbrio tipográfico global: `site-novo/src/styles/typography-balance.css` (`text-wrap: balance` em títulos/subtítulos, `pretty` em parágrafos), linkado em todas as páginas pelo build. Em navegadores sem suporte o comportamento volta ao padrão (sem quebra de layout).
+- Minutas jurídicas NÃO incluídas (ficam em `D:\REROUTE\Site\minutas-juridicas-lancamento`, fora do repositório). F-02 não executada. Sem push/PR/publicação.
+- Rollback: `git revert` do commit desta entrega.
+
+## 25/12/2026 — Home de lançamento: formulário, Biblioteca REROUTE e CTA — commit local
+
+- Formulário de cadastro: removidas as frases de código do país/DDD e "Leva menos de 30 segundos"; aviso único "Usaremos seus dados para enviar o link de download e entrar em contato sobre sua solicitação. Consulte nossa Política de Privacidade." (PT/EN/ES, link preservado). Lógica de cadastro, integrações e consentimento intactas.
+- CTA de download: "e-mail" protegido contra quebra no hífen e "o link para baixar o REROUTE." mantido junto (2ª linha quando a largura permite); em EN/ES o parágrafo usa balance.
+- Biblioteca REROUTE: novo título, descrição e destaque "Incluso na assinatura REROUTE." (PT/EN/ES); arte e botão preservados; botão traduzido ("WATCH A ROTA DA CANETA" / "VER A ROTA DA CANETA").
+- Pendente de decisão: ~47 títulos/parágrafos com `<br>` manual ainda deixam palavra final isolada em alguns tamanhos (lista no relatório da sessão).
+- Rollback: `git revert` do commit desta entrega.
+
+## 25/12/2026 — Cabeçalho recolhido e componente compartilhado (/lancamento)
+
+- Cabeçalho único em `site-novo/src/partials/site-header.html`, injetado no build (`scripts/lancamento-legal.js › applySiteHeader`, marcador `<!--@site-header-->`) nas seis páginas de lançamento (Home, app, ebook, historia, para-quem, por-que-existe). Alterar o menu = editar só esse parcial.
+- Ordem padrão do menu: Início, O aplicativo, E-book, Mais informações (suspenso, por último) — desktop e menu expandido, PT/EN/ES.
+- Desktop (>1180px) preservado. Até 1180px: barra única com logomarca | "O aplicativo" | ☰ Menu; idioma e COMECE JÁ dentro do menu; fundo sólido. Logomarca volta à Home de lançamento.
+- Rótulos de acessibilidade do botão traduzidos (Open/Close menu; Abrir/Cerrar menú) em `site-nav.js`.
+- Landing oficial da raiz, minutas jurídicas, F-02 e backend NÃO foram tocados.
+- Rollback: `git revert` do commit/merge do PR desta entrega.

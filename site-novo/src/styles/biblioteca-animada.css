@@ -27,3 +27,9 @@ section.rr-biblioteca a.rr-biblioteca__btn{display:inline-flex;align-items:cente
 section.rr-biblioteca a.rr-biblioteca__btn:hover,section.rr-biblioteca a.rr-biblioteca__btn:focus-visible{background:#3fe6d5;box-shadow:0 0 22px rgba(47,217,200,.45);transform:translateY(-1px)}
 section.rr-biblioteca a.rr-biblioteca__btn:focus-visible{outline:2px solid #b8ffdf;outline-offset:3px}
 @media(max-width:700px){section.rr-biblioteca a.rr-biblioteca__btn{display:flex;width:100%;max-width:340px}}
+
+/* Texto atualizado da Biblioteca (título maior, descrição e destaque) */
+section.rr-biblioteca h2{font-size:clamp(30px,8vw,38px);line-height:1.12;text-wrap:balance}
+section.rr-biblioteca .lead{max-width:34em;text-wrap:balance}
+section.rr-biblioteca .rr-biblioteca__highlight{margin:6px 0 18px;color:#b8ffdf;font-weight:800;font-size:17px;letter-spacing:-.01em}
+@media (min-width:900px){section.rr-biblioteca h2{font-size:clamp(36px,3.5vw,50px)}section.rr-biblioteca .lead{font-size:19px;max-width:470px}section.rr-biblioteca .rr-biblioteca__highlight{font-size:18px}}

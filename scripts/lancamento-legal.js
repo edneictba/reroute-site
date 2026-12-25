@@ -1,0 +1,62 @@
+'use strict';
+// Estrutura compartilhada das páginas jurídicas do /lancamento.
+// Cada página traz marcadores (<!--@legal-head-->, <!--@legal-header-->, <!--@legal-footer-->)
+// substituídos aqui pelos parciais de site-novo/src/partials/. Texto jurídico não é tocado.
+const fs = require('fs');
+const path = require('path');
+
+const PAGES = ['politica-de-privacidade.html', 'termos-de-uso.html', 'aviso-legal.html', 'excluir-conta.html'];
+const MARKERS = { head: '<!--@legal-head-->', header: '<!--@legal-header-->', footer: '<!--@legal-footer-->' };
+
+function applyLegalShell({ outDir, overlayDir, errors }) {
+  const partial = (n) => fs.readFileSync(path.join(overlayDir, 'src/partials', `legal-${n}.html`), 'utf8').trim();
+  const parts = { head: partial('head'), header: partial('header'), footer: partial('footer') };
+  for (const page of PAGES) {
+    const file = path.join(outDir, page);
+    if (!fs.existsSync(file)) { errors.push(`legal: página ausente ${page}`); continue; }
+    let html = fs.readFileSync(file, 'utf8');
+    for (const k of Object.keys(MARKERS)) {
+      const n = html.split(MARKERS[k]).length - 1;
+      if (n !== 1) { errors.push(`legal: ${page} esperava 1 marcador ${MARKERS[k]}, achou ${n}`); continue; }
+      html = html.replace(MARKERS[k], () => parts[k]);
+    }
+    fs.writeFileSync(file, html);
+  }
+}
+
+// Cabeçalho único (menu) compartilhado pelas páginas de lançamento: site-novo/src/partials/site-header.html
+const HEADER_MARKER = '<!--@site-header-->';
+const HEADER_PAGES = ['index.html', 'app/index.html', 'ebook/index.html', 'historia/index.html', 'para-quem/index.html', 'por-que-existe/index.html'];
+function applySiteHeader({ outDir, overlayDir, errors }) {
+  const header = fs.readFileSync(path.join(overlayDir, 'src/partials/site-header.html'), 'utf8').trim();
+  for (const page of HEADER_PAGES) {
+    const file = path.join(outDir, page);
+    if (!fs.existsSync(file)) { errors.push('header: página ausente ' + page); continue; }
+    const html = fs.readFileSync(file, 'utf8');
+    const n = html.split(HEADER_MARKER).length - 1;
+    if (n !== 1) { errors.push('header: ' + page + ' esperava 1 marcador, achou ' + n); continue; }
+    fs.writeFileSync(file, html.replace(HEADER_MARKER, () => header));
+  }
+}
+
+function cleanPartials({ outDir }) {
+  fs.rmSync(path.join(outDir, 'src/partials'), { recursive: true, force: true });
+}
+// Equilíbrio tipográfico: link do CSS compartilhado em todas as páginas HTML do /lancamento.
+function applyTypography({ outDir, listFiles, errors }) {
+  const tag = '<link rel="stylesheet" href="/src/styles/typography-balance.css">';
+  let n = 0;
+  for (const file of listFiles(outDir)) {
+    if (path.extname(file).toLowerCase() !== '.html') continue;
+    const html = fs.readFileSync(file, 'utf8');
+    if (html.includes('typography-balance.css')) continue;
+    let out;
+    if (/<\/head>/i.test(html)) out = html.replace(/<\/head>/i, () => tag + '</head>');
+    else if (/<meta charset=[^>]*>/i.test(html)) out = html.replace(/<meta charset=[^>]*>/i, (m) => m + tag); // páginas sem <head> explícito
+    else { errors.push('typography: sem ponto de inserção em ' + file); continue; }
+    fs.writeFileSync(file, out);
+    n++;
+  }
+  return n;
+}
+module.exports = { applyLegalShell, applyTypography, applySiteHeader, cleanPartials, PAGES };

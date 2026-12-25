@@ -14,14 +14,15 @@
 .rr-nav a.rr-nav__cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 24px;border:1px solid #73ddc96b;border-radius:99px;background:linear-gradient(110deg,#147cdb,#128c68);color:#fff;font-size:14px;font-weight:800;letter-spacing:.01em;text-decoration:none;white-space:nowrap;box-shadow:0 8px 30px #0d8f7a40,inset 0 1px #ffffff2e;transition:transform .2s,box-shadow .2s,filter .2s}
 .rr-nav a.rr-nav__cta:hover,.rr-nav a.rr-nav__cta:focus-visible{transform:translateY(-1px);filter:brightness(1.08);box-shadow:0 12px 36px #0d8f7a66,inset 0 1px #ffffff3a;outline:none}
 .rr-nav__links .rr-nav__cta-item{display:none}
-.rr-nav__toggle{display:none;position:relative;width:44px;height:44px;padding:0;border:1px solid #77bcad44;border-radius:14px;background:#07122099;cursor:pointer}
-.rr-nav__toggle span{position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:#e6f4f8;transition:transform .25s,opacity .2s,top .25s}
-.rr-nav__toggle span:nth-child(1){top:15px}.rr-nav__toggle span:nth-child(2){top:21px}.rr-nav__toggle span:nth-child(3){top:27px}
-.rr-nav.is-open .rr-nav__toggle span:nth-child(1){top:21px;transform:rotate(45deg)}
-.rr-nav.is-open .rr-nav__toggle span:nth-child(2){opacity:0}
-.rr-nav.is-open .rr-nav__toggle span:nth-child(3){top:21px;transform:rotate(-45deg)}
+.rr-nav__toggle{display:none;position:relative;align-items:center;gap:9px;height:44px;padding:0 14px;border:1px solid #77bcad44;border-radius:14px;background:#07122099;color:#e6f4f8;font:inherit;font-size:14px;font-weight:700;letter-spacing:.01em;cursor:pointer}
+.rr-nav__burger{position:relative;display:block;flex:0 0 auto;width:18px;height:14px}.rr-nav__burger i{position:absolute;left:0;right:0;height:2px;border-radius:2px;background:#e6f4f8;transition:transform .25s,opacity .2s,top .25s}.rr-nav__toggle-label{line-height:1}
+.rr-nav__burger i:nth-child(1){top:0}.rr-nav__burger i:nth-child(2){top:6px}.rr-nav__burger i:nth-child(3){top:12px}
+.rr-nav.is-open .rr-nav__burger i:nth-child(1){top:6px;transform:rotate(45deg)}
+.rr-nav.is-open .rr-nav__burger i:nth-child(2){opacity:0}
+.rr-nav.is-open .rr-nav__burger i:nth-child(3){top:6px;transform:rotate(-45deg)}
 .rr-nav__toggle:focus-visible{outline:2px solid #86f3d6;outline-offset:2px}
 .rr-nav-spacer{height:96px}
+.rr-nav__app{display:none}
 .rr-nav .language-switcher{display:block}
 @media(max-width:1260px){.rr-nav__bar{gap:14px;padding-left:20px}.rr-nav__links a{padding:10px 10px;font-size:13.5px}.rr-nav a.rr-nav__cta{padding:0 18px}}
 @media(max-width:1180px){
@@ -74,3 +75,32 @@
  .rr-nav__lang-item .language-switcher__trigger{width:100%;justify-content:center;min-height:48px}
  .rr-nav__lang-item .language-switcher__menu{position:static;width:100%;margin-top:8px}
 }
+
+/* ===== Cabeçalho recolhido (≤1180px): barra única = logomarca | "O aplicativo" | ☰ Menu =====
+   O desktop (>1180px) permanece exatamente como estava. */
+@media(max-width:1180px){
+ .rr-nav__bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:8px;justify-content:normal}
+ .rr-nav__brand{justify-self:start}
+ .rr-nav a.rr-nav__app{display:block;justify-self:center;padding:10px 12px;border-radius:99px;color:#dcebf3;font-size:14px;font-weight:700;letter-spacing:.01em;text-decoration:none;white-space:nowrap;transition:color .2s,background .2s}
+ .rr-nav a.rr-nav__app:hover,.rr-nav a.rr-nav__app:focus-visible{color:#86f3d6;background:#ffffff0d;outline:none}
+ .rr-nav a.rr-nav__app[aria-current]{color:#86f3d6}
+ .rr-nav__actions{justify-self:end;margin-left:0}
+ .rr-nav__toggle{display:inline-flex}
+ /* idioma e COMECE JÁ vão para dentro do menu expandido, em qualquer largura recolhida */
+ .rr-nav__actions>.language-switcher,.rr-nav__actions>a.rr-nav__cta{display:none!important}
+ .rr-nav__links .rr-nav__lang-item{display:block;margin-top:6px}
+ .rr-nav__lang-item .language-switcher{display:block}
+ .rr-nav__lang-item .language-switcher__trigger{width:100%;justify-content:center;min-height:48px}
+ .rr-nav__lang-item .language-switcher__menu{position:static;width:100%;margin-top:8px}
+ /* fundo do menu expandido opaco (sem texto da página aparecendo por trás) */
+ .rr-nav__links{background:linear-gradient(160deg,#0b1d31,#04111b);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 24px 70px #000c}
+ .rr-nav.is-open .rr-nav__bar{background:linear-gradient(115deg,#0d2036,#04111b)}
+}
+@media(max-width:420px){
+ .rr-nav{inset:10px 10px auto}
+ .rr-nav__bar{padding:8px 8px 8px 14px;column-gap:4px}
+ .rr-nav__brand img{width:100px}
+ .rr-nav a.rr-nav__app{padding:10px 6px;font-size:13px}
+ .rr-nav__toggle{padding:0 11px;gap:7px;font-size:13px}
+}
+@media(max-width:339px){.rr-nav__bar{grid-template-columns:auto minmax(0,1fr) auto}}
