@@ -846,6 +846,7 @@ form?.addEventListener('submit', async (event) => {
     submitButton.textContent = getTranslation('form.sendingButton', 'Enviando...');
   }
 
+  window.dispatchEvent(new CustomEvent('reroute:formattempt'));
   try {
     const turnstileToken = await requestTurnstileToken();
     const response = await fetch(REGISTRATION_ENDPOINT, {
@@ -872,6 +873,7 @@ form?.addEventListener('submit', async (event) => {
     window.dispatchEvent(new CustomEvent('reroute:formsubmit'));
     openSuccessModal();
   } catch (error) {
+    window.dispatchEvent(new CustomEvent('reroute:formerror'));
     setFormMessage(getTranslation('form.failure', 'Não foi possível enviar seu cadastro agora. Tente novamente em instantes.'));
   } finally {
     resetTurnstile();

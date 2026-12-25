@@ -65,6 +65,21 @@ assert.ok(
 );
 assert.doesNotMatch(collector, /whatsappE164|nameInput|emailInput/);
 assert.match(build, /src\/scripts\/analytics\.js/);
+
+// Coletor da versão de lançamento: consentimento, internos/automação, UTM e eventos novos.
+const launchCollector = fs.readFileSync(path.join(rootDir, 'site-novo/src/scripts/analytics.js'), 'utf8');
+assert.match(launchCollector, /getConsentStatus\(\) !== 'accepted'/);
+assert.match(launchCollector, /navigator\.webdriver/);
+assert.match(launchCollector, /rr_internal/);
+assert.match(launchCollector, /reroute_analytics_opt_out/);
+assert.match(launchCollector, /kind: 'video'/);
+assert.match(launchCollector, /form_attempt/);
+assert.match(launchCollector, /utm_campaign/);
+assert.doesNotMatch(launchCollector, /whatsappE164|nameInput|emailInput|\.value\b.*send\(/);
+assert.ok(
+  launchCollector.indexOf("getConsentStatus() !== 'accepted'") < launchCollector.indexOf("send('page_view')"),
+  'Coletor de lançamento só envia page_view após consentimento.'
+);
 assert.ok(vercel.rewrites.some((rewrite) => rewrite.source === '/admin/analytics'));
 assert.ok(vercel.rewrites.some((rewrite) => (
   rewrite.source === '/api/admin/app-analytics'
@@ -118,8 +133,23 @@ const run = async () => {
         leads: [{ created_at: '2026-07-27T11:00:00Z' }]
       }) };
     }
-    if (url.includes('/rest/v1/analytics_events?')) {
+    if (url.includes('/rest/v1/analytics_events?') && url.includes('limit=20')) {
       return { ok: true, json: async () => [recentEvent] };
+    }
+    if (url.includes('/rest/v1/analytics_events?')) {
+      // Detalhes do período: 5 visitas hoje (4 visitantes) + 25 visitas anteriores, sem testes nem duplicatas.
+      const uuid = (n) => `4fd7cbcc-d652-4f5a-b34a-${String(n).padStart(12, '0')}`;
+      const rows = [];
+      for (let i = 0; i < 30; i += 1) {
+        const today = i < 5;
+        rows.push({
+          visitor_id: uuid(today ? Math.min(i, 3) : 100 + i), session_id: uuid(1000 + i), event_name: 'page_view',
+          occurred_at: new Date(Date.now() - (today ? i * 60_000 : 2 * 86_400_000 + i * 60_000)).toISOString(),
+          page_path: '/', device_type: 'desktop', browser: 'Chrome', operating_system: 'macOS', language: 'pt-BR',
+          screen_width: 1440, screen_height: 900, event_data: {}
+        });
+      }
+      return { ok: true, json: async () => rows };
     }
     throw new Error(`Fetch inesperado: ${url}`);
   };

@@ -10,7 +10,12 @@ module.exports = async function handler(req, res) {
   const session = await authenticateAdmin(req, res);
   if (!session) return json(res, 401, genericError());
 
-  const data = await getAnalyticsDashboard({ days: req.query?.days });
+  const data = await getAnalyticsDashboard({
+    days: req.query?.days,
+    site: req.query?.site,
+    audience: req.query?.audience,
+    includeExcluded: req.query?.includeExcluded
+  });
   return data
     ? json(res, 200, { success: true, data })
     : json(res, 500, genericError());
