@@ -654,3 +654,11 @@ Correção de escopo (23/12/2026, ordem do fundador "Claude 03"): o bloco "Chega
 - Equilíbrio tipográfico global: `site-novo/src/styles/typography-balance.css` (`text-wrap: balance` em títulos/subtítulos, `pretty` em parágrafos), linkado em todas as páginas pelo build. Em navegadores sem suporte o comportamento volta ao padrão (sem quebra de layout).
 - Minutas jurídicas NÃO incluídas (ficam em `D:\REROUTE\Site\minutas-juridicas-lancamento`, fora do repositório). F-02 não executada. Sem push/PR/publicação.
 - Rollback: `git revert` do commit desta entrega.
+
+## 25/12/2026 — Home de lançamento: formulário, Biblioteca REROUTE e CTA — commit local
+
+- Formulário de cadastro: removidas as frases de código do país/DDD e "Leva menos de 30 segundos"; aviso único "Usaremos seus dados para enviar o link de download e entrar em contato sobre sua solicitação. Consulte nossa Política de Privacidade." (PT/EN/ES, link preservado). Lógica de cadastro, integrações e consentimento intactas.
+- CTA de download: "e-mail" protegido contra quebra no hífen e "o link para baixar o REROUTE." mantido junto (2ª linha quando a largura permite); em EN/ES o parágrafo usa balance.
+- Biblioteca REROUTE: novo título, descrição e destaque "Incluso na assinatura REROUTE." (PT/EN/ES); arte e botão preservados; botão traduzido ("WATCH A ROTA DA CANETA" / "VER A ROTA DA CANETA").
+- Pendente de decisão: ~47 títulos/parágrafos com `<br>` manual ainda deixam palavra final isolada em alguns tamanhos (lista no relatório da sessão).
+- Rollback: `git revert` do commit desta entrega.
