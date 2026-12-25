@@ -671,3 +671,8 @@ Correção de escopo (23/12/2026, ordem do fundador "Claude 03"): o bloco "Chega
 - Rótulos de acessibilidade do botão traduzidos (Open/Close menu; Abrir/Cerrar menú) em `site-nav.js`.
 - Landing oficial da raiz, minutas jurídicas, F-02 e backend NÃO foram tocados.
 - Rollback: `git revert` do commit/merge do PR desta entrega.
+
+## 25/12/2026 — Botão "Voltar" das páginas jurídicas (/lancamento)
+
+- Botão de retorno das quatro páginas jurídicas passa a ser só "Voltar" (EN "Back", ES "Volver"), sem seta, no componente compartilhado (`site-novo/src/partials/legal-header.html`, `legal-shell.css`). Hover/foco/toque: fundo com iluminação azul, borda azul neon e brilho suave (transição 0,3 s). Destino: Home de lançamento. Textos jurídicos e demais elementos inalterados.
+- Rollback: `git revert` do merge do PR desta entrega.
