@@ -636,3 +636,8 @@ Correção de escopo (23/12/2026, ordem do fundador "Claude 03"): o bloco "Chega
 - Agora os dois vídeos usam o padrão do vídeo da história do fundador: poster com play centralizado, vídeo pausado (sem autoplay, `preload="none"`), clique inicia com áudio ativado e exibe os controles nativos; ao terminar volta ao poster. Componente reutilizável `[data-rr-video]`: `site-novo/src/scripts/rr-video-player.js` e `site-novo/src/styles/rr-video-player.css`. Mantidos `?play=1` e o clique vindo do livro da Home (tenta iniciar com áudio; se o navegador bloquear, permanece o play).
 - `ebook-presentation.js` ficou só com o clique do livro da Home. `/historia` não foi alterada.
 - Rollback: `git revert` do merge desta entrega (base `35cfb82`).
+
+## 24/12/2026 — Nova capa do Reels de /lancamento/ebook
+
+- Poster do vídeo de `/lancamento/ebook` trocado pela foto enviada pelo fundador (941×1671, proporção 9:16, sem filtros, recortes ou textos; convertida para WebP qualidade 90): `site-novo/assets/ebook/reels-capa-fundador.webp`. A capa comercial do e-book (`capa-holograma-final.webp`), o vídeo e o player não foram alterados; `/lancamento/caneta` continua com a capa anterior.
+- Rollback: `git revert` do merge desta entrega (base `1cf4afe`).
