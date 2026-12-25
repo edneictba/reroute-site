@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="/src/styles/site-route-background.css">
 
 <link rel="stylesheet" href="/src/styles/section-panels.css">
+<link rel="stylesheet" href="/src/styles/rr-video-player.css">
 </head>
 <body class="ebook-page rr-route-background rr-unified-panels">
   <div class="rr-nav" data-rr-nav><nav class="rr-nav__bar" aria-label="Navegação principal">
@@ -62,7 +63,7 @@
           <div class="ebook-actions"><a class="ebook-btn" href="https://pay.kiwify.com.br/F6MJakF" rel="noopener" data-purchase-cta>Quero meu guia digital <span>↗</span></a><a class="ebook-btn ebook-btn-ghost" href="#conteudo">Conhecer o conteúdo</a></div>
           <div class="ebook-proof"><span>194 páginas</span><span>33 capítulos</span><span>24 fichas hormonais</span><span>114 referências</span></div>
         </div>
-        <div class="ebook-hero-visual ebook-reels-visual"><video class="ebook-presentation" controls autoplay muted playsinline preload="metadata" width="1080" height="1920" poster="/assets/ebook/capa-holograma-final.webp" aria-label="Apresentação de A Rota da Caneta"><source src="/caneta/video-apresentacao-pagina-v4.mp4" type="video/mp4"></video></div></div>
+        <div class="ebook-hero-visual ebook-reels-visual"><div class="rr-video" data-rr-video><video class="ebook-presentation" playsinline preload="none" width="1080" height="1920" poster="/assets/ebook/capa-holograma-final.webp" aria-label="Apresentação de A Rota da Caneta"><source src="/caneta/video-apresentacao-pagina-v4.mp4" type="video/mp4"></video><button type="button" class="rr-video__play" aria-label="Assistir à apresentação"><span class="rr-video__icon" aria-hidden="true"></span></button></div></div></div>
     </section>
 
     <section class="ebook-section ebook-intro">
@@ -110,6 +111,6 @@
   <script src="/src/scripts/site-nav.js" defer></script><script src="/src/scripts/ebook.js?v=6" defer></script>
 <script src="/src/scripts/i18n.js" defer></script><script src="/src/scripts/i18n-site-dict.js" defer></script><script src="/src/scripts/i18n-site.js" defer></script>
 <script src="/src/scripts/site-route-background.js" defer></script>
-<script src="/src/scripts/ebook-presentation.js" defer></script>
+<script src="/src/scripts/ebook-presentation.js" defer></script><script src="/src/scripts/rr-video-player.js" defer></script>
 </body>
 </html>

@@ -22,18 +22,17 @@
 <link rel="stylesheet" href="/src/styles/ebook-ofertas.css">
 <link rel="stylesheet" href="/src/styles/site-route-background.css">
 <link rel="stylesheet" href="/src/styles/section-panels.css">
+<link rel="stylesheet" href="/src/styles/rr-video-player.css">
 </head>
 <body class="caneta-page rr-route-background rr-unified-panels">
 <div class="rr-lang-float"><div class="language-switcher" data-language-switcher></div></div>
   <main class="caneta-main">
     <h1>A CANETA É SÓ O COMEÇO.<br><span>A MUDANÇA VAI MUITO ALÉM.</span></h1>
     <p class="caneta-subtitle">O guia completo e atualizado sobre GLP-1: alimentação, proteína, preservação muscular e manutenção dos resultados — para você entender o tratamento inteiro, não só a aplicação.</p>
-    <figure class="caneta-video">
-      <video id="presentation" controls playsinline preload="metadata" width="1080" height="1920" poster="/assets/ebook/capa-holograma-final.webp" aria-label="Apresentação de A Rota da Caneta">
+    <figure class="caneta-video"><div class="rr-video" data-rr-video><video id="presentation" playsinline preload="none" width="1080" height="1920" poster="/assets/ebook/capa-holograma-final.webp" aria-label="Apresentação de A Rota da Caneta">
         <source src="/caneta/video-apresentacao-pagina-v4.mp4" type="video/mp4"><track kind="subtitles" src="/caneta/video-apresentacao-pagina-v4.pt.vtt" srclang="pt" label="Português"><track kind="subtitles" src="/caneta/video-apresentacao-pagina-v4.en.vtt" srclang="en" label="English"><track kind="subtitles" src="/caneta/video-apresentacao-pagina-v4.es.vtt" srclang="es" label="Español">
         Seu navegador não suporta vídeo HTML5.
-      </video>
-    </figure>
+      </video><button type="button" class="rr-video__play" aria-label="Assistir à apresentação"><span class="rr-video__icon" aria-hidden="true"></span></button></div></figure>
 
     <div id="oferta" class="caneta-shared-offer"><div data-commercial-offers></div><script src="/src/scripts/commercial-offers.js"></script></div>
     <ul class="caneta-kit" aria-label="O que você recebe">
@@ -47,6 +46,6 @@
   </main>
 
 <script src="/src/scripts/i18n.js" defer></script><script src="/src/scripts/i18n-site-dict.js" defer></script><script src="/src/scripts/i18n-site.js" defer></script>
-<script src="/src/scripts/site-route-background.js" defer></script>
+<script src="/src/scripts/site-route-background.js" defer></script><script src="/src/scripts/rr-video-player.js" defer></script>
 </body>
 </html>
