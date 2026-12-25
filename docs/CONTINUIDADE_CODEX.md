@@ -647,3 +647,10 @@ Correção de escopo (23/12/2026, ordem do fundador "Claude 03"): o bloco "Chega
 - Removido o texto "ASSISTA À MINHA HISTÓRIA" abaixo do play em `/lancamento/historia` (o botão mantém `aria-label="Assistir à minha história"`). Play centralizado exatamente, como nos Reels de `/ebook` e `/caneta`. Título "HISTÓRIA DO FUNDADOR", capa e funcionamento do vídeo preservados. O botão de texto "ASSISTA À MINHA HISTÓRIA" da Home (link para `/historia`) é outro elemento e não foi alterado.
 - Arquivos: `site-novo/historia/index.html`, `site-novo/src/styles/secoes-para-quem-historia.css`.
 - Rollback: `git revert` do merge desta entrega (base `c4a0383`).
+
+## 25/12/2026 — Páginas jurídicas padronizadas e equilíbrio tipográfico (/lancamento) — commit local
+
+- Páginas jurídicas (`politica-de-privacidade`, `termos-de-uso`, `aviso-legal`, `excluir-conta`) passam a usar estrutura compartilhada: parciais em `site-novo/src/partials/` (head, cabeçalho, rodapé) injetados no build por `scripts/lancamento-legal.js` e estilos em `site-novo/src/styles/legal-shell.css`. Logomarca atual (`logo-reroute-neon.png`), botão "← Voltar ao site" (volta a `/lancamento`), rodapé com os 5 links centralizados e "Preferências de cookies" funcional (carrega `meta-pixel-consent.js`). Textos jurídicos NÃO foram alterados; só dois links do rodapé interno de `excluir-conta` deixaram de apontar para o site oficial.
+- Equilíbrio tipográfico global: `site-novo/src/styles/typography-balance.css` (`text-wrap: balance` em títulos/subtítulos, `pretty` em parágrafos), linkado em todas as páginas pelo build. Em navegadores sem suporte o comportamento volta ao padrão (sem quebra de layout).
+- Minutas jurídicas NÃO incluídas (ficam em `D:\REROUTE\Site\minutas-juridicas-lancamento`, fora do repositório). F-02 não executada. Sem push/PR/publicação.
+- Rollback: `git revert` do commit desta entrega.

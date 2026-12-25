@@ -211,6 +211,10 @@ function run() {
     if (!keepHtmlDirs.has(name) && fs.existsSync(path.join(outDir, name, 'index.html'))) fs.rmSync(path.join(outDir, name, 'index.html'));
   }
 
+  // Estrutura compartilhada das páginas jurídicas (cabeçalho, rodapé, estilos)
+  require('./lancamento-legal').applyLegalShell({ outDir, overlayDir, errors });
+  require('./lancamento-legal').applyTypography({ outDir, listFiles, errors });
+
   // Patches explícitos
   for (const p of patches) {
     const target = path.join(outDir, p.file);
