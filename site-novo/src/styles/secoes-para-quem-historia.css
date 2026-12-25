@@ -54,7 +54,7 @@
 /* Home: vídeo do fundador no lado direito (proporção original 9:16) */
 body.page-historia #historia .founder-video{position:relative;width:min(100%,340px);margin:22px auto 0;border-radius:26px;overflow:hidden;background:#04101b;aspect-ratio:9/16;box-shadow:0 0 0 1px rgba(113,232,189,.16),0 0 34px rgba(34,211,170,.18),0 0 90px rgba(20,124,219,.14),0 28px 70px rgba(0,0,0,.5)}
 body.page-historia #historia .founder-video video{display:block;width:100%;height:100%;object-fit:contain;background:#04101b}
-#historia .founder-video__play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:16px;padding:0 18px 12%;border:0;cursor:pointer;color:#fff;font:inherit;background:linear-gradient(180deg,rgba(2,6,23,0) 45%,rgba(2,6,23,.72) 100%)}
+#historia .founder-video__play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;border:0;cursor:pointer;color:#fff;font:inherit;background:linear-gradient(180deg,rgba(2,6,23,0) 35%,rgba(2,6,23,.55) 100%)}
 #historia .founder-video__icon{width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,#147cdb,#1fb77f);box-shadow:0 0 0 6px rgba(34,211,170,.18),0 0 34px rgba(34,211,170,.45);position:relative;transition:transform .25s ease,box-shadow .25s ease}
 #historia .founder-video__icon::before{content:"";position:absolute;left:30px;top:22px;border-style:solid;border-width:15px 0 15px 24px;border-color:transparent transparent transparent #fff}
 #historia .founder-video__label{font-size:14px;font-weight:800;letter-spacing:.08em;text-align:center;line-height:1.3;text-shadow:0 2px 12px #000}
@@ -68,7 +68,8 @@ body.page-historia #historia .founder-video{margin-top:18px}
 @media(min-width:701px){body.page-historia #historia .section-heading.left{display:flex;flex-direction:column;align-items:center;justify-content:center}body.page-historia #historia .section-heading.left>span{width:min(100%,340px);text-align:left}}
 @media(max-width:700px){body.page-historia #historia .section-heading.left{display:flex;flex-direction:column;align-items:center}body.page-historia #historia .section-heading.left>span{width:min(100%,320px);text-align:left}}
 #historia .founder-video .founder-video__play{justify-content:center;padding:0 18px;background:radial-gradient(ellipse at 50% 50%,rgba(2,6,23,.62),rgba(2,6,23,.12) 72%)}
-#historia .founder-video .founder-video__label{font-size:14px;letter-spacing:.08em;color:#fff}
+/* Apenas o play, exatamente no centro (padrao dos Reels). */
+#historia .founder-video .founder-video__icon{position:absolute;left:50%;top:50%;margin:-37px 0 0 -37px}
 #video-historia{scroll-margin-top:120px}
 /* PT: reserva a extensao da colagem no tablet sem atingir texto ou borda. */
 @media(min-width:701px) and (max-width:900px){html[lang^="pt"] #historia .founder-photos{width:88%;margin-bottom:82px}}
