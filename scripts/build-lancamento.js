@@ -213,6 +213,8 @@ function run() {
 
   // Estrutura compartilhada das páginas jurídicas (cabeçalho, rodapé, estilos)
   require('./lancamento-legal').applyLegalShell({ outDir, overlayDir, errors });
+  require('./lancamento-legal').applySiteHeader({ outDir, overlayDir, errors });
+  require('./lancamento-legal').cleanPartials({ outDir });
   require('./lancamento-legal').applyTypography({ outDir, listFiles, errors });
 
   // Patches explícitos

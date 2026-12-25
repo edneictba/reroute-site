@@ -662,3 +662,12 @@ Correção de escopo (23/12/2026, ordem do fundador "Claude 03"): o bloco "Chega
 - Biblioteca REROUTE: novo título, descrição e destaque "Incluso na assinatura REROUTE." (PT/EN/ES); arte e botão preservados; botão traduzido ("WATCH A ROTA DA CANETA" / "VER A ROTA DA CANETA").
 - Pendente de decisão: ~47 títulos/parágrafos com `<br>` manual ainda deixam palavra final isolada em alguns tamanhos (lista no relatório da sessão).
 - Rollback: `git revert` do commit desta entrega.
+
+## 25/12/2026 — Cabeçalho recolhido e componente compartilhado (/lancamento)
+
+- Cabeçalho único em `site-novo/src/partials/site-header.html`, injetado no build (`scripts/lancamento-legal.js › applySiteHeader`, marcador `<!--@site-header-->`) nas seis páginas de lançamento (Home, app, ebook, historia, para-quem, por-que-existe). Alterar o menu = editar só esse parcial.
+- Ordem padrão do menu: Início, O aplicativo, E-book, Mais informações (suspenso, por último) — desktop e menu expandido, PT/EN/ES.
+- Desktop (>1180px) preservado. Até 1180px: barra única com logomarca | "O aplicativo" | ☰ Menu; idioma e COMECE JÁ dentro do menu; fundo sólido. Logomarca volta à Home de lançamento.
+- Rótulos de acessibilidade do botão traduzidos (Open/Close menu; Abrir/Cerrar menú) em `site-nav.js`.
+- Landing oficial da raiz, minutas jurídicas, F-02 e backend NÃO foram tocados.
+- Rollback: `git revert` do commit/merge do PR desta entrega.

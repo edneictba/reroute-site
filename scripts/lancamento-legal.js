@@ -22,6 +22,24 @@ function applyLegalShell({ outDir, overlayDir, errors }) {
     }
     fs.writeFileSync(file, html);
   }
+}
+
+// Cabeçalho único (menu) compartilhado pelas páginas de lançamento: site-novo/src/partials/site-header.html
+const HEADER_MARKER = '<!--@site-header-->';
+const HEADER_PAGES = ['index.html', 'app/index.html', 'ebook/index.html', 'historia/index.html', 'para-quem/index.html', 'por-que-existe/index.html'];
+function applySiteHeader({ outDir, overlayDir, errors }) {
+  const header = fs.readFileSync(path.join(overlayDir, 'src/partials/site-header.html'), 'utf8').trim();
+  for (const page of HEADER_PAGES) {
+    const file = path.join(outDir, page);
+    if (!fs.existsSync(file)) { errors.push('header: página ausente ' + page); continue; }
+    const html = fs.readFileSync(file, 'utf8');
+    const n = html.split(HEADER_MARKER).length - 1;
+    if (n !== 1) { errors.push('header: ' + page + ' esperava 1 marcador, achou ' + n); continue; }
+    fs.writeFileSync(file, html.replace(HEADER_MARKER, () => header));
+  }
+}
+
+function cleanPartials({ outDir }) {
   fs.rmSync(path.join(outDir, 'src/partials'), { recursive: true, force: true });
 }
 // Equilíbrio tipográfico: link do CSS compartilhado em todas as páginas HTML do /lancamento.
@@ -41,4 +59,4 @@ function applyTypography({ outDir, listFiles, errors }) {
   }
   return n;
 }
-module.exports = { applyLegalShell, applyTypography, PAGES };
+module.exports = { applyLegalShell, applyTypography, applySiteHeader, cleanPartials, PAGES };
