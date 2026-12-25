@@ -227,7 +227,7 @@
 
   /* ---------- CTAs ---------- */
   const CTA_SELECTOR = [
-    'a.btn', 'button.btn', '.nav-links a', '[data-demo-open]', '[data-demo-cta]', '.footer-links a',
+    'a.btn', 'button.btn', '[data-commercial-intent]', '.nav-links a', '[data-demo-open]', '[data-demo-cta]', '.footer-links a',
     '.rr-nav a', '.rr-cta-sec', '.rr-plan__btn', '[data-analytics-name]',
     '.rr-biblioteca a', 'footer a', '.rr-legal-footer a', '.rr-legal-back',
     'a[href*="pay.kiwify.com.br"]', '[data-library-watch]'
@@ -283,6 +283,19 @@
     if (!active) return;
     const cta = event.target.closest(CTA_SELECTOR);
     if (!cta || cta.closest('[data-cookie-accept],[data-cookie-reject],.cookie-consent')) return;
+    const intent = cta.getAttribute('data-commercial-intent');
+    if (intent) {
+      // Intenção comercial: clique NÃO é instalação, lead nem assinatura. target = destino de pré-lançamento (classificação histórica);
+      // destination = para onde o clique realmente levou (form, android, ios).
+      const origin = cta.getAttribute('data-commercial-origin');
+      send('cta_click', { eventData: {
+        kind: 'commercial_intent', name: ctaName(cta), target: origin !== null ? origin.slice(0, 200) : cleanTarget(cta), area: ctaArea(cta),
+        intent, position: String(cta.getAttribute('data-commercial-position') || '').slice(0, 40),
+        destination: String(cta.getAttribute('data-commercial-destination') || 'form').slice(0, 20),
+        mode: window.REROUTE_COMMERCIAL ? window.REROUTE_COMMERCIAL.mode() : 'prelaunch'
+      } });
+      return;
+    }
     send('cta_click', { eventData: { kind: 'cta', name: ctaName(cta), target: cleanTarget(cta), area: ctaArea(cta) } });
   };
 

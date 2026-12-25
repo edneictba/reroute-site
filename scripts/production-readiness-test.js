@@ -122,7 +122,8 @@ const inlineStructuredData = indexHtml.match(/<script type="application\/ld\+jso
 
 assert(Boolean(inlineStructuredData), 'JSON-LD inline nao encontrado para validar o hash CSP.');
 if (inlineStructuredData) {
-  const hash = `sha256-${crypto.createHash('sha256').update(inlineStructuredData).digest('base64')}`;
+  // Normaliza CRLF→LF: em checkouts Windows (core.autocrlf) o index.html vem com CRLF, mas o hash do CSP é do conteúdo LF do repositório.
+  const hash = `sha256-${crypto.createHash('sha256').update(inlineStructuredData.replace(/\r\n/g, '\n')).digest('base64')}`;
   assert(csp.includes(`'${hash}'`), 'Hash CSP do JSON-LD esta desatualizado.');
 }
 

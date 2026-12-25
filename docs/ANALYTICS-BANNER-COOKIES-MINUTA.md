@@ -7,7 +7,7 @@ Texto atual (`src/scripts/meta-pixel-consent.js`): "usamos cookies de marketing 
 
 ## Finalidades reais (com consentimento)
 1. **Medição própria**: visitas, páginas, origem (UTM), cliques em botões, etapas do formulário, reprodução de vídeo. Identificador anônimo de visitante/sessão; sem nome, e-mail ou telefone.
-2. **Publicidade (Meta Pixel / Metricool)**: somente nas páginas em que estiver ativo (hoje: /historia, /por-que-existe e páginas legais, salvo decisão de suspender).
+2. **Publicidade (Meta Pixel)**: somente nas páginas em que estiver ativo (hoje: /historia, /por-que-existe e páginas legais, salvo decisão de suspender).
 3. **Estatística do Vercel**: apenas /ebook e /caneta.
 Sempre ativo, sem consentimento: Cloudflare Turnstile (segurança do formulário).
 
@@ -24,7 +24,7 @@ Sempre ativo, sem consentimento: Cloudflare Turnstile (segurança do formulário
 - Botões: "Recusar cookies não essenciais" (mantido) · "Aceitar cookies de medição" (substitui "marketing").
 
 ## Ajustes correspondentes na Política de Privacidade (pendentes de aprovação)
-- Listar as finalidades acima e os terceiros: Cloudflare (Turnstile), Meta/Metricool (quando ativos), Vercel.
+- Listar as finalidades acima e os terceiros: Cloudflare (Turnstile), Meta (quando ativo), Vercel.
 - Retenção dos eventos de analytics: **[definir]**. Base legal: consentimento (a confirmar pelo jurídico). Contato/encarregado: **[definir]**.
 - Afirmar "não compartilhamos dados em páginas de saúde" só depois de a suspensão estar publicada e aprovada.
 

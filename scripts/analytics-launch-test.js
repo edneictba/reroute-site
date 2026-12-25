@@ -129,11 +129,49 @@ assert.match(overlay, /clarityPolicyApproved = false/, 'Clarity segue desligado'
 assert.match(overlay, /\^\\\/lancamento\(\?=/, 'prefixo /lancamento tratado');
 console.log('Analytics lançamento: commercial-analytics do lançamento sem duplicidade first-party — PASS');
 
-// --- suspensão Meta/Metricool (lançamento) ---
+// --- suspensão do Meta Pixel (lançamento) e remoção do Metricool ---
 const consentOverlay = fs.readFileSync(path.join(__dirname, '../site-novo/src/scripts/meta-pixel-consent.js'), 'utf8');
 const list = consentOverlay.match(/const SENSITIVE_PAGES = \[([^\]]*)\]/)[1];
 for (const name of ["''", "'app'", "'para-quem'", "'historia'", "'por-que-existe'", "'ebook'", "'ebooks'", "'caneta'", "'politica-de-privacidade'", "'termos-de-uso'", "'aviso-legal'", "'excluir-conta'"]) assert.ok(list.includes(name), `página ${name} deve estar suspensa`);
 assert.match(consentOverlay, /adsSuspended \|\| pixelEnabled/);
-assert.match(consentOverlay, /adsSuspended \|\| metricoolEnabled/);
 assert.match(consentOverlay, /'autoConfig', false/);
-console.log('Analytics lançamento: suspensão Meta/Metricool em Home, App, Para quem, e-books e caneta — PASS');
+console.log('Analytics lançamento: suspensão do Meta Pixel em Home, App, Para quem, e-books e caneta — PASS');
+
+for (const f of ['src/scripts/meta-pixel-consent.js', 'site-novo/src/scripts/meta-pixel-consent.js', 'vercel.json']) {
+  assert.ok(!/metricool/i.test(fs.readFileSync(path.join(__dirname, '..', f), 'utf8')), `${f} não deve mencionar Metricool`);
+}
+console.log('Analytics: Metricool removido do código, do CSP e dos scripts — PASS');
+
+// --- intenções comerciais (nova direção): clique ≠ instalação/lead/assinatura ---
+{
+  const mk = (n, intent, position, destination, extra = {}) => base({
+    event_name: 'cta_click', visitor_id: uuid(200 + n), session_id: uuid(300 + n), page_path: '/lancamento/app',
+    event_data: { kind: 'commercial_intent', name: `x_${intent}`, target: '/lancamento/#cadastro-topo', area: 'planos', intent, position, destination, mode: 'prelaunch', ...extra }
+  });
+  const rowsI = [mk(1, 'monthly', 'plano_mensal', 'form'), mk(2, 'annual', 'plano_anual', 'form'), mk(3, 'trial', 'plano_gratis', 'android', { mode: 'launch' }), mk(4, 'download', 'header', 'ios', { mode: 'launch' }), mk(5, 'download', 'header', 'form')];
+  const agg = aggregateEventDetails(prepareRows(rowsI).rows ?? rowsI, { site: 'launch' });
+  const byName = Object.fromEntries(agg.commercialIntents.map((r) => [r.name, r.total]));
+  assert.equal(byName['Plano mensal — cliques'], 1);
+  assert.equal(byName['Plano anual — cliques'], 1);
+  assert.equal(byName['Experimentar grátis (72 h) — cliques'], 1);
+  assert.equal(byName['Download / experiência gratuita — cliques'], 2);
+  assert.ok(agg.commercialDestinations.some((r) => r.name === 'Google Play' && r.total === 1));
+  assert.ok(agg.commercialDestinations.some((r) => r.name === 'App Store' && r.total === 1));
+  assert.ok(agg.commercialPositions.length >= 1);
+  assert.equal(agg.metrics.registrationsCompleted, 0, 'cliques de intenção nunca contam como cadastro concluído');
+  assert.ok(isConversionCta(rowsI[0]), 'intenção com origem #cadastro-topo segue contando como intenção de CTA (histórico preservado)');
+  // API aceita o payload (chaves ≤ 12) com os campos novos
+  const payloadI = { visitorId: uuid(1), sessionId: uuid(2), eventName: 'cta_click', pagePath: '/lancamento/app', referrerHost: '', deviceType: 'desktop', browser: 'Chrome', operatingSystem: 'macOS', language: 'pt-BR', screenWidth: 1366, screenHeight: 800, occurredAt: new Date().toISOString(), eventData: { site: 'launch', collector: 'launch-v2', kind: 'commercial_intent', name: 'n', target: '/x', area: 'planos', intent: 'monthly', position: 'plano_mensal', destination: 'form', mode: 'prelaunch' } };
+  const accepted = validateAnalyticsEvent(payloadI);
+  assert.equal(accepted.event_data.intent, 'monthly');
+  assert.equal(accepted.event_data.destination, 'form');
+}
+// configuração central: modo padrão = pré-lançamento, sem link fictício
+{
+  const cl = fs.readFileSync(path.join(__dirname, '../site-novo/src/scripts/commercial-links.js'), 'utf8');
+  assert.match(cl, /mode: 'prelaunch'/);
+  assert.match(cl, /android: '',/);
+  assert.match(cl, /ios: ''/);
+  assert.ok(!/play\.google\.com\/store\/apps\/details\?id=[a-z]/i.test(cl.replace(/\/\*[\s\S]*?\*\//, '')), 'sem URL de loja fictícia');
+}
+console.log('Analytics lançamento: intenções comerciais e configuração central — PASS');

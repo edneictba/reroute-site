@@ -240,6 +240,21 @@ const aggregateEventDetails = (allRows, { site = 'all' } = {}) => {
     }
   }
 
+  // Intenções comerciais (clique ≠ instalação, lead ou assinatura): cta_click com kind=commercial_intent.
+  const intentRows = rows.filter((row) => row.event_name === 'cta_click' && kindOf(row) === 'commercial_intent');
+  const INTENT_LABELS = { download: 'Download / experiência gratuita', trial: 'Experimentar grátis (72 h)', monthly: 'Plano mensal', annual: 'Plano anual' };
+  const intentVisitors = (intent) => new Set(intentRows.filter((row) => row.event_data?.intent === intent).map((row) => row.visitor_id)).size;
+  const commercialIntents = Object.keys(INTENT_LABELS).map((intent) => ({
+    name: `${INTENT_LABELS[intent]} — cliques`,
+    total: intentRows.filter((row) => row.event_data?.intent === intent).length,
+    visitors: intentVisitors(intent)
+  }));
+  const commercialPositions = countBy(intentRows, (row) => `${INTENT_LABELS[row.event_data?.intent] || 'Intenção'} · ${row.event_data?.position || 'n/d'} · ${row.page_path || ''}`).slice(0, 25);
+  const commercialDestinations = countBy(intentRows, (row) => {
+    const destination = String(row.event_data?.destination || 'form');
+    return destination === 'form' ? 'Formulário / página de planos (pré-lançamento)' : destination === 'android' ? 'Google Play' : destination === 'ios' ? 'App Store' : destination;
+  });
+
   const ctaNames = [
     'CTA Hero', 'CTA Cabeçalho (COMECE JÁ)', 'CTA Planos', 'CTA Biblioteca REROUTE', 'CTA Cadastro',
     'CTA Checkout e-book', 'CTA História', 'CTA Como Funciona', 'CTA Final', 'Menu de navegação', 'Cabeçalho', 'Rodapé e links legais'
@@ -412,6 +427,9 @@ const aggregateEventDetails = (allRows, { site = 'all' } = {}) => {
     })),
     ctaClicks: ctaNames.map((name) => ({ name, total: ctaClicks.get(name) })).filter((row) => row.total > 0 || ['CTA Hero', 'CTA Cabeçalho (COMECE JÁ)', 'CTA Planos', 'CTA Biblioteca REROUTE'].includes(row.name)),
     ctaDetails,
+    commercialIntents,
+    commercialPositions,
+    commercialDestinations,
     averageTimes: {
       page: average(durations),
       formOpen: average(timeToOpen),

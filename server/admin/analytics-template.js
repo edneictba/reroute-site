@@ -4,8 +4,8 @@ const renderAdminAnalytics = () => renderAdminLayout({
   activeItem: 'analytics',
   title: 'Analytics',
   brandLabel: 'Admin Analytics',
-  styles: ['/assets/admin/admin-analytics.css?v=20261225-launch-analytics'],
-  scripts: ['/assets/admin/admin-analytics.js?v=20261225-launch-analytics', '/assets/admin/admin-app-analytics.js?v=20260921-app-monitoring'],
+  styles: ['/assets/admin/admin-analytics.css?v=20261226-commercial-intents'],
+  scripts: ['/assets/admin/admin-analytics.js?v=20261226-commercial-intents', '/assets/admin/admin-app-analytics.js?v=20260921-app-monitoring'],
   content: `
     <section class="admin-intro">
       <div>
@@ -152,6 +152,10 @@ const renderAdminAnalytics = () => renderAdminLayout({
       <article class="admin-card">
         <div class="card-heading"><div><span class="admin-kicker">CONVERSÃO</span><h2>Formulário de cadastro</h2></div></div>
         <div class="analytics-list" id="formList"></div>
+        <h3>Intenções comerciais (cliques ≠ instalações, leads ou assinaturas)</h3>
+        <div class="analytics-list" id="commercialIntentList"></div>
+        <div class="analytics-list" id="commercialDestinationList"></div>
+        <div class="analytics-list" id="commercialPositionList"></div>
       </article>
       <article class="admin-card analytics-card--wide">
         <div class="card-heading"><div><span class="admin-kicker">VÍDEOS</span><h2>Reprodução (visitantes únicos)</h2></div></div>

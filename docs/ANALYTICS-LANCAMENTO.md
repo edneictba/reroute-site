@@ -41,6 +41,8 @@ A tabela tem `CHECK` nos nomes de evento; os tipos novos reutilizam nomes existe
 ## 3. Consentimento
 O Analytics próprio do lançamento **só envia e só grava identificadores com `accepted`**. Sem decisão ou recusado: 0 eventos e 0 cookie/storage de analytics. Revogar apaga os identificadores. **Nenhum rastreamento alternativo** foi criado.
 
+> **Atualização 25/12 (decisão comercial): o Metricool foi removido do REROUTE** (site oficial e lançamento: script, ID, CSP e referências). Onde este documento citar Metricool, leia como histórico. O Analytics próprio, o dashboard, o Meta Pixel (com as restrições) e o Clarity (desativado) permanecem. Nenhuma ferramenta substituta foi contratada; dados históricos e contas externas não foram tocados.
+
 ## 4. Meta Pixel / Metricool — suspensão
 **Regra aplicada (25/12): sem prova de conformidade com as regras vigentes da Meta, o Pixel fica suspenso.**
 - **Suspensas (Pixel + Metricool não carregam; 0 scripts, 0 `fbq`, 0 requisições Meta/Metricool, mesmo após aceitar cookies):** Home `/`, `/app`, `/para-quem`, `/ebook`, `/ebooks`, `/caneta`. `Lead` desativado nelas. O Analytics próprio continua (com consentimento). Lista = constante `SENSITIVE_PAGES` em `site-novo/src/scripts/meta-pixel-consent.js`.
