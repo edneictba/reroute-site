@@ -641,3 +641,9 @@ Correção de escopo (23/12/2026, ordem do fundador "Claude 03"): o bloco "Chega
 
 - Poster do vídeo de `/lancamento/ebook` trocado pela foto enviada pelo fundador (941×1671, proporção 9:16, sem filtros, recortes ou textos; convertida para WebP qualidade 90): `site-novo/assets/ebook/reels-capa-fundador.webp`. A capa comercial do e-book (`capa-holograma-final.webp`), o vídeo e o player não foram alterados; `/lancamento/caneta` continua com a capa anterior.
 - Rollback: `git revert` do merge desta entrega (base `1cf4afe`).
+
+## 24/12/2026 — Vídeo da história do fundador: só o play, sem texto
+
+- Removido o texto "ASSISTA À MINHA HISTÓRIA" abaixo do play em `/lancamento/historia` (o botão mantém `aria-label="Assistir à minha história"`). Play centralizado exatamente, como nos Reels de `/ebook` e `/caneta`. Título "HISTÓRIA DO FUNDADOR", capa e funcionamento do vídeo preservados. O botão de texto "ASSISTA À MINHA HISTÓRIA" da Home (link para `/historia`) é outro elemento e não foi alterado.
+- Arquivos: `site-novo/historia/index.html`, `site-novo/src/styles/secoes-para-quem-historia.css`.
+- Rollback: `git revert` do merge desta entrega (base `c4a0383`).
