@@ -14,7 +14,7 @@
   // Home ('' → '/'), App e Para quem entraram porque não é possível comprovar conformidade com as regras de saúde e bem-estar.
   // Para reativar uma página: remover o nome da lista (com aprovação). A lista é montada em tempo de execução para o build
   // não reescrever os caminhos com o prefixo /lancamento.
-  const SENSITIVE_PAGES = ['', 'app', 'para-quem', 'ebook', 'ebooks', 'caneta'].map((name) => '/' + name);
+  const SENSITIVE_PAGES = ['', 'app', 'para-quem', 'historia', 'por-que-existe', 'ebook', 'ebooks', 'caneta', 'politica-de-privacidade', 'termos-de-uso', 'aviso-legal', 'excluir-conta'].map((name) => '/' + name);
   const currentPage = (location.pathname.replace(/^\/lancamento(?=\/|$)/, '').replace(/\.html$/, '').replace(/\/+$/, '')) || '/';
   const adsSuspended = SENSITIVE_PAGES.includes(currentPage);
   const INITIALIZED_PIXELS_KEY = '__rerouteInitializedPixels';

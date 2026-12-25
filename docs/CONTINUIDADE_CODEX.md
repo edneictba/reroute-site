@@ -688,3 +688,16 @@ Correção de escopo (23/12/2026, ordem do fundador "Claude 03"): o bloco "Chega
 - Filtro reversível de testes ampliado para 22/12 (93 eventos); classificação só na leitura; "Tudo" reverte.
 - Pixel/Metricool suspensos também em Home, /app, /para-quem (além de e-books/caneta), provado no navegador (0 fbq/0 requisições). /historia, /por-que-existe e legais ainda ativos — decisão pendente.
 - Minuta do banner de cookies em `docs/ANALYTICS-BANNER-COOKIES-MINUTA.md` (não aplicada). Aguardando conferência do dashboard local para autorizar commit/push/PR/publicação.
+
+## 25/12/2026 — Analytics e dashboard: PUBLICADO (SITE 03)
+- **Concluído:** PR #22 (`feat/analytics-lancamento`, commit `ae4f87d`) mergeado na `main`; commit de produção **`c8636e7`**; deploy Vercel de produção "reroute-site" com sucesso. Validado em produção (navegador controlado, APIs/Meta/Kiwify bloqueados, sem leads reais): consentimento (0 eventos sem aceite/recusa), CTAs, formulário (simulado), vídeos, UTM, acesso interno, Meta suspensa em Home/App/Para quem/e-books/caneta; dashboard protegido (302/401).
+- **Pendências registradas:**
+  1. Validação **autenticada** do dashboard em produção (cards Audiência/Site/Campanhas) — depende de login do proprietário.
+  2. Exclusão (filtro) dos acessos históricos **internos**: informar o ID `reroute_analytics_visitor` do navegador do proprietário → `ANALYTICS_EXCLUDED_VISITOR_IDS` (variável na Vercel, só o proprietário configura). Nada é apagado.
+  3. **Revisão jurídica**: minuta do banner de cookies (`docs/ANALYTICS-BANNER-COOKIES-MINUTA.md`) e ajustes correspondentes na Política de Privacidade — não aplicados.
+  4. **Classificação dos 2 eventos de robôs** de 22/12 (Android 412×732), não incluídos no filtro.
+- **Falha de teste a corrigir depois (CRLF/LF):** `scripts/production-readiness-test.js` ("Hash CSP do JSON-LD esta desatualizado") falha em checkouts Windows com `core.autocrlf=true`, porque o `index.html` vem com CRLF e o SHA-256 do JSON-LD muda; o `vercel.json` guarda o hash do conteúdo LF (o do repositório). Com o `index.html` em LF o teste passa. Não é regressão do Analytics. Correção sugerida: normalizar `\r\n`→`\n` antes do hash no teste (ou `.gitattributes` com `eol=lf`).
+- Os dados históricos do Analytics foram preservados; classificação só na leitura.
+
+### 25/12/2026 — Preparação: suspensão do Pixel/Metricool nas demais páginas (branch `chore/analytics-pos-publicacao`, local, não publicada)
+- Pixel/Metricool também suspensos em `/historia`, `/por-que-existe`, política, termos, aviso legal e excluir conta (mesmo sinal de emagrecimento/saúde). O Analytics próprio segue ativo com consentimento. `referrer=origin` nessas páginas. Para reativar: remover da lista `SENSITIVE_PAGES`, com aprovação. Aguarda autorização para publicar.

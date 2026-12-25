@@ -49,7 +49,7 @@ function applyAnalytics({ outDir, listFiles, errors }) {
   const consent = '<script src="/src/scripts/meta-pixel-consent.js" defer></script>';
   // Páginas de caneta/GLP-1/saúde: o navegador envia só a origem como referrer ao sair delas, para que nenhuma
   // ferramenta de terceiros em outra página receba a URL temática. (Meta/Metricool já ficam suspensos nelas.)
-  const SENSITIVE = new Set(['ebook/index.html', 'ebooks/index.html', 'caneta/index.html', 'app/index.html', 'para-quem/index.html']);
+  const SENSITIVE = new Set(['ebook/index.html', 'ebooks/index.html', 'caneta/index.html', 'app/index.html', 'para-quem/index.html', 'historia/index.html', 'por-que-existe/index.html', 'politica-de-privacidade.html', 'termos-de-uso.html', 'aviso-legal.html', 'excluir-conta.html']);
   const referrer = '<meta name="referrer" content="origin">';
   let n = 0;
   for (const file of listFiles(outDir)) {

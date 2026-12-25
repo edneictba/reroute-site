@@ -132,7 +132,7 @@ console.log('Analytics lançamento: commercial-analytics do lançamento sem dupl
 // --- suspensão Meta/Metricool (lançamento) ---
 const consentOverlay = fs.readFileSync(path.join(__dirname, '../site-novo/src/scripts/meta-pixel-consent.js'), 'utf8');
 const list = consentOverlay.match(/const SENSITIVE_PAGES = \[([^\]]*)\]/)[1];
-for (const name of ["''", "'app'", "'para-quem'", "'ebook'", "'ebooks'", "'caneta'"]) assert.ok(list.includes(name), `página ${name} deve estar suspensa`);
+for (const name of ["''", "'app'", "'para-quem'", "'historia'", "'por-que-existe'", "'ebook'", "'ebooks'", "'caneta'", "'politica-de-privacidade'", "'termos-de-uso'", "'aviso-legal'", "'excluir-conta'"]) assert.ok(list.includes(name), `página ${name} deve estar suspensa`);
 assert.match(consentOverlay, /adsSuspended \|\| pixelEnabled/);
 assert.match(consentOverlay, /adsSuspended \|\| metricoolEnabled/);
 assert.match(consentOverlay, /'autoConfig', false/);

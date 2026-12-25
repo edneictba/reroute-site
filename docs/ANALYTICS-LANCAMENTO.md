@@ -117,7 +117,7 @@ Ambiente controlado (Chrome local no preview `127.0.0.1:4186`; Meta, Metricool, 
 
 **Pendente / não testado:** envio real ao `/api/analytics` e leitura no dashboard de produção (só após o deploy); Meta Pixel e Metricool reais (só comportamento local); Vercel Web Analytics (lógica inalterada, script bloqueado no teste); cadastro real de lead (proibido); vídeos em aparelhos móveis reais; CSP de produção (a página `acesso-interno` usa script externo por causa dela).
 
-## 8. Decisões que dependem de você
+## 8. Decisões que dependem de você (status em 25/12: Analytics PUBLICADO — PR #22, produção c8636e7; ver CONTINUIDADE_CODEX)
 1. /historia, /por-que-existe e páginas legais têm o mesmo sinal de emagrecimento/saúde e ainda carregam o Pixel (com consentimento). Sugiro suspender também até validar com a Meta.
 2. Informar o ID do seu navegador histórico (ou aceitar que o histórico fique em "reais"); daqui em diante use `acesso-interno`.
 3. Texto do banner de cookies: minuta em `docs/ANALYTICS-BANNER-COOKIES-MINUTA.md` (não aplicada; exige aprovação jurídica).
