@@ -212,3 +212,5 @@ main>section:first-child>div:first-child{top:0}
 .plans,.book,.launch-contact{min-height:0;padding-top:48px;padding-bottom:48px}
 @media(max-width:700px){main>section:first-child{padding-top:104px;padding-bottom:28px;align-items:flex-start}.app-showcase{padding-top:24px;padding-bottom:24px;gap:24px}.plans,.book,.launch-contact{min-height:0;padding-top:28px;padding-bottom:28px}}
 @media(min-width:701px){main>section:first-child{align-items:flex-start}}
+/* Refino exclusivo do texto da abertura; aparelhos e mobile permanecem nas mesmas coordenadas. */
+@media(min-width:701px){main>section:first-child>div:first-child{top:80px}}

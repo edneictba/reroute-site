@@ -5,7 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const PAGES = ['politica-de-privacidade.html', 'termos-de-uso.html', 'aviso-legal.html', 'excluir-conta.html'];
+const PAGES = ['politica-de-privacidade.html', 'termos-de-uso.html', 'aviso-legal.html', 'politica-de-cookies.html', 'excluir-conta.html'];
 const MARKERS = { head: '<!--@legal-head-->', header: '<!--@legal-header-->', footer: '<!--@legal-footer-->' };
 
 function applyLegalShell({ outDir, overlayDir, errors }) {
@@ -46,11 +46,11 @@ function cleanPartials({ outDir }) {
 // O coletor só envia com consentimento; páginas sem o banner de cookies (ex.: /ebooks) recebem o mesmo script de consentimento.
 function applyAnalytics({ outDir, listFiles, errors }) {
   const analytics = '<script src="/src/scripts/analytics.js" defer></script>';
-  const commercial = '<script src="/src/scripts/commercial-links.js" defer></script>';
+  const commercial = '<script src="/src/scripts/commercial-config.js"></script><script src="/src/scripts/commercial-links.js" defer></script>';
   const consent = '<script src="/src/scripts/meta-pixel-consent.js" defer></script>';
   // Páginas de caneta/GLP-1/saúde: o navegador envia só a origem como referrer ao sair delas, para que nenhuma
   // ferramenta de terceiros em outra página receba a URL temática. (O Meta Pixel já fica suspenso nelas.)
-  const SENSITIVE = new Set(['ebook/index.html', 'ebooks/index.html', 'caneta/index.html', 'app/index.html', 'para-quem/index.html', 'historia/index.html', 'por-que-existe/index.html', 'politica-de-privacidade.html', 'termos-de-uso.html', 'aviso-legal.html', 'excluir-conta.html']);
+  const SENSITIVE = new Set(['ebook/index.html', 'ebooks/index.html', 'caneta/index.html', 'app/index.html', 'para-quem/index.html', 'historia/index.html', 'por-que-existe/index.html', 'politica-de-privacidade.html', 'termos-de-uso.html', 'aviso-legal.html', 'politica-de-cookies.html', 'excluir-conta.html']);
   const referrer = '<meta name="referrer" content="origin">';
   let n = 0;
   for (const file of listFiles(outDir)) {

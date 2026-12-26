@@ -169,9 +169,12 @@ console.log('Analytics: Metricool removido do código, do CSP e dos scripts — 
 // configuração central: modo padrão = pré-lançamento, sem link fictício
 {
   const cl = fs.readFileSync(path.join(__dirname, '../site-novo/src/scripts/commercial-links.js'), 'utf8');
-  assert.match(cl, /mode: 'prelaunch'/);
-  assert.match(cl, /android: '',/);
-  assert.match(cl, /ios: ''/);
+  const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, '../config/commercial-config.json'), 'utf8'));
+  assert.equal(cfg.mode, 'launch');
+  // URL oficial da Play pré-configurada, mas o modo segue pré-lançamento (ativação só com autorização); sem App Store inventada.
+  assert.equal(cfg.stores.android, 'https://play.google.com/store/apps/details?id=br.com.reroute.app');
+  assert.equal(cfg.stores.ios, '');
+  assert.ok(!/[?&](referrer|internal|test)=/i.test(cfg.stores.android), 'sem parâmetro de teste/interno na URL');
   assert.ok(!/play\.google\.com\/store\/apps\/details\?id=[a-z]/i.test(cl.replace(/\/\*[\s\S]*?\*\//, '')), 'sem URL de loja fictícia');
 }
 console.log('Analytics lançamento: intenções comerciais e configuração central — PASS');

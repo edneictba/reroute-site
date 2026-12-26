@@ -104,3 +104,7 @@
  .rr-nav__toggle{padding:0 11px;gap:7px;font-size:13px}
 }
 @media(max-width:339px){.rr-nav__bar{grid-template-columns:auto minmax(0,1fr) auto}}
+
+/* Textos por modo comercial: pré-lançamento é o padrão; o modo lançamento é marcado em <html data-commercial-mode="launch"> por commercial-links.js */
+html:not([data-commercial-mode="launch"]) .rr-only-launch{display:none!important}
+html[data-commercial-mode="launch"] .rr-only-prelaunch{display:none!important}

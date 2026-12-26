@@ -59,8 +59,9 @@
   let leadTracked = false;
   let banner = null;
   let previousFocus = null;
-  // Layout compacto (barra no rodapé, sem bloquear a página) somente na página comercial /caneta.
-  const compactBar = document.body.classList.contains('caneta-page');
+  // Layout compacto (barra no rodapé, sem bloquear a página nem a primeira dobra) em todas as páginas de /lancamento.
+  // Recusar e Aceitar têm o mesmo peso visual; o consentimento continua prévio e revogável (link 'Preferências de cookies').
+  const compactBar = true;
 
   const getLanguage = () => {
     const language = window.rerouteI18n?.getLanguage?.() || document.documentElement.lang || 'pt';
@@ -174,7 +175,7 @@
     if (restoreFocus) previousFocus = document.activeElement;
     renderBanner();
     banner.hidden = false;
-    document.body.classList.add('cookie-consent-open');
+    if (!compactBar) document.body.classList.add('cookie-consent-open');
     if (!compactBar || restoreFocus) banner.querySelector('[data-cookie-reject]')?.focus({ preventScroll: true });
   };
 
@@ -196,7 +197,7 @@
 
   const createBanner = () => {
     banner = document.createElement('section');
-    banner.className = 'cookie-consent';
+    banner.className = 'cookie-consent cookie-consent--bar';
     banner.hidden = true;
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-modal', compactBar ? 'false' : 'true');

@@ -12,9 +12,10 @@ const path = require('node:path');
 
 const BASE = '/lancamento';
 const FORM_ANCHOR = 'cadastro-topo';
-const TARGET = `${BASE}#${FORM_ANCHOR}`;
+const TARGET = `${BASE}/app#planos`; // pré-lançamento: apresentação do produto; no lançamento commercial-links.js leva à loja
 
-const BUTTON = { pt: 'COMECE JÁ', en: 'GET STARTED', es: 'COMIENZA YA' };
+const BUTTON = { pt: 'BAIXE E EXPERIMENTE GRÁTIS', en: 'DOWNLOAD AND TRY FREE', es: 'DESCARGA Y PRUEBA GRATIS' }; // pré-lançamento (padrão)
+const BUTTON_LAUNCH = BUTTON; // só com html[data-commercial-mode=launch]
 const BAND = { title: 'Chega de procrastinar.', text: 'Seu processo de emagrecimento começa com uma decisão.' }; // EN/ES: dicionário do site
 
 // Onde cada página recebe o bloco (arquivo em dist/lancamento -> posição).
@@ -38,7 +39,7 @@ function bandHtml(slug) {
 }
 
 function clientScript() {
-  const data = JSON.stringify({ button: BUTTON, anchor: FORM_ANCHOR });
+  const data = JSON.stringify({ button: BUTTON, buttonLaunch: BUTTON_LAUNCH, anchor: FORM_ANCHOR });
   return `/* Gerado por scripts/lancamento-cta.js — não editar. */
 (function () {
   var D = ${data};
@@ -51,8 +52,10 @@ function clientScript() {
   }
   function apply(l) {
     l = l || lang();
+    var launch = document.documentElement.getAttribute('data-commercial-mode') === 'launch';
+    var set = launch ? D.buttonLaunch : D.button;
     document.querySelectorAll('[data-rr-label="main"]').forEach(function (el) {
-      if (D.button[l] && el.textContent !== D.button[l]) el.textContent = D.button[l];
+      if (set[l] && el.textContent !== set[l]) el.textContent = set[l];
     });
   }
   // Mecanismo já existente no banner da Home (signup-banner-focus.js): foca "Seu nome" com preventScroll,

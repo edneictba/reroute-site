@@ -1,0 +1,107 @@
+{
+  "_leia-me": "Textos do modo LANÇAMENTO. São aplicados no build SOMENTE quando commercial-config.json está em mode=launch com ao menos uma loja configurada. No pré-lançamento nada daqui é usado. Textos comerciais/legais: dependem de aprovação do proprietário antes da ativação.",
+  "i18nKeys": {
+    "form.conversionTitle": {
+      "pt": "Quer receber novidades do REROUTE?",
+      "es": "Descarga REROUTE. El registro es opcional.",
+      "en": "Download REROUTE. Signing up is optional."
+    },
+    "form.conversionText": {
+      "pt": "Deixe seus contatos para receber informações sobre o aplicativo. É opcional e não precisa preencher para baixar.",
+      "es": "Si prefieres, deja tus datos para hablar con el equipo. El formulario no es necesario para descargar la aplicación.",
+      "en": "If you prefer, leave your details to talk to the team. The form is not required to download the app."
+    },
+    "form.submit": {
+      "pt": "Quero receber novidades",
+      "es": "Enviar contacto",
+      "en": "Send contact"
+    },
+    "form.privacy": {
+      "pt": "Usaremos seus dados para entrar em contato sobre sua solicitação. Consulte nossa",
+      "es": "Usaremos tus datos para contactarte sobre tu solicitud. Consulta nuestra",
+      "en": "We will use your data to contact you about your request. See our"
+    },
+    "form.success": {
+      "pt": "Contato recebido. Obrigado! O REROUTE já está disponível para download.",
+      "es": "Contacto recibido. ¡Gracias! REROUTE ya está disponible para descargar.",
+      "en": "Contact received. Thank you! REROUTE is now available to download."
+    },
+    "modal.confirmed": {
+      "pt": "Contato recebido. Obrigado! O REROUTE já está disponível para download.",
+      "es": "Contacto recibido. ¡Gracias! REROUTE ya está disponible para descargar.",
+      "en": "Contact received. Thank you! REROUTE is now available to download."
+    }
+  },
+  "replace": [
+    {
+      "file": "index.html",
+      "from": "<h3>Receber novidades do REROUTE</h3>",
+      "to": "<h3>Quer receber novidades do REROUTE?</h3>"
+    },
+    {
+      "file": "index.html",
+      "from": "<p>O aplicativo ainda não está disponível para download. Se quiser, registre seu interesse. O cadastro é opcional e não é necessário para acessar o aplicativo.</p>",
+      "to": "<p>Deixe seus contatos para receber informações sobre o aplicativo. É opcional e não precisa preencher para baixar.</p>"
+    },
+    {
+      "file": "index.html",
+      "from": "Usaremos seus dados para registrar seu interesse e entrar em contato sobre sua solicitação. Consulte nossa",
+      "to": "Usaremos seus dados para entrar em contato sobre sua solicitação. Consulte nossa"
+    },
+    {
+      "file": "index.html",
+      "from": ">Receber novidades</button>",
+      "to": ">Quero receber novidades</button>"
+    },
+    {
+      "file": "index.html",
+      "from": "Recebemos seu interesse. O aplicativo ainda não está disponível para download.",
+      "to": "Contato recebido. Obrigado! O REROUTE já está disponível para download."
+    },
+    {
+      "file": "index.html",
+      "from": "O REROUTE organiza sua rota de emagrecimento. Aplicativo em pré-lançamento.",
+      "to": "O REROUTE organiza sua rota de emagrecimento. Baixe o aplicativo e comece agora."
+    },
+    {
+      "file": "app/index.html",
+      "from": "Aplicativo em pré-lançamento.",
+      "to": "Baixe o aplicativo."
+    },
+    {
+      "file": "src/scripts/commercial-offers.js",
+      "from": "Em breve",
+      "to": "Disponível no app"
+    }
+  ],
+  "dict": {
+    "Disponível no app": [
+      "Available in the app",
+      "Disponible en la app"
+    ],
+    "O REROUTE organiza sua rota de emagrecimento. Baixe o aplicativo e comece agora.": [
+      "REROUTE organizes your weight-loss route. Download the app and start now.",
+      "REROUTE organiza tu ruta de adelgazamiento. Descarga la aplicación y empieza ahora."
+    ],
+    "Baixe o aplicativo.": [
+      "Download the app.",
+      "Descarga la aplicación."
+    ],
+    "Quer receber novidades do REROUTE?": [
+      "Download REROUTE. Signing up is optional.",
+      "Descarga REROUTE. El registro es opcional."
+    ],
+    "Deixe seus contatos para receber informações sobre o aplicativo. É opcional e não precisa preencher para baixar.": [
+      "If you prefer, leave your details to talk to the team. The form is not required to download the app.",
+      "Si prefieres, deja tus datos para hablar con el equipo. El formulario no es necesario para descargar la aplicación."
+    ],
+    "Quero receber novidades": [
+      "Send contact",
+      "Enviar contacto"
+    ],
+    "Usaremos seus dados para entrar em contato sobre sua solicitação. Consulte nossa": [
+      "We will use your data to contact you about your request. See our",
+      "Usaremos tus datos para contactarte sobre tu solicitud. Consulta nuestra"
+    ]
+  }
+}
