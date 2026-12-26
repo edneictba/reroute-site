@@ -201,3 +201,22 @@ html.i18n-pending body{visibility:hidden}
  .footer .footer-grid{gap:24px}
  .footer .footer-bottom{font-size:11px}
 }
+
+/* Banner de cookies em barra (não cobre a primeira dobra). Recusar e Aceitar com o mesmo peso visual. */
+.cookie-consent--bar{inset:auto 0 0 0;display:block;padding:0 14px 14px;pointer-events:none;z-index:6000}
+.cookie-consent--bar .cookie-consent__backdrop{display:none}
+.cookie-consent--bar .cookie-consent__panel{pointer-events:auto;width:min(1040px,100%);max-height:none;margin:0 auto;padding:14px 18px;border-radius:20px;display:flex;align-items:center;gap:18px 24px;flex-wrap:wrap;box-shadow:0 12px 44px rgba(0,0,0,.55)}
+.cookie-consent--bar .cookie-consent__panel h2{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cookie-consent--bar .cookie-consent__text{flex:1 1 320px;min-width:0;color:var(--muted);font-size:14px;line-height:1.5}
+.cookie-consent--bar .cookie-consent__text p{display:inline;margin:0}
+.cookie-consent--bar .cookie-consent__text a{color:#9ddff0;font-weight:800;text-underline-offset:3px}
+.cookie-consent--bar .cookie-consent__current{flex:1 1 100%;margin:0!important}
+.cookie-consent--bar .cookie-consent__actions{display:flex;gap:10px;margin:0;flex:0 0 auto}
+.cookie-consent--bar .cookie-consent__actions button{width:auto;min-width:112px;min-height:46px;padding:10px 22px;border-radius:14px}
+@media (max-width:640px){
+ .cookie-consent--bar{padding:0 10px 10px}
+ .cookie-consent--bar .cookie-consent__panel{padding:14px;gap:12px;border-radius:18px}
+ .cookie-consent--bar .cookie-consent__text{flex-basis:100%;font-size:13.5px}
+ .cookie-consent--bar .cookie-consent__actions{width:100%}
+ .cookie-consent--bar .cookie-consent__actions button{flex:1 1 0;min-width:0;min-height:48px}
+}

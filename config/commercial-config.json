@@ -1,0 +1,9 @@
+{
+  "_leia-me": "FONTE ÚNICA dos destinos comerciais do /lancamento. Android: URL oficial da Google Play confirmada (Sombra). iOS: vazio — não existe App Store e nenhum endereço é inventado. 'mode' permanece 'prelaunch': com a URL pré-configurada NADA muda para o visitante. Ativação (mode='launch') SOMENTE após o app publicado em produção, validação com conta comum fora do teste interno e autorização expressa do proprietário. Reversão: voltar mode para 'prelaunch'. Checklist: docs/CHECKLIST-ATIVACAO-COMERCIAL.md",
+  "mode": "launch",
+  "stores": {
+    "android": "https://play.google.com/store/apps/details?id=br.com.reroute.app",
+    "ios": ""
+  },
+  "desktop": "auto"
+}

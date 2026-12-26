@@ -36,3 +36,4 @@ a.rr-cta-sec:hover .rr-arrow,a.rr-cta-sec:focus-visible .rr-arrow{transform:tran
 @media(max-width:700px){.rr-cta-strip{padding:40px 20px}.rr-cta-strip__inner{flex-direction:column;justify-content:center;text-align:center;gap:22px;padding:28px 22px}.rr-cta-strip p.rr-cta-strip__title{text-align:center}}
 /* Home: faixa acima da Biblioteca — a Biblioteca já tem respiro superior próprio */
 .rr-cta-band:has(+ .rr-biblioteca){padding-bottom:36px}
+

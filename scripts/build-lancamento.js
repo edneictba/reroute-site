@@ -212,6 +212,9 @@ function run() {
   require('./lancamento-legal').applyTypography({ outDir, listFiles, errors });
   require('./lancamento-legal').applyAnalytics({ outDir, listFiles, errors });
 
+  const commercial = require('./lancamento-commercial').applyCommercial({ rootDir: path.join(__dirname, '..'), outDir, errors });
+  console.log('Comercial:', JSON.stringify(commercial));
+
   // Patches explícitos
   for (const p of patches) {
     const target = path.join(outDir, p.file);

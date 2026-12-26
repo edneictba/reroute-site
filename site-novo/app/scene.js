@@ -8,7 +8,7 @@ function activateFallback(reason){document.documentElement.classList.add('no-web
 if(!webglOK){activateFallback()}else{try{
 document.querySelector('canvas')?.addEventListener('webglcontextlost',e=>{e.preventDefault();activateFallback('contexto WebGL perdido')});
 const renderer=new THREE.WebGLRenderer({canvas:document.querySelector('canvas'),antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio,1.25),2));
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.15;
 const scene=new THREE.Scene();
@@ -28,7 +28,7 @@ function roundedShape(width,height,radius){
 }
 const captureFiles=["01-destino.webp","02-deficit-e-acompanhamento.webp","03-trajeto.webp","04-minha-rota-conquista.webp","05-calorias-e-proteina.webp","06-hidratacao.webp","07-minhas-aplicacoes.png"];
 const captureTextures=await Promise.all(captureFiles.map(file=>new THREE.TextureLoader().loadAsync("/assets/app-capturas/"+file)));
-for(const texture of captureTextures){texture.colorSpace=THREE.SRGBColorSpace;}
+for(const texture of captureTextures){texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());}
 const rig=new THREE.Group();scene.add(rig);
 const phones=[];
 for(let i=0;i<3;i++){
@@ -276,7 +276,7 @@ function updateHero(time){
   // entrada automática: chegam da direita e de baixo, girando até a pose final
   const ee=e.v;cx+=(1-ee)*(innerWidth*.30+i*46);cy+=(1-ee)*area.H*.5;h*=.7+.3*ee;yaw+=(1-ee)*1.05;roll+=(1-ee)*.22;z-=(1-ee)*2.2;
   // respiração leve em repouso
-  if(!reduced&&e.landed){const idle=1-k;cy+=Math.sin(time*.9+i*1.7)*area.H*.011*idle;yaw+=Math.sin(time*.55+i)*.03*idle;roll+=Math.sin(time*.7+i*.8)*.008*idle}
+  // Repouso estavel: conserva entrada e transicao sem oscilacao continua.
   if(i===0){
    // Destino: avança, endireita e pousa sobre a tela da primeira seção
    // trajetória contínua: o alvo é a posição FINAL do Destino na tela (fixa no fim da transição), não o retângulo ainda fora do viewport; depois do fim, acompanha a rolagem
@@ -296,7 +296,7 @@ function updateHero(time){
   const sweep=reduced?0:time*.32+i*.9+p*2.2;
   for(const m of ph.userData.envMats)m.envMapRotation.y=sweep;
   ph.userData.streak.offset.y=reduced?0:-.7+((time*.07+i*.31+p*1.2)%1.4);
-  ph.visible=alpha>.01;setOpacity(ph,alpha);
+  ph.visible=alpha>.01 && !(i===0 && p>=.999);setOpacity(ph,alpha);
   // sombra de contato: elipse achatada sob o aparelho
   const sh=floors[i],sa=alpha*(1-.9*k*(i===0?1:0));
   sh.material.opacity=(.55*sa);sh.visible=ph.visible&&sa>.01;
@@ -319,7 +319,7 @@ function updateHero(time){
  poolMat.opacity=.17*clamp01(shadowAlphaSum/2)*(1-smooth(p*1.4));
  backlight.position.set(mid.position.x*.6,mid.position.y*.6,-6);backlight.scale.setScalar(11+k*3);
  backlight.material.opacity=.2*(1-smooth(p*1.6));
- destinationImg.style.opacity='0';
+ destinationImg.style.opacity=p>=.999?'1':'0';
 }
 // laço único de render: atualiza a abertura antes de desenhar, sem defasagem entre câmera e aparelhos
 renderer.setAnimationLoop(()=>{
