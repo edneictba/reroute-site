@@ -12,7 +12,7 @@ const renderEmailFooter = ({ siteUrl }) => `
         </tr>
         <tr>
           <td style="padding-top: 18px; font-family: Arial, Helvetica, sans-serif; color: #8290A8; font-size: 12px; line-height: 18px; text-align: center;">
-            Você recebeu este e-mail porque entrou na lista de espera do REROUTE.<br />
+            Você recebeu este e-mail porque registrou interesse no REROUTE.<br />
             &copy; 2026 REROUTE. Todos os direitos reservados.
           </td>
         </tr>

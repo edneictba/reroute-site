@@ -4,8 +4,8 @@ const { renderEmailButton } = require('../components/email-button');
 const { renderEmailFooter } = require('../components/email-footer');
 const { escapeHtml } = require('../utils/escape-html');
 
-const SUBJECT = 'Bem-vindo ao REROUTE. Sua rota começa aqui.';
-const PREHEADER = 'Seu lugar na lista de espera foi reservado.';
+const SUBJECT = 'Recebemos seu interesse no REROUTE';
+const PREHEADER = 'Registramos seu interesse. Veja o que acontece agora.';
 
 const normalizeSiteUrl = (siteUrl = 'https://www.reroute.com.br') => String(siteUrl || 'https://www.reroute.com.br').replace(/\/+$/, '');
 
@@ -54,12 +54,12 @@ const renderWelcomeEmail = ({ firstName = '', siteUrl = 'https://www.reroute.com
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
                   <td valign="top" style="font-family: Arial, Helvetica, sans-serif; color: #FFFFFF;">
-                    <h1 style="margin: 0 0 10px; font-size: 30px; line-height: 36px; letter-spacing: -0.02em;">Seu lugar está reservado.</h1>
+                    <h1 style="margin: 0 0 10px; font-size: 30px; line-height: 36px; letter-spacing: -0.02em;">Recebemos seu interesse.</h1>
                     <p style="margin: 0 0 24px; color: #8BEA32; font-size: 19px; line-height: 26px; font-weight: 700;">${greeting}</p>
-                    <p style="margin: 0 0 14px; color: #FFFFFF; font-size: 16px; line-height: 25px;">Obrigado por entrar para a lista de espera do REROUTE.</p>
-                    <p style="margin: 0 0 14px; color: #FFFFFF; font-size: 16px; line-height: 25px;">Você acaba de se juntar às primeiras pessoas que acompanharão a construção do primeiro <strong style="color: #16B8FF;">Human Navigation System</strong>.</p>
-                    <p style="margin: 0 0 16px; color: #FFFFFF; font-size: 16px; line-height: 25px;">Assim como o GPS ajuda alguém a encontrar um caminho no mundo físico, o REROUTE está sendo desenvolvido para ajudar pessoas a navegar em direção aos próprios objetivos — mesmo quando a vida muda, surgem obstáculos ou a rota precisa ser recalculada.</p>
-                    <p style="margin: 0; color: #8BEA32; font-size: 16px; line-height: 24px; font-weight: 700;">Seu cadastro foi confirmado e seu lugar na lista de espera está reservado.</p>
+                    <p style="margin: 0 0 14px; color: #FFFFFF; font-size: 16px; line-height: 25px;">Obrigado por registrar seu interesse no REROUTE.</p>
+                    <p style="margin: 0 0 14px; color: #FFFFFF; font-size: 16px; line-height: 25px;">O REROUTE é um aplicativo para quem busca emagrecer e quer organizar alimentação, hidratação e registros da própria jornada.</p>
+                    <p style="margin: 0 0 16px; color: #FFFFFF; font-size: 16px; line-height: 25px;">Este e-mail confirma o registro do seu interesse. O cadastro é opcional e não é necessário para acessar o aplicativo.</p>
+                    <p style="margin: 0; color: #8BEA32; font-size: 16px; line-height: 24px; font-weight: 700;">O aplicativo ainda não está disponível para download. Não há vaga, convite ou acesso antecipado associado a este cadastro.</p>
                   </td>
                 </tr>
                 <tr>
@@ -81,10 +81,10 @@ const renderWelcomeEmail = ({ firstName = '', siteUrl = 'https://www.reroute.com
               <h2 style="margin: 0 0 12px; color: #8BEA32; font-family: Arial, Helvetica, sans-serif; font-size: 22px; line-height: 28px;">O que acontece agora?</h2>
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  ${renderNextStep({ number: '1', text: 'Sua vaga na lista de espera foi confirmada.' })}
-                  ${renderNextStep({ number: '2', text: 'Você receberá novidades exclusivas sobre o desenvolvimento.' })}
-                  ${renderNextStep({ number: '3', text: 'Será um dos primeiros convidados para testar o REROUTE.' })}
-                  ${renderNextStep({ number: '4', text: 'Acompanhará a construção do primeiro Human Navigation System.' })}
+                  ${renderNextStep({ number: '1', text: 'Registramos seu interesse.' })}
+                  ${renderNextStep({ number: '2', text: 'Podemos entrar em contato sobre o REROUTE pelos dados que você informou.' })}
+                  ${renderNextStep({ number: '3', text: 'Para corrigir ou excluir seus dados, escreva para contato@reroute.com.br.' })}
+                  ${renderNextStep({ number: '4', text: 'Quando o aplicativo estiver disponível, a informação estará em www.reroute.com.br.' })}
                 </tr>
               </table>
             </td>
@@ -102,7 +102,7 @@ const renderWelcomeEmail = ({ firstName = '', siteUrl = 'https://www.reroute.com
                 <span style="color: #FFFFFF;">O REROUTE recalcula a rota quando a vida muda,</span><br />
                 <span style="color: #8BEA32;">para que você continue avançando.</span>
               </p>
-              ${renderEmailButton({ href: safeSiteUrl, label: 'Conhecer o REROUTE' })}
+              ${renderEmailButton({ href: safeSiteUrl, label: 'Conhecer o aplicativo' })}
             </td>
           </tr>
         </table>
@@ -112,39 +112,24 @@ const renderWelcomeEmail = ({ firstName = '', siteUrl = 'https://www.reroute.com
       <td style="padding: 0 28px 8px;">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
           <tr>
-            <td width="50%" valign="top" style="padding: 0 8px 12px 0;">
+            <td width="100%" valign="top" style="padding: 0 0 12px 0;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#071122" style="background: #071122; border: 1px solid #25344A; border-radius: 18px;">
                 <tr>
                   <td style="padding: 22px; font-family: Arial, Helvetica, sans-serif;">
                     <h2 style="margin: 0 0 14px; color: #8BEA32; font-size: 21px; line-height: 27px;">O que é o REROUTE?</h2>
-                    <p style="margin: 0 0 12px; color: #FFFFFF; font-size: 15px; line-height: 23px;">Assim como o GPS ajuda você a chegar a um endereço, o REROUTE está sendo desenvolvido para ajudar pessoas a alcançar objetivos.</p>
-                    <p style="margin: 0 0 12px; color: #FFFFFF; font-size: 15px; line-height: 23px;">Em vez de navegar por ruas, ele ajuda você a navegar pela vida.</p>
-                    <p style="margin: 0; color: #FFFFFF; font-size: 15px; line-height: 23px;">Quando a vida muda, ele recalcula a rota para que você continue avançando.</p>
+                    <p style="margin: 0 0 12px; color: #FFFFFF; font-size: 15px; line-height: 23px;">O REROUTE reúne, em um só lugar, os registros de alimentação, hidratação, atividade e medidas da sua jornada.</p>
+                    <p style="margin: 0 0 12px; color: #FFFFFF; font-size: 15px; line-height: 23px;">Ele mostra referências calculadas a partir do que você registra.</p>
+                    <p style="margin: 0; color: #FFFFFF; font-size: 15px; line-height: 23px;">Não substitui orientação de médicos ou nutricionistas.</p>
                   </td>
                 </tr>
               </table>
             </td>
-            <td width="50%" valign="top" style="padding: 0 0 12px 8px;">
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#071122" style="background: #071122; border: 1px solid #25344A; border-radius: 18px;">
-                <tr>
-                  <td style="padding: 22px; font-family: Arial, Helvetica, sans-serif;">
-                    <h2 style="margin: 0 0 12px; color: #8BEA32; font-size: 21px; line-height: 27px;">Status do projeto</h2>
-                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                      ${renderStatusRow({ color: '#23D58B', label: 'Lista de espera aberta', status: 'ATIVO' })}
-                      ${renderStatusRow({ color: '#23D58B', label: 'MVP em desenvolvimento', status: 'ATIVO' })}
-                      ${renderStatusRow({ color: '#16B8FF', label: 'Beta fechado', status: 'PRÓXIMO' })}
-                      ${renderStatusRow({ color: '#8290A8', label: 'Lançamento oficial', status: 'FUTURO' })}
-                    </table>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
+                      </tr>
         </table>
       </td>
     </tr>
     ${renderEmailFooter({ siteUrl: safeSiteUrl })}
-    <!-- Um mecanismo real de unsubscribe será obrigatório antes do envio de campanhas recorrentes de marketing. Este e-mail é transacional e confirma o cadastro na lista de espera. -->
+    <!-- Um mecanismo real de unsubscribe será obrigatório antes do envio de campanhas recorrentes de marketing. Este e-mail é transacional e confirma o registro de interesse. -->
   `;
 
   return {
@@ -155,8 +140,9 @@ const renderWelcomeEmail = ({ firstName = '', siteUrl = 'https://www.reroute.com
       SUBJECT,
       '',
       `${greeting}`,
-      'Seu cadastro foi confirmado e seu lugar na lista de espera está reservado.',
-      'Você define o destino. O REROUTE recalcula a rota quando a vida muda, para que você continue avançando.',
+      'Registramos seu interesse no REROUTE. O cadastro é opcional e não é necessário para acessar o aplicativo.',
+      'O aplicativo ainda não está disponível para download. Não há vaga, convite ou acesso antecipado associado a este cadastro.',
+      'Para corrigir ou excluir seus dados: contato@reroute.com.br',
       safeSiteUrl
     ].join('\n')
   };

@@ -36,12 +36,16 @@ const loadLocalEnv = () => {
 
 loadLocalEnv();
 
+// Regenerate calculator pages from the official footer before copying the static output.
+require('node:child_process').execFileSync(process.execPath, [path.join(__dirname, 'build-calculadoras.mjs')], { stdio: 'inherit' });
+
 const entries = [
   'index.html',
   'politica-de-privacidade.html',
   'termos-de-uso.html',
   'aviso-legal.html',
   'conheca',
+  'calculadoras',
   'ebook',
   'caneta',
   'admin/login',

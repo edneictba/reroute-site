@@ -16,6 +16,13 @@
   const labelToggle = () => toggle?.setAttribute('aria-label', LABELS[lang()][nav.classList.contains('is-open') ? 1 : 0]);
   window.addEventListener('reroute:languagechange', labelToggle);
   setTimeout(labelToggle, 0);
+  const calculatorLink = nav.querySelector('[data-rr-calculators]');
+  const updateCalculatorLink = () => {
+    const language = lang();
+    calculatorLink?.setAttribute('href', `/calculadoras${language === 'pt' ? '' : `?lang=${language}`}`);
+  };
+  window.addEventListener('reroute:languagechange', updateCalculatorLink);
+  setTimeout(updateCalculatorLink, 0);
   const setOpen = (open) => {
     nav.classList.toggle('is-open', open);
     toggle?.setAttribute('aria-expanded', String(open));
@@ -32,7 +39,18 @@
     if (!dd) return;
     dd.classList.toggle('is-open', open);
     ddBtn?.setAttribute('aria-expanded', String(open));
+    if (open) requestAnimationFrame(positionDropdown);
   }
+  function positionDropdown() {
+    const menu = dd?.querySelector('.rr-nav__dd-menu');
+    if (!menu || !dd.classList.contains('is-open')) return;
+    menu.style.translate = '0px 0px';
+    const rect = menu.getBoundingClientRect();
+    const shift = rect.left < 12 ? 12 - rect.left : rect.right > innerWidth - 12 ? innerWidth - 12 - rect.right : 0;
+    menu.style.translate = `${shift}px 0px`;
+  }
+  window.addEventListener('resize', positionDropdown);
+  window.addEventListener('reroute:languagechange', () => requestAnimationFrame(positionDropdown));
   ddBtn?.addEventListener('click', () => setDd(!dd.classList.contains('is-open')));
   ddBtn?.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); setDd(true); ddLinks[0]?.focus(); }
@@ -51,6 +69,8 @@
   const mark = (target) => { links.forEach((a) => (a === target ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'))); dd?.classList.toggle('is-current', !!target && dd.contains(target)); };
   const pageLink = (p) => links.find((a) => { const n = norm(a.getAttribute('href')); return !n.hash && n.path === p; });
   mark(pageLink(path));
+  // Subpáginas das calculadoras (/calculadoras/proteina, /agua, /imc) mantêm "Calculadoras" como página ativa.
+  if (path.startsWith('/calculadoras/')) mark(nav.querySelector('[data-rr-calculators]'));
   if (path === '/app') nav.querySelector('.rr-nav__app')?.setAttribute('aria-current', 'page');
 
   // Na página do aplicativo: destaca a seção que cruza o centro da tela (Planos, Biblioteca, História, Baixar app).

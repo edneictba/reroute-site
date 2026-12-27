@@ -1,0 +1,6 @@
+{
+  "downloadEnabled": false,
+  "reason": "Ativacao somente com disponibilidade publica na Google Play confirmada e autorizacao do proprietario.",
+  "initialHours": 72,
+  "automaticCharge": false
+}

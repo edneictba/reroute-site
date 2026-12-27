@@ -18,11 +18,29 @@ const outDir = path.join(distDir, 'lancamento');
 const BASE = '/lancamento';
 const SITE = 'https://www.reroute.com.br';
 const MAX_COPY_BYTES = 8 * 1024 * 1024; // arquivos maiores continuam servidos pela raiz oficial
-const SHARED_DIRS = ['assets', 'src', 'caneta', 'ebook', 'ebooks', 'historia', 'app', 'para-quem', 'por-que-existe'];
+const SHARED_DIRS = ['calculadoras', 'assets', 'src', 'caneta', 'ebook', 'ebooks', 'historia', 'app', 'para-quem', 'por-que-existe'];
 const SKIP_TRANSFORM = new Set(['i18n-site-dict.js']);
 
 const stripPrefix = "/^\\/lancamento(?=\\/|$)/";
 const patches = [
+  {
+    file: "calculadoras/modules/template.mjs",
+    from: "\`/calculadoras${kind",
+    to: "\`/lancamento/calculadoras${kind",
+    count: 1 // link "Todas as calculadoras" / troca de idioma montados em template literal
+  },
+  {
+    file: "calculadoras/modules/template.mjs",
+    from: "src=\"/calculadoras/assets/",
+    to: "src=\"/lancamento/calculadoras/assets/",
+    count: 1
+  },
+  {
+    file: "calculadoras/modules/template.mjs",
+    from: "reroute.com.br/calculadoras${kind",
+    to: "reroute.com.br/lancamento/calculadoras${kind",
+    count: 1
+  },
   {
     file: 'src/scripts/script.js',
     from: ", source: form.dataset.source || 'site' }",
@@ -212,6 +230,7 @@ function run() {
   require('./lancamento-legal').applyTypography({ outDir, listFiles, errors });
   require('./lancamento-legal').applyAnalytics({ outDir, listFiles, errors });
 
+  // Destinos e textos comerciais (config/commercial-*.json): precisa existir antes da reescrita de caminhos.
   const commercial = require('./lancamento-commercial').applyCommercial({ rootDir: path.join(__dirname, '..'), outDir, errors });
   console.log('Comercial:', JSON.stringify(commercial));
 
@@ -228,7 +247,7 @@ function run() {
   // Reescrita de caminhos
   for (const file of listFiles(outDir)) {
     const ext = path.extname(file).toLowerCase();
-    if (!['.html', '.css', '.js', '.webmanifest'].includes(ext)) continue;
+    if (!['.html', '.css', '.js', '.mjs', '.webmanifest'].includes(ext)) continue;
     const r = rel(file);
     if (SKIP_TRANSFORM.has(path.basename(file)) || PATH_LOGIC_FILES.has(r)) continue;
     if (r.startsWith('app/vendor/')) continue;
@@ -269,6 +288,12 @@ function run() {
     for (const m of text.matchAll(re)) checkRef(rel(file), m[1]);
   }
   if (missing.length) errors.push(`referências sem destino (${missing.length}):\n  ${[...new Set(missing)].slice(0, 40).join('\n  ')}`);
+
+  const legalRoot = require('./lancamento-legal-root').emitLegalRoot({ rootDir: path.join(__dirname, '..'), distDir, errors });
+  console.log(legalRoot.skipped ? 'Páginas jurídicas na raiz: desligado (config/legal-root-publication.json), nada emitido.' : `Páginas jurídicas na raiz: ${legalRoot.emitted.map((e) => e.url).join(', ')}`);
+
+  // Calculadoras só existem dentro de /lancamento nesta etapa: não publicar a cópia da raiz.
+  fs.rmSync(path.join(distDir, 'calculadoras'), { recursive: true, force: true });
 
   const total = listFiles(outDir).length;
   console.log(`Lancamento: ${versioned} páginas com CSS/JS versionados por hash.`);

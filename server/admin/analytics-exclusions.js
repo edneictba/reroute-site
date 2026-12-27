@@ -28,7 +28,7 @@ const RULES = [
       && screenIs(row, [[800, 600], [390, 844], [390, 800], [320, 600], [320, 800]])
   },
   {
-    id: 'automation-robots', category: 'automated', ...WINDOW,
+    id: 'automation-robots', category: 'automated', ...HEADLESS_WINDOW, // 22/12 incluído: 2 eventos Android en-US 412x732 às 21:00:00 BRT (agendador)
     reason: 'Robô/verificador (tela 1024x10000; Chrome 800x600 em Linux/Other; Android en-US 412x732)',
     match: (row) => (row.screen_width === 1024 && row.screen_height === 10000)
       || (['Linux', 'Other'].includes(row.operating_system) && row.browser === 'Chrome' && screenIs(row, [[800, 600]]))

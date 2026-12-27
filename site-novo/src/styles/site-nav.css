@@ -173,3 +173,5 @@ html[data-commercial-mode="launch"] .rr-only-prelaunch{display:none!important}
  .rr-nav__brand{justify-self:center}
  .rr-nav__actions{grid-column:1;grid-row:3;justify-self:center}
 }
+/* Five permanent links: keep the existing typography and wrap only as needed. */
+.rr-nav__links,.rr-nav.is-open .rr-nav__links{flex-wrap:wrap}

@@ -1,0 +1,5 @@
+{
+  "_leia-me": "Publicacao ISOLADA das paginas juridicas na raiz do dominio (www.reroute.com.br/privacidade, /excluir-conta etc.), SEM tocar na Home oficial. enabled=false (padrao): o build NAO emite nada na raiz e nada muda para o publico. Para publicar: (1) proprietario/juridico aprovarem os textos; (2) definir textsApproved=true (remove a marca de 'texto em homologacao'); (3) enabled=true; (4) build; (5) autorizacao expressa para commit/push/deploy. Reversao: enabled=false e novo deploy. Detalhes: docs/etapa02/ENDERECOS-PUBLICOS-E-PUBLICACAO.md",
+  "enabled": false,
+  "textsApproved": false
+}
