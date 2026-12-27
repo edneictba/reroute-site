@@ -17,7 +17,7 @@ fs.mkdirSync(path.join(dir, 'assets'), { recursive: true });
 fs.copyFileSync(path.join(root, 'assets/images/logo-reroute-neon.png'), path.join(dir, 'assets/logo-reroute-neon.png'));
 const artwork = [
   [path.join(root, 'assets/ebook/proteina.webp'), 'proteina-oficial.webp'],
-  ['E:/REROUTE/MOBILE-COMERCIAL/assets/hidratacao-neon.png', 'hidratacao-oficial.png'],
+  [fs.existsSync('E:/REROUTE/MOBILE-COMERCIAL/assets/hidratacao-neon.png') ? 'E:/REROUTE/MOBILE-COMERCIAL/assets/hidratacao-neon.png' : path.join(root, 'calculadoras/assets/hidratacao-oficial.png'), 'hidratacao-oficial.png'],
   [path.join(root, 'assets/ebook/perfil.webp'), 'perfil-oficial.webp'],
   [path.join(root, 'site-novo/assets/images/site-navigation-bg.svg'), 'site-navigation-bg.svg']
 ];
