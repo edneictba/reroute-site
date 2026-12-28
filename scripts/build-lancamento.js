@@ -268,7 +268,8 @@ function run() {
   for (const file of listFiles(path.join(outDir, 'calculadoras'))) {
     if (!['.html', '.mjs'].includes(path.extname(file).toLowerCase())) continue;
     const text = fs.readFileSync(file, 'utf8');
-    const unified = text.split(`${BASE}/calculadoras/assets/footer-reroute-horizontal.png`).join(`${BASE}/assets/images/footer-reroute-horizontal.png`);
+    // Aceita o caminho com ou sem o prefixo /lancamento (o ambiente da Vercel entrega o arquivo sem prefixo).
+    const unified = text.replace(/(?:\/lancamento)?\/calculadoras\/assets\/footer-reroute-horizontal\.png/g, `${BASE}/assets/images/footer-reroute-horizontal.png`);
     if (unified !== text) fs.writeFileSync(file, unified);
   }
 

@@ -47,4 +47,8 @@ for (const p of ['index.html', 'app/index.html', 'ebook/index.html', 'historia/i
   assert.ok(!/<footer/.test(src), `${p}: não pode ter rodapé próprio; use <!--@site-footer-->`);
   assert.ok(src.includes('<!--@site-footer-->'), `${p}: falta o marcador do rodapé`);
 }
+// O módulo de rodapé das calculadoras (usado na troca de idioma) também deve apontar para a logomarca publicada.
+const mod = fs.readFileSync(path.join(dist, 'lancamento/calculadoras/modules/official-footer.mjs'), 'utf8');
+assert.ok(!/(?<!\/lancamento\/assets\/images)\/footer-reroute-horizontal\.png/.test(mod) && !mod.includes('/calculadoras/assets/footer-reroute'), 'official-footer.mjs aponta para logomarca inexistente');
+assert.ok(mod.includes('/lancamento/assets/images/footer-reroute-horizontal.png'), 'official-footer.mjs sem a logomarca padrão');
 console.log(`Rodapé único do /lancamento: ${checked} páginas idênticas à História, logomarca existente — PASS`);
