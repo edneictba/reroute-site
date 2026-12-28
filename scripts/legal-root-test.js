@@ -21,7 +21,10 @@ if (!cfg.enabled) {
 // 2) Ligado, mas textos não aprovados: erro explícito (não publica marca de homologação)
 const errs = [];
 emitLegalRoot({ rootDir, distDir, errors: errs, config: { enabled: true, textsApproved: false }, targetDir: fs.mkdtempSync(path.join(os.tmpdir(), 'lr-')) });
-assert.ok(errs.length >= 4 && errs.every((e) => /homologação/.test(e)), 'sem aprovação dos textos deve falhar: ' + errs.join(' | '));
+// Páginas que ainda tiverem a marca de homologação não podem ir para a raiz; páginas já definitivas não geram erro.
+assert.ok(errs.every((e) => /homologação/.test(e)), 'erro inesperado ao emitir sem aprovação: ' + errs.join(' | '));
+const withDraft = ['politica-de-privacidade.html', 'termos-de-uso.html', 'aviso-legal.html', 'politica-de-cookies.html', 'excluir-conta.html'].filter((f) => /data-legal-draft/.test(fs.readFileSync(path.join(distDir, 'lancamento', f), 'utf8')));
+assert.equal(errs.length, withDraft.length, 'cada página com marca de homologação deve gerar erro');
 
 // 3) Ligado e aprovado (em diretório temporário; dist real não é tocado)
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'lr-'));

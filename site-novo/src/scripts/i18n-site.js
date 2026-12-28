@@ -92,6 +92,15 @@
     document.querySelectorAll('[data-show-lang]').forEach((el) => {
       el.hidden = !el.dataset.showLang.split(',').includes(l);
     });
+    // Âncora que aponta para um bloco de outro idioma (ex.: #exclusao-de-conta): vai para o equivalente `<idioma>-<id>`.
+    const hash = decodeURIComponent((location.hash || '').slice(1));
+    if (hash) {
+      const target = document.getElementById(hash);
+      if (target && target.closest('[data-show-lang][hidden]')) {
+        const alt = document.getElementById(l + '-' + hash);
+        if (alt) alt.scrollIntoView();
+      }
+    }
   };
 
   const syncTracks = (l) => {
