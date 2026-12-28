@@ -24,6 +24,12 @@ const SKIP_TRANSFORM = new Set(['i18n-site-dict.js']);
 const stripPrefix = "/^\\/lancamento(?=\\/|$)/";
 const patches = [
   {
+    file: "src/scripts/site-nav.js",
+    from: "\`/calculadoras${language",
+    to: "\`/lancamento/calculadoras${language",
+    count: 1 // o link do menu era reescrito em runtime para a raiz (404)
+  },
+  {
     file: "calculadoras/modules/template.mjs",
     from: "\`/calculadoras${kind",
     to: "\`/lancamento/calculadoras${kind",
