@@ -39,7 +39,7 @@
 /* Rodape compacto: apenas apresentacao institucional, sem alterar links ou avisos. */
 .footer{padding:36px 0 22px}
 .footer .footer-grid{grid-template-columns:minmax(200px,.9fr) minmax(0,1.7fr) minmax(220px,1fr);gap:32px;align-items:start;text-align:left}
-.footer .footer-brand .footer-logo-horizontal{display:block;width:250px;max-width:100%;height:auto;object-fit:contain;margin:-7px 0 10px;border:0;border-radius:0;background:none}
+.footer .footer-brand .footer-logo-horizontal{display:block;width:250px;max-width:100%;height:auto;object-fit:contain;margin:-7px 0 10px;border:0;border-radius:0;background:none;transform:translateX(-8.76%)}
 .footer .footer-brand p{font-size:14px;margin:0 0 6px}
 .footer .footer-location{display:block;padding:0;margin:0;border:0;border-radius:0;background:none;font-size:13px;line-height:1.6}
 .footer h2{margin:0 0 12px;font-size:14px;line-height:1.4;letter-spacing:.07em}
