@@ -1,0 +1,51 @@
+/* Shared phone finish: CSS captures/fallback and the WebGL material read these tokens. */
+:root{
+ --rr-phone-metal:#d7bd94;
+ --rr-phone-highlight:#fff3dd;
+ --rr-phone-shadow:#8d7250;
+ --rr-phone-glow:#e9cc9c;
+ --rr-phone-frame-width:3px;
+ --rr-phone-radius:26px;
+ --rr-phone-reference-width:200;
+ --rr-phone-metalness:.94;
+ --rr-phone-roughness:.24;
+ --rr-phone-clearcoat:.65;
+ --rr-phone-env-intensity:1.8;
+ --rr-phone-emissive:.10;
+ --rr-phone-glow-opacity:.26;
+ --rr-phone-glow-blur:14px;
+ --rr-phone-glow-spread:36px;
+}
+:is(.pq-shot,.app-real-phone,.hero-fallback .hf,.rr-hero-phone){
+ isolation:isolate;
+ border-radius:var(--rr-phone-radius);
+ box-shadow:0 20px 50px #0009;
+}
+:is(.pq-shot,.app-real-phone,.rr-hero-phone){position:relative}
+:is(.app-real-phone,.hero-fallback .hf,.rr-hero-phone){background:#030710;border-color:transparent}
+.page-para-quem #para-quem .pq-shot img{border-radius:var(--rr-phone-radius);box-shadow:none}
+:is(.pq-shot,.app-real-phone,.hero-fallback .hf,.rr-hero-phone)::before,
+:is(.pq-shot,.app-real-phone,.hero-fallback .hf,.rr-hero-phone)::after{
+ content:"";
+ position:absolute;
+ inset:calc(-1 * var(--rr-phone-frame-width));
+ border-radius:calc(var(--rr-phone-radius) + var(--rr-phone-frame-width));
+ pointer-events:none;
+}
+:is(.pq-shot,.app-real-phone,.hero-fallback .hf,.rr-hero-phone)::before{
+ z-index:2;
+ padding:var(--rr-phone-frame-width);
+ background:conic-gradient(from 140deg,var(--rr-phone-shadow),var(--rr-phone-metal) 9%,var(--rr-phone-highlight) 17%,var(--rr-phone-metal) 26%,var(--rr-phone-shadow) 38%,var(--rr-phone-metal) 51%,var(--rr-phone-highlight) 61%,var(--rr-phone-metal) 72%,var(--rr-phone-shadow) 84%,var(--rr-phone-highlight) 95%,var(--rr-phone-shadow));
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;
+ mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ mask-composite:exclude;
+}
+:is(.pq-shot,.app-real-phone,.hero-fallback .hf,.rr-hero-phone)::after{
+ z-index:1;
+ box-shadow:0 0 var(--rr-phone-glow-blur) color-mix(in srgb,var(--rr-phone-glow) 42%,transparent),0 0 var(--rr-phone-glow-spread) color-mix(in srgb,var(--rr-phone-glow) 20%,transparent),inset 0 0 1px var(--rr-phone-highlight);
+}
+/* During the existing 3D handoff, do not show an empty second frame. */
+html:not(.no-webgl) .app-real-phone.rr-phone-frame-awaiting::before,
+html:not(.no-webgl) .app-real-phone.rr-phone-frame-awaiting::after{opacity:0}
+html.no-webgl #app-tela-0>.continuous-destination img{opacity:1!important}

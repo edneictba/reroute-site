@@ -12,6 +12,11 @@ renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio,1.25),2));
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.15;
 const scene=new THREE.Scene();
+// Same finish tokens as the CSS phone frames; no second palette in the 3D scene.
+const finishStyle=getComputedStyle(document.documentElement);
+const finishValue=name=>{const value=finishStyle.getPropertyValue('--rr-phone-'+name).trim();if(!value)throw new Error('Phone finish token missing: '+name);return value};
+const finishNumber=name=>{const value=parseFloat(finishValue(name));if(!Number.isFinite(value))throw new Error('Invalid phone finish token: '+name);return value};
+const phoneFinish={metal:finishValue('metal'),highlight:finishValue('highlight'),shadow:finishValue('shadow'),glow:finishValue('glow'),width:finishNumber('frame-width'),radius:finishNumber('radius'),referenceWidth:finishNumber('reference-width'),metalness:finishNumber('metalness'),roughness:finishNumber('roughness'),clearcoat:finishNumber('clearcoat'),environment:finishNumber('env-intensity'),emissive:finishNumber('emissive'),glowOpacity:finishNumber('glow-opacity'),glowBlur:finishNumber('glow-blur'),glowSpread:finishNumber('glow-spread')};
 scene.fog=new THREE.FogExp2(0x020617,.018);
 const camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.1,100);
 camera.position.set(0,0,14);
@@ -111,7 +116,7 @@ const hero=document.querySelector('main>section:first-child');
 const destinationSection=document.querySelector('#app-tela-0');
 const destinationFigure=destinationSection.querySelector('.app-real-phone');
 const destinationImg=destinationFigure.querySelector('img');
-destinationFigure.classList.add('continuous-destination');
+destinationFigure.classList.add('continuous-destination','rr-phone-frame-awaiting');
 const clamp01=v=>Math.min(1,Math.max(0,v));
 const lerp=THREE.MathUtils.lerp;
 const smooth=x=>{x=clamp01(x);return x*x*(3-2*x)};
@@ -121,18 +126,19 @@ captureTextures.forEach(t=>{t.anisotropy=renderer.capabilities.getMaxAnisotropy(
 /* ---------- estúdio: caixas de luz refletidas no metal e no vidro ---------- */
 const studio=new THREE.Scene();studio.background=new THREE.Color(0x020409);
 const softbox=(w,h,color,k,x,y,z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(color).multiplyScalar(k),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);studio.add(m)};
-softbox(16,5,0xffffff,7,0,8,3);        // principal, alto
-softbox(4,12,0xdcebff,6,-8,0,4);       // preenchimento esquerdo
+softbox(16,5,phoneFinish.highlight,7,0,8,3);        // principal, alto
+softbox(4,12,phoneFinish.metal,6,-8,0,4);       // preenchimento esquerdo
 softbox(3,11,0x7fffd8,3.4,8,1,-1);     // contraluz verde da marca
-softbox(.35,13,0xffffff,18,-4.6,0,6);  // faixa fina: realce de borda
-softbox(.35,13,0x9fe3ff,13,5.6,0,5);   // faixa fina fria
+softbox(.35,13,phoneFinish.highlight,18,-4.6,0,6);  // reflexo suave champanhe
+softbox(.35,13,phoneFinish.metal,13,5.6,0,5);
 softbox(12,6,0x8aa0c0,.9,0,-1,10);     // frente suave
 const generator=new THREE.PMREMGenerator(renderer);
 const environment=generator.fromScene(studio,.03).texture;generator.dispose();
 
 /* ---------- modelo do smartphone (unidades do modelo) ---------- */
-const PW=2.0,PH=4.12,PR=.36,PD=.24,SCREEN_H=3.9,SCREEN_R=.2;
-const frameShape=(()=>{const s=roundedShape(PW-.05,PH-.05,PR);s.holes.push(roundedShape(PW-.09,PH-.09,PR-.14));return s})();
+const PW=2.0,PH=4.12,PR=PW*phoneFinish.radius/phoneFinish.referenceWidth,PD=.24,SCREEN_H=3.9,SCREEN_R=.2;
+const rim=PW*phoneFinish.width/phoneFinish.referenceWidth;
+const frameShape=(()=>{const s=roundedShape(PW-.05,PH-.05,PR);s.holes.push(roundedShape(PW-.05-2*rim,PH-.05-2*rim,PR-rim));return s})();
 const frameGeo=new THREE.ExtrudeGeometry(frameShape,{depth:PD-.05,bevelEnabled:true,bevelThickness:.025,bevelSize:.025,bevelSegments:8,curveSegments:28});
 frameGeo.translate(0,0,-(PD-.05)/2);
 const backGeo=new THREE.ExtrudeGeometry(roundedShape(PW-.07,PH-.07,PR-.03),{depth:.02,bevelEnabled:false,curveSegments:28});
@@ -145,6 +151,17 @@ function streakTexture(){
  x.fillStyle=g;x.fillRect(0,0,64,256);return new THREE.CanvasTexture(c);
 }
 const streakBase=streakTexture();
+// A shared soft halo behind each model, not a filter on the background or screen.
+const haloMargin=PW*phoneFinish.glowSpread/phoneFinish.referenceWidth;
+const haloWidth=PW+2*haloMargin,haloHeight=PH+2*haloMargin;
+const haloCanvas=document.createElement('canvas');haloCanvas.width=256;haloCanvas.height=Math.round(256*haloHeight/haloWidth);
+const haloContext=haloCanvas.getContext('2d'),haloScale=256/haloWidth;
+haloContext.strokeStyle=phoneFinish.glow;haloContext.shadowColor=phoneFinish.glow;
+haloContext.shadowBlur=PW*phoneFinish.glowBlur/phoneFinish.referenceWidth*haloScale;
+haloContext.lineWidth=rim*haloScale;haloContext.beginPath();
+haloContext.roundRect(haloMargin*haloScale,haloMargin*haloScale,PW*haloScale,PH*haloScale,PR*haloScale);
+haloContext.stroke();
+const haloTexture=new THREE.CanvasTexture(haloCanvas);haloTexture.colorSpace=THREE.SRGBColorSpace;
 function screenGeometry(sw,sh){
  const geo=new THREE.ShapeGeometry(roundedShape(sw,sh,SCREEN_R),28);
  const uv=geo.attributes.uv;for(let j=0;j<uv.count;j++)uv.setXY(j,(uv.getX(j)+sw/2)/sw,(uv.getY(j)+sh/2)/sh);
@@ -153,7 +170,7 @@ function screenGeometry(sw,sh){
 function model(textureIndex){
  const g=new THREE.Group(),mats=[],envMats=[];
  const reg=(m,base=1)=>{m.userData.base=base;mats.push(m);if(m.envMap)envMats.push(m);return m};
- const frameMat=reg(new THREE.MeshPhysicalMaterial({color:0x5b5e64,metalness:1,roughness:.24,clearcoat:.3,clearcoatRoughness:.25,envMap:environment,envMapIntensity:1.8}));
+ const frameMat=reg(new THREE.MeshPhysicalMaterial({color:phoneFinish.metal,metalness:phoneFinish.metalness,roughness:phoneFinish.roughness,clearcoat:phoneFinish.clearcoat,clearcoatRoughness:.25,emissive:phoneFinish.metal,emissiveIntensity:phoneFinish.emissive,envMap:environment,envMapIntensity:phoneFinish.environment}));
  const backMat=reg(new THREE.MeshPhysicalMaterial({color:0x1b1c20,metalness:.3,roughness:.32,clearcoat:1,clearcoatRoughness:.1,envMap:environment,envMapIntensity:1.2}));
  const glassMat=reg(new THREE.MeshPhysicalMaterial({color:0x010102,roughness:.05,clearcoat:1,clearcoatRoughness:.03,envMap:environment,envMapIntensity:1.3}));
  const texture=captureTextures[textureIndex],ratio=texture.image.width/texture.image.height;
@@ -161,7 +178,9 @@ function model(textureIndex){
  const screenMat=reg(new THREE.MeshBasicMaterial({map:texture,toneMapped:false}));
  const streak=streakBase.clone();streak.needsUpdate=true;
  const sheenMat=reg(new THREE.MeshBasicMaterial({map:streak,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.3}),.3);
- g.add(new THREE.Mesh(frameGeo,frameMat));                                   // estrutura de titânio com chanfro
+ g.add(new THREE.Mesh(frameGeo,frameMat));                                   // metal champanhe com chanfro
+ const haloMat=reg(new THREE.MeshBasicMaterial({map:haloTexture,transparent:true,opacity:phoneFinish.glowOpacity,blending:THREE.AdditiveBlending,depthWrite:false}),phoneFinish.glowOpacity);
+ const halo=new THREE.Mesh(new THREE.PlaneGeometry(haloWidth,haloHeight),haloMat);halo.position.z=-PD/2-.02;g.add(halo);
  const back=new THREE.Mesh(backGeo,backMat);back.position.z=-PD/2+.005;g.add(back);
  const glass=new THREE.Mesh(glassGeo,glassMat);glass.position.z=PD/2-.03;g.add(glass);   // vidro frontal preto
  const screen=new THREE.Mesh(screenGeometry(sw,sh),screenMat);screen.position.z=PD/2-.026;g.add(screen);   // captura real, máscara arredondada, sem esticar
@@ -176,7 +195,7 @@ function model(textureIndex){
  const shadowMat=new THREE.MeshBasicMaterial({map:glow,color:0x000000,transparent:true,opacity:.6,depthWrite:false});
  shadowMat.userData.base=.6;mats.push(shadowMat);
  const shadow=new THREE.Mesh(new THREE.PlaneGeometry(1,1),shadowMat);shadow.rotation.x=-Math.PI/2;g.userData.shadow=shadow;
- g.userData={...g.userData,mats,envMats,streak,shadow};
+ g.userData={...g.userData,mats,envMats,streak,shadow,frameMaterial:frameMat,phoneFinish};
  return g;
 }
 const stage=new THREE.Group();scene.add(stage);
@@ -320,6 +339,7 @@ function updateHero(time){
  backlight.position.set(mid.position.x*.6,mid.position.y*.6,-6);backlight.scale.setScalar(11+k*3);
  backlight.material.opacity=.2*(1-smooth(p*1.6));
  destinationImg.style.opacity=p>=.999?'1':'0';
+ destinationFigure.classList.toggle('rr-phone-frame-awaiting',p<.999);
 }
 // laço único de render: atualiza a abertura antes de desenhar, sem defasagem entre câmera e aparelhos
 renderer.setAnimationLoop(()=>{
@@ -331,5 +351,5 @@ renderer.setAnimationLoop(()=>{
  camera.lookAt(lookTarget);renderer.render(scene,camera);
 });
 window.REROUTE_HERO_TRANSITION={captureCount:3,models:trio,transition,intro};
-}catch(err){activateFallback(err);const f=document.querySelector('#app-tela-0 .app-real-phone');if(f){f.classList.remove('continuous-destination');const im=f.querySelector('img');if(im)im.style.opacity=''}}
+}catch(err){activateFallback(err);const f=document.querySelector('#app-tela-0 .app-real-phone');if(f){f.classList.remove('continuous-destination','rr-phone-frame-awaiting');const im=f.querySelector('img');if(im)im.style.opacity=''}}
 }catch(fatal){activateFallback(fatal)}}
