@@ -39,6 +39,36 @@ function applySiteHeader({ outDir, overlayDir, errors }) {
   }
 }
 
+// Rodapé único (fonte: site-novo/src/partials/site-footer.html), igual ao da página História, em todas as páginas
+// de lançamento que têm rodapé (inclusive as jurídicas, cujo partial legal-footer apenas referencia este marcador).
+const FOOTER_MARKER = '<!--@site-footer-->';
+const FOOTER_PAGES = [...HEADER_PAGES, ...PAGES];
+function applySiteFooter({ outDir, overlayDir, errors }) {
+  const footer = fs.readFileSync(path.join(overlayDir, 'src/partials/site-footer.html'), 'utf8').trim();
+  for (const page of FOOTER_PAGES) {
+    const file = path.join(outDir, page);
+    if (!fs.existsSync(file)) { errors.push('footer: página ausente ' + page); continue; }
+    const html = fs.readFileSync(file, 'utf8');
+    const n = html.split(FOOTER_MARKER).length - 1;
+    if (n !== 1) { errors.push('footer: ' + page + ' esperava 1 marcador, achou ' + n); continue; }
+    fs.writeFileSync(file, html.replace(FOOTER_MARKER, () => footer));
+  }
+}
+
+// Estilo-base do rodapé padrão, carregado por último em toda página (inclusive calculadoras) que tem o rodapé.
+function applyFooterStyle({ outDir, listFiles, errors }) {
+  const link = '<link rel="stylesheet" href="/src/styles/rodape-padrao.css">';
+  for (const file of listFiles(outDir)) {
+    if (path.extname(file).toLowerCase() !== '.html' || /[\\/]src[\\/]partials[\\/]/.test(file)) continue;
+    let html = fs.readFileSync(file, 'utf8');
+    if (!/<footer class="footer">/.test(html) && !/footer-reroute-horizontal/.test(html)) continue;
+    if (html.includes('rodape-padrao.css')) continue;
+    const anchor = /<\/head>/i.test(html) ? /<\/head>/i : /<body[\s>]/i;
+    if (!anchor.test(html)) { errors.push('footer: sem ponto de inserção em ' + file); continue; }
+    fs.writeFileSync(file, html.replace(anchor, (m) => link + m));
+  }
+}
+
 function cleanPartials({ outDir }) {
   fs.rmSync(path.join(outDir, 'src/partials'), { recursive: true, force: true });
 }
@@ -96,4 +126,4 @@ function applyTypography({ outDir, listFiles, errors }) {
   }
   return n;
 }
-module.exports = { applyLegalShell, applyTypography, applySiteHeader, cleanPartials, applyAnalytics, PAGES };
+module.exports = { applyFooterStyle, applySiteFooter, applyLegalShell, applyTypography, applySiteHeader, cleanPartials, applyAnalytics, PAGES };

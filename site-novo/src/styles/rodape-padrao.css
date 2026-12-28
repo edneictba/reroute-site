@@ -1,0 +1,4 @@
+/* Rodapé padrão: base tipográfica e cores idênticas ao rodapé da página História, qualquer que seja o CSS da página.
+   Carregado por último em todas as páginas que têm o rodapé (fonte do HTML: src/partials/site-footer.html). */
+body footer.footer{--max:1180px;--muted:rgba(226,232,240,.82);--line:rgba(255,255,255,.12);--mint:#9fffc2;--cyan:#22d3ee;box-sizing:border-box;margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;font-size:16px;font-weight:400;line-height:normal;letter-spacing:normal;text-align:start;color:#fff;background:#020617!important}
+body footer.footer .footer-location{font-weight:850}

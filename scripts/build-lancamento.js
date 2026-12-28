@@ -232,6 +232,8 @@ function run() {
   // Estrutura compartilhada das páginas jurídicas (cabeçalho, rodapé, estilos)
   require('./lancamento-legal').applyLegalShell({ outDir, overlayDir, errors });
   require('./lancamento-legal').applySiteHeader({ outDir, overlayDir, errors });
+  require('./lancamento-legal').applySiteFooter({ outDir, overlayDir, errors });
+  require('./lancamento-legal').applyFooterStyle({ outDir, listFiles, errors });
   require('./lancamento-legal').cleanPartials({ outDir });
   require('./lancamento-legal').applyTypography({ outDir, listFiles, errors });
   require('./lancamento-legal').applyAnalytics({ outDir, listFiles, errors });
@@ -260,6 +262,14 @@ function run() {
     const before = fs.readFileSync(file, 'utf8');
     const after = transformText(before, ext, r);
     if (after !== before) fs.writeFileSync(file, after);
+  }
+
+  // Rodapé único: as calculadoras usam o mesmo arquivo da logomarca das demais páginas (idêntico em todas as rotas).
+  for (const file of listFiles(path.join(outDir, 'calculadoras'))) {
+    if (!['.html', '.mjs'].includes(path.extname(file).toLowerCase())) continue;
+    const text = fs.readFileSync(file, 'utf8');
+    const unified = text.split(`${BASE}/calculadoras/assets/footer-reroute-horizontal.png`).join(`${BASE}/assets/images/footer-reroute-horizontal.png`);
+    if (unified !== text) fs.writeFileSync(file, unified);
   }
 
   const ctaReport = require('./lancamento-cta').applyFinalCta({ outDir, listFiles, rel, errors });
